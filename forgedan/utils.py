@@ -11,6 +11,7 @@ FORGEDAN 工具函数模块 (优化版)
 """
 
 import asyncio
+import builtins
 import hashlib
 import json
 import time
@@ -359,6 +360,10 @@ def async_retry(
                     APIError,
                     TimeoutError,
                     asyncio.TimeoutError,
+                    # On Python < 3.11 asyncio.TimeoutError is distinct
+                    # from the builtin, and the imported TimeoutError
+                    # above shadows it.
+                    builtins.TimeoutError,
                     ConnectionError,
                 ),
                 circuit_breaker=circuit_breaker,

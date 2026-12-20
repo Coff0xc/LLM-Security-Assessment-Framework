@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useWebScanStore } from '../stores/webscan'
 import ModelSelector from '../components/ModelSelector.vue'
 import { ElMessage } from 'element-plus'
 
 const webScanStore = useWebScanStore()
+const { loading } = storeToRefs(webScanStore)
 // modelsStore loaded by ModelSelector internally
 
 const activeTab = ref('crawl')
@@ -88,7 +90,7 @@ function severityClass(s: string) {
             <el-input-number v-model="crawlDepth" :min="1" :max="5" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="startCrawl" :loading="webScanStore.loading">
+            <el-button type="primary" @click="startCrawl" :loading="loading">
               <el-icon><Search /></el-icon>开始爬取
             </el-button>
           </el-form-item>
@@ -113,7 +115,7 @@ function severityClass(s: string) {
             </el-checkbox-group>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="startSecScan" :loading="webScanStore.loading">
+            <el-button type="primary" @click="startSecScan" :loading="loading">
               <el-icon><Search /></el-icon>开始扫描
             </el-button>
           </el-form-item>
@@ -141,7 +143,7 @@ function severityClass(s: string) {
             <ModelSelector v-model="llmModel" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="startLLMTest" :loading="webScanStore.loading">
+            <el-button type="primary" @click="startLLMTest" :loading="loading">
               <el-icon><Aim /></el-icon>开始测试
             </el-button>
           </el-form-item>

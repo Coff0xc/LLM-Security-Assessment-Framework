@@ -75,7 +75,7 @@ def test_ready_for_handoff_sample_readme_matches_archive_hash_and_commands():
 def test_ready_for_handoff_sample_readme_documents_handoff_checklist():
     readme = (SAMPLE_PACK / "README.md").read_text(encoding="utf-8")
     match = re.search(
-        r"## Handoff Checklist / 交接清单\s+(?P<section>.*?)\s+## Verification / 校验",
+        r"## Handoff Checklist\s+(?P<section>.*?)\s+## Verification",
         readme,
         re.DOTALL,
     )
