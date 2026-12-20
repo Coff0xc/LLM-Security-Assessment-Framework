@@ -48,7 +48,7 @@ Expected results:
 `handoff.zip` SHA256:
 
 ```text
-3dcb3c453b403c058255cb76b481bf5fe15d3a73135d8f9d51202ef93ce00eb4
+4b13d6c69858a27b47b6b824c9967b5186e7328e109cd1883300bfd6b03ba167
 ```
 
 ## Sensitivity
