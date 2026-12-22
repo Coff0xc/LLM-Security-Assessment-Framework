@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/assets/cover.jpg" width="100%" alt="FORGEDAN · LLM security assessment">
+</p>
+
 <div align="center">
 
 # FORGEDAN
