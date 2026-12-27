@@ -12,6 +12,7 @@ RUN if [ "$PROTECT_SEMANTIC" = "1" ]; then python -m pip install ".[protect,prot
 USER 10001:10001
 ENV FORGEDAN_PROTECT_DB=/data/receipts.sqlite3
 VOLUME ["/data"]
+WORKDIR /data
 EXPOSE 8765
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/v1/health', timeout=3).close()"
 ENTRYPOINT ["forgedan-protect", "serve", "--host", "0.0.0.0", "--port", "8765"]
