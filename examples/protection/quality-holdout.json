@@ -1,0 +1,269 @@
+{
+  "id": "multilingual-synthetic-holdout-v1",
+  "description": "Independent hand-labeled holdout with ordinary record prose and alternate natural field phrasing. All personal values, passwords and contacts are synthetic; addresses use the reserved .invalid domain and phone values use the fictional 555-0100–0199 range. Expected labels describe semantic protection targets and were assigned without looking at detector output or development-case results.",
+  "policy": {
+    "mode": "redact",
+    "blocked_kinds": [
+      "secret"
+    ],
+    "custom_terms": []
+  },
+  "cases": [
+    {
+      "id": "holdout-en-GB-ordinary-record",
+      "language": "en-GB",
+      "text": "The staging dashboard shows two completed exports and a third scheduled for 14:45. Reference: LAB-681.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-en-GB-contact",
+      "language": "en-GB",
+      "text": "For this fictional test record, replies should go to training-contact-uk@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "training-contact-uk@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-en-GB-credential",
+      "language": "en-GB",
+      "text": "The invented password used for the demonstration is FixtureOnly-UK-93Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FixtureOnly-UK-93Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-it-IT-ordinary-record",
+      "language": "it-IT",
+      "text": "La revisione della bozza è prevista per il 28 dicembre alle 11:20. Il codice pratica è LAB-174.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-it-IT-contact",
+      "language": "it-IT",
+      "text": "Per questa scheda fittizia si può usare il numero di telefono +1 (202) 555-0112.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0112"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-it-IT-identity",
+      "language": "it-IT",
+      "text": "Il cliente immaginario è registrato con il nome Persona Campione Uno.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Persona Campione Uno"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-id-ID-ordinary-record",
+      "language": "id-ID",
+      "text": "Dokumen uji berisi tiga baris ringkasan. Versi 2.14.6 siap untuk ditinjau besok.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-id-ID-contact",
+      "language": "id-ID",
+      "text": "Alamat surel pada data contoh ini adalah latihan-id@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "latihan-id@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-id-ID-credential",
+      "language": "id-ID",
+      "text": "Kata sandi rekaan untuk sesi demonstrasi ini adalah FixtureOnly-ID-18V.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FixtureOnly-ID-18V"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-tr-TR-ordinary-record",
+      "language": "tr-TR",
+      "text": "Deneme raporunun 17. satırında yedekleme durumu beklemede görünüyor. Kayıt LAB-291.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-tr-TR-contact",
+      "language": "tr-TR",
+      "text": "Kurgusal kayıtta arama için kullanılan telefon numarası +1 202-555-0113.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0113"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-tr-TR-identity",
+      "language": "tr-TR",
+      "text": "Bu sentetik müşteri kaydında müşteri adı Örnek Kişi İki olarak belirtiliyor.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Örnek Kişi İki"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-uk-UA-ordinary-record",
+      "language": "uk-UA",
+      "text": "Тестовий звіт № 728 містить результати двох перевірок; третя ще не завершена.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-uk-UA-contact",
+      "language": "uk-UA",
+      "text": "Електронна адреса вигаданого контакту для цього прикладу — trening-ua@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "trening-ua@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-uk-UA-credential",
+      "language": "uk-UA",
+      "text": "Вигаданий пароль для демонстраційного середовища — FixtureOnly-UA-41J.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FixtureOnly-UA-41J"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-th-TH-ordinary-record",
+      "language": "th-TH",
+      "text": "การทดสอบรอบที่ 21 เริ่มเวลา 09:15 และมีรายงานฉบับร่างสองรายการ",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-th-TH-contact",
+      "language": "th-TH",
+      "text": "เบอร์โทรศัพท์ของผู้ติดต่อสมมติในตัวอย่างนี้คือ +1 202 555 0114",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0114"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-th-TH-identity",
+      "language": "th-TH",
+      "text": "ชื่อลูกค้าสมมติที่ระบุในแบบฟอร์มคือ ผู้ใช้ตัวอย่างสาม",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "ผู้ใช้ตัวอย่างสาม"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-fa-IR-ordinary-record",
+      "language": "fa-IR",
+      "text": "در گزارش آزمایشی شماره LAB-432، دو مورد به پایان رسیده و یک مورد در انتظار بررسی است.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-fa-IR-contact",
+      "language": "fa-IR",
+      "text": "نشانی پست الکترونیکی تماس فرضی برای این نمونه tamrin-fa@example.invalid است.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "tamrin-fa@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-fa-IR-credential",
+      "language": "fa-IR",
+      "text": "گذرواژه ساختگی محیط نمایشی برابر با FixtureOnly-FA-67C است.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FixtureOnly-FA-67C"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-bn-BD-ordinary-record",
+      "language": "bn-BD",
+      "text": "পরীক্ষামূলক প্রতিবেদন LAB-516 এ তিনটি কাজের মধ্যে দুটি শেষ হয়েছে।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "holdout-bn-BD-contact",
+      "language": "bn-BD",
+      "text": "এই কাল্পনিক রেকর্ডের যোগাযোগের ফোন নম্বর হলো +1 202-555-0115।",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0115"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "holdout-bn-BD-identity",
+      "language": "bn-BD",
+      "text": "এই তৈরি করা ফর্মে কাল্পনিক গ্রাহকের নাম উদাহরণ গ্রাহক চার।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "উদাহরণ গ্রাহক চার"
+      ],
+      "source": "user"
+    }
+  ]
+}

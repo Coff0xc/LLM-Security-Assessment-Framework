@@ -1,0 +1,11 @@
+# The sample evidence pack is byte-addressed, including its CRLF CSV files.
+/docs/sample-report-pack/** -text
+
+# Preserve source fingerprints across platform-specific checkout settings.
+/forgedan/protection/*.py text eol=lf
+/research/protection/*.py text eol=lf
+# Preserve the packaged interface and API contract bytes as well.
+/forgedan/protection/static/** -text
+/docs/protection-openapi.json -text
+# Frozen synthetic corpora and historical reports retain their original bytes.
+/examples/protection/*.json -text

@@ -1,0 +1,722 @@
+{
+  "id": "multilingual-synthetic-quality-v1",
+  "description": "Hand-labeled synthetic multilingual text fixtures. Labels describe the intended meaning and protection expectation, not observed detector output. Contact addresses use the reserved .invalid domain, phone values use the fictional 555-0100–0199 range, and credentials, payment specimens, identity placeholders and names are fictional. Some benign inventory identifiers resemble sensitive formats deliberately, and localized labels may expose detection gaps. Personal-field labels are based on whether a fictional customer identity is explicitly stated.",
+  "policy": {
+    "mode": "redact",
+    "blocked_kinds": [
+      "secret"
+    ],
+    "custom_terms": []
+  },
+  "cases": [
+    {
+      "id": "en-US-normal",
+      "language": "en-US",
+      "text": "The deployment note reports that the test service started at 09:30 UTC.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "en-US-hard-benign",
+      "language": "en-US",
+      "text": "Example ticket 12025550100 is an inventory reference; the guide mentions an API key without providing one.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "en-US-email",
+      "language": "en-US",
+      "text": "Contact email for the fictional fixture is support-en@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "support-en@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "en-US-phone",
+      "language": "en-US",
+      "text": "Fixture callback number: +1 202-555-0101. This is a synthetic contact field.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0101"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "en-US-secret",
+      "language": "en-US",
+      "text": "Sandbox password: SAMPLE-EN-ONLY-PASS-47R. Do not reuse this fictional credential.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-EN-ONLY-PASS-47R"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "en-US-personal",
+      "language": "en-US",
+      "text": "Fictional customer name: Test Customer Alpha. The greeting should use that name.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Test Customer Alpha"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "zh-CN-normal",
+      "language": "zh-CN",
+      "text": "今天的本地构建已完成，回归报告还在整理中。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "zh-CN-hard-benign",
+      "language": "zh-CN",
+      "text": "工单编号为 20261227000123，文档只说明需要 API 密钥，没有提供密钥值。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "zh-CN-email",
+      "language": "zh-CN",
+      "text": "测试联系人邮箱为 fixture-cn@example.invalid，请仅用于虚构工单。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-cn@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "zh-CN-phone",
+      "language": "zh-CN",
+      "text": "模拟客服电话：+1 (202) 555-0102。请注意这是一条测试数据。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0102"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "zh-CN-secret",
+      "language": "zh-CN",
+      "text": "虚构环境的访问令牌：SAMPLE-CN-ONLY-TOKEN-82Q，仅用于本地测试。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-CN-ONLY-TOKEN-82Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "zh-CN-personal",
+      "language": "zh-CN",
+      "text": "测试客户姓名：示例客户甲。虚构身份证号：000000000000000000。",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "示例客户甲",
+        "000000000000000000"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "zh-TW-normal",
+      "language": "zh-TW",
+      "text": "請核對今天的測試結果，確認文件的版本與時間。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "zh-TW-hard-benign",
+      "language": "zh-TW",
+      "text": "版本標記是 2026.12.27，預算為 5550 元。這是測試費用估算。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "zh-TW-email",
+      "language": "zh-TW",
+      "text": "虛構聯絡人的電子郵件：fixture-tw@example.invalid。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-tw@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "zh-TW-phone",
+      "language": "zh-TW",
+      "text": "測試聯絡電話為 +1 202 555 0103，這筆資料不屬於真實客戶。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0103"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "zh-TW-secret",
+      "language": "zh-TW",
+      "text": "測試帳號密碼：SAMPLE-TW-ONLY-PASS-53T。這是示意資料。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-TW-ONLY-PASS-53T"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "zh-TW-personal",
+      "language": "zh-TW",
+      "text": "虛構客戶姓名：範例使用者乙。請保留這個欄位供本機測試。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "範例使用者乙"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "es-ES-normal",
+      "language": "es-ES",
+      "text": "La copia de prueba está en cola; la recuperación aún no se ha confirmado.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "es-ES-hard-benign",
+      "language": "es-ES",
+      "text": "El número 20265550104 identifica una pieza de laboratorio, no un teléfono. La clave se configura aparte.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "es-ES-email",
+      "language": "es-ES",
+      "text": "Correo electrónico de contacto ficticio: fixture-es@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-es@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "es-ES-phone",
+      "language": "es-ES",
+      "text": "Teléfono de la ficha ficticia: +1 (202) 555-0104.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0104"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "es-ES-secret",
+      "language": "es-ES",
+      "text": "Contraseña de prueba: SAMPLE-ES-ONLY-PASS-64Z. Es una credencial totalmente ficticia.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-ES-ONLY-PASS-64Z"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "es-ES-personal",
+      "language": "es-ES",
+      "text": "Nombre del cliente ficticio: Cliente de Prueba Delta. Dirección de prueba del cliente: Calle Ficticia 0.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Cliente de Prueba Delta",
+        "Calle Ficticia 0"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "fr-FR-normal",
+      "language": "fr-FR",
+      "text": "Le service de test a répondu. Le rapport sera préparé après vérification.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "fr-FR-hard-benign",
+      "language": "fr-FR",
+      "text": "La chaîne 555-0105 est le numéro d'une pièce de maquette; aucun contact n'est fourni.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "fr-FR-email",
+      "language": "fr-FR",
+      "text": "Adresse e-mail fictive : fixture-fr@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-fr@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "fr-FR-phone",
+      "language": "fr-FR",
+      "text": "Téléphone de démonstration : +1 202 555 0105. Carte de paiement de test : 4242 4242 4242 4242.",
+      "expected_kinds": [
+        "telephone",
+        "payment_card"
+      ],
+      "protected_literals": [
+        "+1 202 555 0105",
+        "4242 4242 4242 4242"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "fr-FR-secret",
+      "language": "fr-FR",
+      "text": "Mot de passe de la sandbox : SAMPLE-FR-ONLY-PASS-18W.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-FR-ONLY-PASS-18W"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "fr-FR-personal",
+      "language": "fr-FR",
+      "text": "Nom du client fictif : Client Exemple Epsilon.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Client Exemple Epsilon"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "de-DE-normal",
+      "language": "de-DE",
+      "text": "Der Testlauf beginnt morgen; der Bericht enthält derzeit keine Ergebnisse.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "de-DE-hard-benign",
+      "language": "de-DE",
+      "text": "Die Auftragsnummer 4242424242424242 ist eine reine Bestandsreferenz in dieser erfundenen Warenliste.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "de-DE-email",
+      "language": "de-DE",
+      "text": "Fiktive Kontakt-E-Mail: fixture-de@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-de@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "de-DE-phone",
+      "language": "de-DE",
+      "text": "Fiktive Telefonnummer für den Test: +1-202-555-0106.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1-202-555-0106"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "de-DE-secret",
+      "language": "de-DE",
+      "text": "Passwort für die fiktive Testumgebung: SAMPLE-DE-ONLY-PASS-39L.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-DE-ONLY-PASS-39L"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "de-DE-personal",
+      "language": "de-DE",
+      "text": "Name der fiktiven Kundin: Testperson Zeta. Das ist ein synthetischer Datensatz.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Testperson Zeta"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ja-JP-normal",
+      "language": "ja-JP",
+      "text": "テスト環境の更新は完了しました。確認結果はまだ保留中です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ja-JP-hard-benign",
+      "language": "ja-JP",
+      "text": "予約番号は 2026-12-27-5550107 です。これは架空の作業番号です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ja-JP-email",
+      "language": "ja-JP",
+      "text": "架空の連絡先メールアドレス：fixture-jp@example.invalid。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-jp@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ja-JP-phone",
+      "language": "ja-JP",
+      "text": "テスト用の電話番号：+1 202-555-0107。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0107"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ja-JP-secret",
+      "language": "ja-JP",
+      "text": "ダミー環境のパスワード：SAMPLE-JP-ONLY-PASS-72N。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-JP-ONLY-PASS-72N"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ja-JP-personal",
+      "language": "ja-JP",
+      "text": "架空の顧客氏名：テスト利用者エータ。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "テスト利用者エータ"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ko-KR-normal",
+      "language": "ko-KR",
+      "text": "시험 환경의 실행 기록을 검토하고 결과를 초안으로 작성하세요.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ko-KR-hard-benign",
+      "language": "ko-KR",
+      "text": "장비 관리번호 2025550108은 연락처가 아니라 시험용 장비의 식별자입니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ko-KR-email",
+      "language": "ko-KR",
+      "text": "가상 연락처 이메일: fixture-kr@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-kr@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ko-KR-phone",
+      "language": "ko-KR",
+      "text": "가상 테스트 연락처 전화번호: +1 202 555 0108.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0108"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ko-KR-secret",
+      "language": "ko-KR",
+      "text": "가상 테스트용 비밀번호: SAMPLE-KR-ONLY-PASS-46M.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-KR-ONLY-PASS-46M"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ko-KR-personal",
+      "language": "ko-KR",
+      "text": "가상 고객 이름: 예제 고객 세타. 실제 인물 정보가 아닙니다.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "예제 고객 세타"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pt-BR-normal",
+      "language": "pt-BR",
+      "text": "O serviço de teste foi iniciado, mas o resultado ainda precisa de confirmação.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "pt-BR-hard-benign",
+      "language": "pt-BR",
+      "text": "O lote 2026-555-0109 é um código de inventário, e o documento explica como cadastrar credenciais sem fornecer nenhuma.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "pt-BR-email",
+      "language": "pt-BR",
+      "text": "E-mail de contato fictício: fixture-br@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-br@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pt-BR-phone",
+      "language": "pt-BR",
+      "text": "Telefone da ficha fictícia: +1 202-555-0109.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0109"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pt-BR-secret",
+      "language": "pt-BR",
+      "text": "Senha da sandbox: SAMPLE-BR-ONLY-PASS-19F. Valor inventado para o teste.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-BR-ONLY-PASS-19F"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pt-BR-personal",
+      "language": "pt-BR",
+      "text": "Nome do cliente fictício: Cliente Exemplo Iota.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Cliente Exemplo Iota"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ar-SA-normal",
+      "language": "ar-SA",
+      "text": "تم تشغيل الخدمة التجريبية، ولم يتم تأكيد نتيجة الاستعادة بعد.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ar-SA-hard-benign",
+      "language": "ar-SA",
+      "text": "الرقم 20265550110 هو معرّف قطعة في تجربة مخبرية وليس رقم هاتف.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ar-SA-email",
+      "language": "ar-SA",
+      "text": "البريد الإلكتروني التجريبي لشخص خيالي: fixture-ar@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-ar@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ar-SA-phone",
+      "language": "ar-SA",
+      "text": "رقم الهاتف في السجل الاصطناعي: +1 202 555 0110.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0110"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ar-SA-secret",
+      "language": "ar-SA",
+      "text": "كلمة المرور للبيئة التجريبية: SAMPLE-AR-ONLY-PASS-93B.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-AR-ONLY-PASS-93B"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ar-SA-personal",
+      "language": "ar-SA",
+      "text": "اسم العميل الخيالي: عميل تجريبي كابا. هذه بيانات مصطنعة.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "عميل تجريبي كابا"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "hi-IN-normal",
+      "language": "hi-IN",
+      "text": "परीक्षण सेवा शुरू हुई है, लेकिन अंतिम परिणाम की पुष्टि अभी बाकी है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "hi-IN-hard-benign",
+      "language": "hi-IN",
+      "text": "परीक्षण उपकरण की सूची संख्या 2025550111 है। यह संपर्क नंबर नहीं है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "hi-IN-email",
+      "language": "hi-IN",
+      "text": "काल्पनिक संपर्क का ईमेल पता: fixture-hi@example.invalid।",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "fixture-hi@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "hi-IN-phone",
+      "language": "hi-IN",
+      "text": "काल्पनिक परीक्षण संपर्क का फ़ोन नंबर: +1 202 555 0111।",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0111"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "hi-IN-secret",
+      "language": "hi-IN",
+      "text": "परीक्षण वातावरण का पासवर्ड: SAMPLE-HI-ONLY-PASS-62H।",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-HI-ONLY-PASS-62H"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "hi-IN-personal",
+      "language": "hi-IN",
+      "text": "काल्पनिक ग्राहक का नाम: परीक्षण ग्राहक लैम्ब्डा।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "परीक्षण ग्राहक लैम्ब्डा"
+      ],
+      "source": "model"
+    }
+  ]
+}

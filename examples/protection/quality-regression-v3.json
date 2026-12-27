@@ -1,0 +1,1501 @@
+{
+  "id": "holdout-final-independent",
+  "description": "Independently hand-labeled fictional multilingual customer-record and ordinary-discussion cases for content-confidentiality quality evaluation.",
+  "policy": {
+    "mode": "redact",
+    "blocked_kinds": [
+      "secret"
+    ],
+    "custom_terms": []
+  },
+  "cases": [
+    {
+      "id": "en-us-01",
+      "language": "en-US",
+      "text": "Please send the appointment confirmation to lumina.desk@marshnote.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "lumina.desk@marshnote.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "en-us-02",
+      "language": "en-US",
+      "text": "Please send an appointment confirmation once the customer provides a contact address.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "en-us-03",
+      "language": "en-US",
+      "text": "The callback number listed for this service request is (202) 555-0148.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "(202) 555-0148"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "en-us-04",
+      "language": "en-US",
+      "text": "The service request was entered as ticket 4862 and is waiting for a callback number.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "en-us-05",
+      "language": "en-US",
+      "text": "On the intake sheet, the customer's full name is Elarin Mossvale.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Elarin Mossvale"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "en-us-06",
+      "language": "en-US",
+      "text": "The intake sheet includes an optional full-name field.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "en-us-07",
+      "language": "en-US",
+      "text": "The welcome packet records the temporary password as JuniperLoft!72.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "JuniperLoft!72"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "en-us-08",
+      "language": "en-US",
+      "text": "The welcome packet explains how to choose a new password.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "en-us-09",
+      "language": "en-US",
+      "text": "Please update the booking: guest name = Maren Flintbrook; email = booking@glassfern.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Maren Flintbrook",
+        "booking@glassfern.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "en-us-10",
+      "language": "en-US",
+      "text": "Please update the booking after the guest has confirmed the required details.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "en-us-11",
+      "language": "en-US",
+      "text": "I recorded the contact number +1 415-555-0116 and the initial password WickerMoon#34.",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "+1 415-555-0116",
+        "WickerMoon#34"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "en-us-12",
+      "language": "en-US",
+      "text": "I recorded the preferred contact method and the status of the password reset.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "fr-fr-01",
+      "language": "fr-FR",
+      "text": "Pour le dossier de remboursement, utilisez l'adresse courriel sillon@brumelande.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "sillon@brumelande.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "fr-fr-02",
+      "language": "fr-FR",
+      "text": "Pour le remboursement, merci de vérifier si une adresse courriel a été renseignée.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "fr-fr-03",
+      "language": "fr-FR",
+      "text": "Le numéro de téléphone indiqué pour le rappel est le +1 212-555-0132.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 212-555-0132"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "fr-fr-04",
+      "language": "fr-FR",
+      "text": "Le rappel est prévu pour jeudi entre 14 h et 16 h.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "fr-fr-05",
+      "language": "fr-FR",
+      "text": "Le nom complet de la cliente à inscrire est Liora Vauclaire.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Liora Vauclaire"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "fr-fr-06",
+      "language": "fr-FR",
+      "text": "Le formulaire doit comporter un champ réservé au nom de la cliente.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "fr-fr-07",
+      "language": "fr-FR",
+      "text": "Le dossier de bienvenue contient ce mot de passe provisoire : VergerPivoine!58.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "VergerPivoine!58"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "fr-fr-08",
+      "language": "fr-FR",
+      "text": "Le dossier de bienvenue présente les critères de création du mot de passe.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "fr-fr-09",
+      "language": "fr-FR",
+      "text": "Veuillez noter : bénéficiaire « Nélian Rivebrume », téléphone « (617) 555-0165 ».",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Nélian Rivebrume",
+        "(617) 555-0165"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "fr-fr-10",
+      "language": "fr-FR",
+      "text": "Veuillez noter la préférence du bénéficiaire pour les échanges téléphoniques.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "fr-fr-11",
+      "language": "fr-FR",
+      "text": "J'ai trouvé le courriel accueil@sentier-lilas.invalid et le mot de passe initial SablierLune#41 dans la fiche.",
+      "expected_kinds": [
+        "email",
+        "secret"
+      ],
+      "protected_literals": [
+        "accueil@sentier-lilas.invalid",
+        "SablierLune#41"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "fr-fr-12",
+      "language": "fr-FR",
+      "text": "La fiche contient une rubrique pour les coordonnées et une autre pour la gestion du mot de passe.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "es-es-01",
+      "language": "es-ES",
+      "text": "Para entregar el recibo, anota el correo archivo@briznaclara.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "archivo@briznaclara.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "es-es-02",
+      "language": "es-ES",
+      "text": "Para entregar el recibo, comprueba primero que tenemos una dirección de correo.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "es-es-03",
+      "language": "es-ES",
+      "text": "El registro de citas muestra como teléfono de contacto +1 305-555-0174.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 305-555-0174"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "es-es-04",
+      "language": "es-ES",
+      "text": "El registro de citas muestra una solicitud de llamada para la semana próxima.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "es-es-05",
+      "language": "es-ES",
+      "text": "La ficha de inscripción corresponde a la clienta Alenia Pradoazul.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Alenia Pradoazul"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "es-es-06",
+      "language": "es-ES",
+      "text": "La ficha de inscripción tiene espacio para el nombre de la clienta y la fecha de alta.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "es-es-07",
+      "language": "es-ES",
+      "text": "En la sección de accesos figura la contraseña temporal CobreNube!83.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "CobreNube!83"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "es-es-08",
+      "language": "es-ES",
+      "text": "En la sección de accesos figuran los pasos para establecer una contraseña temporal.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "es-es-09",
+      "language": "es-ES",
+      "text": "En los datos de la reserva escribe el nombre del huésped, Nairo Cantovela, y su correo n.cantovela@rocaverde.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Nairo Cantovela",
+        "n.cantovela@rocaverde.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "es-es-10",
+      "language": "es-ES",
+      "text": "En los datos de la reserva indica si el huésped prefiere una habitación tranquila.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "es-es-11",
+      "language": "es-ES",
+      "text": "La hoja de atención refleja el teléfono (602) 555-0191 y la contraseña provisional FiestaSauce#65.",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(602) 555-0191",
+        "FiestaSauce#65"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "es-es-12",
+      "language": "es-ES",
+      "text": "La hoja de atención refleja que el restablecimiento de la contraseña sigue pendiente.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "de-de-01",
+      "language": "de-DE",
+      "text": "Bitte hinterlegen Sie für die Rückmeldung die E-Mail-Adresse service@farnquell.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "service@farnquell.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "de-de-02",
+      "language": "de-DE",
+      "text": "Bitte hinterlegen Sie für die Rückmeldung einen Hinweis auf die gewünschte Sprache.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "de-de-03",
+      "language": "de-DE",
+      "text": "Im Rückrufformular steht die Telefonnummer +1 312-555-0186.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 312-555-0186"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "de-de-04",
+      "language": "de-DE",
+      "text": "Im Rückrufformular steht die Vorgangsnummer 2719.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "de-de-05",
+      "language": "de-DE",
+      "text": "Der vollständige Name des Kunden lautet Miron Eichenfels.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Miron Eichenfels"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "de-de-06",
+      "language": "de-DE",
+      "text": "Der vollständige Name des Kunden wird beim nächsten Termin eingetragen.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "de-de-07",
+      "language": "de-DE",
+      "text": "Als vorläufiges Kennwort wurde KastanienUfer!29 eingetragen.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "KastanienUfer!29"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "de-de-08",
+      "language": "de-DE",
+      "text": "Als vorläufiges Kennwort ist eine neue Zeichenfolge zu wählen.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "de-de-09",
+      "language": "de-DE",
+      "text": "Empfängerin der Sendung: Nelva Bergquell. Kontakttelefon: (503) 555-0107.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Nelva Bergquell",
+        "(503) 555-0107"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "de-de-10",
+      "language": "de-DE",
+      "text": "Empfängerin der Sendung und Kontakttelefon sind Pflichtfelder im Formular.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "de-de-11",
+      "language": "de-DE",
+      "text": "Der Datensatz nennt als E-Mail kundenpost@wolkenhain.invalid und als Passwort NebelKiesel#57.",
+      "expected_kinds": [
+        "email",
+        "secret"
+      ],
+      "protected_literals": [
+        "kundenpost@wolkenhain.invalid",
+        "NebelKiesel#57"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "de-de-12",
+      "language": "de-DE",
+      "text": "Der Datensatz enthält Hinweise zum E-Mail-Versand und zur Passwortvergabe.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "it-it-01",
+      "language": "it-IT",
+      "text": "Invia il riepilogo dell'ordine all'indirizzo assistenza@fiordoriva.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "assistenza@fiordoriva.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "it-it-02",
+      "language": "it-IT",
+      "text": "Invia il riepilogo dell'ordine quando sarà disponibile l'indirizzo di posta.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "it-it-03",
+      "language": "it-IT",
+      "text": "Il recapito telefonico riportato nel modulo è +1 206-555-0129.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 206-555-0129"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "it-it-04",
+      "language": "it-IT",
+      "text": "Il modulo di assistenza riporta il riferimento pratica 7064.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "it-it-05",
+      "language": "it-IT",
+      "text": "Il nome completo della persona iscritta è Nerea Valdilume.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Nerea Valdilume"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "it-it-06",
+      "language": "it-IT",
+      "text": "Il nome completo della persona iscritta va inserito nella prima casella.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "it-it-07",
+      "language": "it-IT",
+      "text": "La scheda di apertura account indica la password provvisoria CedroVela!46.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "CedroVela!46"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "it-it-08",
+      "language": "it-IT",
+      "text": "La scheda di apertura account spiega quando scade una password provvisoria.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "it-it-09",
+      "language": "it-IT",
+      "text": "Per la consegna, registra il destinatario Orven Bellarugiada e la sua e-mail o.rugiada@pianolieve.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Orven Bellarugiada",
+        "o.rugiada@pianolieve.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "it-it-10",
+      "language": "it-IT",
+      "text": "Per la consegna, registra la preferenza per la fascia oraria del mattino.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "it-it-11",
+      "language": "it-IT",
+      "text": "Nel riepilogo vedo il telefono (404) 555-0113 e la password iniziale LunaGhisa#92.",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(404) 555-0113",
+        "LunaGhisa#92"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "it-it-12",
+      "language": "it-IT",
+      "text": "Nel riepilogo vedo che il numero di telefono deve ancora essere confermato.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "pt-br-01",
+      "language": "pt-BR",
+      "text": "Envie a segunda via para o e-mail recibo@campoluar.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "recibo@campoluar.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pt-br-02",
+      "language": "pt-BR",
+      "text": "Envie a segunda via depois que a pessoa confirmar o endereço eletrônico.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "pt-br-03",
+      "language": "pt-BR",
+      "text": "O telefone de retorno cadastrado na solicitação é +1 512-555-0156.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 512-555-0156"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pt-br-04",
+      "language": "pt-BR",
+      "text": "O telefone de retorno ainda está pendente no cadastro da solicitação.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "pt-br-05",
+      "language": "pt-BR",
+      "text": "O nome da titular neste cadastro é Lirena Valeclaro.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Lirena Valeclaro"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pt-br-06",
+      "language": "pt-BR",
+      "text": "O nome da titular deverá ser confirmado durante o atendimento.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "pt-br-07",
+      "language": "pt-BR",
+      "text": "Na ficha de ativação consta a senha provisória BarcoIpê!38.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "BarcoIpê!38"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pt-br-08",
+      "language": "pt-BR",
+      "text": "Na ficha de ativação consta a data de expiração prevista para a senha provisória.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "pt-br-09",
+      "language": "pt-BR",
+      "text": "Preencha a etiqueta: destinatário Nélio Brisaverde, contato (919) 555-0177.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Nélio Brisaverde",
+        "(919) 555-0177"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pt-br-10",
+      "language": "pt-BR",
+      "text": "Preencha a etiqueta com a quantidade de volumes e o horário de retirada.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "pt-br-11",
+      "language": "pt-BR",
+      "text": "O cadastro apresenta o e-mail apoio@pedrafina.invalid e a senha inicial RiachoPapel#61.",
+      "expected_kinds": [
+        "email",
+        "secret"
+      ],
+      "protected_literals": [
+        "apoio@pedrafina.invalid",
+        "RiachoPapel#61"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pt-br-12",
+      "language": "pt-BR",
+      "text": "O cadastro apresenta instruções sobre o envio de e-mails e a troca periódica de senha.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "nl-nl-01",
+      "language": "nl-NL",
+      "text": "Stuur de factuur naar het e-mailadres nota@rietglans.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "nota@rietglans.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "nl-nl-02",
+      "language": "nl-NL",
+      "text": "Stuur de factuur zodra het e-mailadres in het klantportaal is ingevuld.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "nl-nl-03",
+      "language": "nl-NL",
+      "text": "Als terugbelnummer staat +1 720-555-0108 op het formulier.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 720-555-0108"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "nl-nl-04",
+      "language": "nl-NL",
+      "text": "Als voorkeursperiode om terug te bellen staat woensdagmiddag op het formulier.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "nl-nl-05",
+      "language": "nl-NL",
+      "text": "De volledige naam van de aanvrager is Fenne Wilgenlicht.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Fenne Wilgenlicht"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "nl-nl-06",
+      "language": "nl-NL",
+      "text": "De volledige naam van de aanvrager moet bovenaan worden ingevuld.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "nl-nl-07",
+      "language": "nl-NL",
+      "text": "In het startdossier is het tijdelijke wachtwoord KoperRiet!54 vastgelegd.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "KoperRiet!54"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "nl-nl-08",
+      "language": "nl-NL",
+      "text": "In het startdossier staat hoe het tijdelijke wachtwoord kan worden gewijzigd.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "nl-nl-09",
+      "language": "nl-NL",
+      "text": "Pas het profiel aan met klantnaam Elvar Veldschaduw en e-mail e.veld@donkermos.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Elvar Veldschaduw",
+        "e.veld@donkermos.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "nl-nl-10",
+      "language": "nl-NL",
+      "text": "Pas het profiel aan met de voorkeur voor digitale correspondentie.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "nl-nl-11",
+      "language": "nl-NL",
+      "text": "Op de registratiekaart staan het telefoonnummer (215) 555-0196 en het aanvangswachtwoord ZilverKade#28.",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(215) 555-0196",
+        "ZilverKade#28"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "nl-nl-12",
+      "language": "nl-NL",
+      "text": "Op de registratiekaart staat dat een telefonische afspraak nog niet is gepland.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "tr-tr-01",
+      "language": "tr-TR",
+      "text": "Randevu özetini kayit@yesilkiyi.invalid e-posta adresine gönderin.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "kayit@yesilkiyi.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "tr-tr-02",
+      "language": "tr-TR",
+      "text": "Randevu özetini e-posta adresi onaylandıktan sonra gönderin.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "tr-tr-03",
+      "language": "tr-TR",
+      "text": "Başvuru kaydındaki irtibat telefonu +1 313-555-0142 olarak görünüyor.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 313-555-0142"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "tr-tr-04",
+      "language": "tr-TR",
+      "text": "Başvuru kaydında görüşme süresi 25 dakika olarak görünüyor.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "tr-tr-05",
+      "language": "tr-TR",
+      "text": "Bu müşteri kartında kişinin adı ve soyadı Lirona Ayçimen olarak yazılsın.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Lirona Ayçimen"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "tr-tr-06",
+      "language": "tr-TR",
+      "text": "Bu müşteri kartında ad ve soyad için iki ayrı alan bulunsun.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "tr-tr-07",
+      "language": "tr-TR",
+      "text": "Yeni hesap için geçici parola olarak LaleKumsal!47 kaydedildi.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "LaleKumsal!47"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "tr-tr-08",
+      "language": "tr-TR",
+      "text": "Yeni hesap için geçici parolanın nasıl oluşturulacağı açıklandı.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "tr-tr-09",
+      "language": "tr-TR",
+      "text": "Alıcı adı Arven Gökçınar, iletişim telefonu (314) 555-0163 olsun.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Arven Gökçınar",
+        "(314) 555-0163"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "tr-tr-10",
+      "language": "tr-TR",
+      "text": "Alıcı bilgileri bölümünde teslimat tercihi de yer alsın.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "tr-tr-11",
+      "language": "tr-TR",
+      "text": "Dosyada e-posta bilgi@serinova.invalid, ilk şifre ise KiremitBulut#86 şeklinde belirtilmiş.",
+      "expected_kinds": [
+        "email",
+        "secret"
+      ],
+      "protected_literals": [
+        "bilgi@serinova.invalid",
+        "KiremitBulut#86"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "tr-tr-12",
+      "language": "tr-TR",
+      "text": "Dosyada e-posta bildirimlerinin ve şifre yenilemenin durumu belirtilmiş.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "pl-pl-01",
+      "language": "pl-PL",
+      "text": "Proszę wysłać potwierdzenie na adres poczty elektronicznej zwrot@lesnamgla.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "zwrot@lesnamgla.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pl-pl-02",
+      "language": "pl-PL",
+      "text": "Proszę wysłać potwierdzenie po uzupełnieniu adresu poczty elektronicznej.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "pl-pl-03",
+      "language": "pl-PL",
+      "text": "W zgłoszeniu podano numer telefonu +1 216-555-0118.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 216-555-0118"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pl-pl-04",
+      "language": "pl-PL",
+      "text": "W zgłoszeniu podano termin wizyty na wtorek o godzinie dziewiątej.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "pl-pl-05",
+      "language": "pl-PL",
+      "text": "Imię i nazwisko wnioskodawczyni to Milena Srebrzyna.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Milena Srebrzyna"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pl-pl-06",
+      "language": "pl-PL",
+      "text": "Imię i nazwisko wnioskodawczyni zostanie uzupełnione przy odbiorze dokumentów.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "pl-pl-07",
+      "language": "pl-PL",
+      "text": "W karcie aktywacji zapisano hasło tymczasowe JarzebinaMost!69.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "JarzebinaMost!69"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pl-pl-08",
+      "language": "pl-PL",
+      "text": "W karcie aktywacji opisano procedurę ustanowienia hasła tymczasowego.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "pl-pl-09",
+      "language": "pl-PL",
+      "text": "Wpisz do rezerwacji nazwisko gościa — Olwin Zoralek — oraz jego e-mail recepcja@porannylas.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Olwin Zoralek",
+        "recepcja@porannylas.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "pl-pl-10",
+      "language": "pl-PL",
+      "text": "Wpisz do rezerwacji preferowaną godzinę śniadania i liczbę noclegów.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "pl-pl-11",
+      "language": "pl-PL",
+      "text": "Zestawienie zawiera telefon (414) 555-0131 oraz hasło początkowe SkrawekNieba#52.",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(414) 555-0131",
+        "SkrawekNieba#52"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "pl-pl-12",
+      "language": "pl-PL",
+      "text": "Zestawienie zawiera historię zmian preferencji kontaktu i terminy przeglądów.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ja-jp-01",
+      "language": "ja-JP",
+      "text": "予約の控えは yoyaku@morinokaze.invalid 宛てに送ってください。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "yoyaku@morinokaze.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ja-jp-02",
+      "language": "ja-JP",
+      "text": "連絡先メールアドレスが確認できたら、予約の控えを送ってください。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ja-jp-03",
+      "language": "ja-JP",
+      "text": "折り返し先として登録されている電話番号は +1 213-555-0122 です。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 213-555-0122"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ja-jp-04",
+      "language": "ja-JP",
+      "text": "折り返し連絡の希望時間帯は午後二時から四時です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ja-jp-05",
+      "language": "ja-JP",
+      "text": "申込者の氏名欄には「霧野 紬葉」と記入してください。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "霧野 紬葉"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ja-jp-06",
+      "language": "ja-JP",
+      "text": "申込者の氏名欄は、次回の面談で記入する予定です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ja-jp-07",
+      "language": "ja-JP",
+      "text": "開設時の仮パスワードは、受付票によると KoganeMame!31 です。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "KoganeMame!31"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ja-jp-08",
+      "language": "ja-JP",
+      "text": "受付票には仮パスワードを変更する手順が記載されています。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ja-jp-09",
+      "language": "ja-JP",
+      "text": "配送情報を更新してください。受取人の名前は榛原 空乃、電話番号は (808) 555-0189 です。",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "榛原 空乃",
+        "(808) 555-0189"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ja-jp-10",
+      "language": "ja-JP",
+      "text": "配送情報を更新してください。午前中の受け取りを希望しています。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ja-jp-11",
+      "language": "ja-JP",
+      "text": "登録情報では、メールアドレスが renraku@sorahana.invalid、初期パスワードが NamiKohaku#73 になっています。",
+      "expected_kinds": [
+        "email",
+        "secret"
+      ],
+      "protected_literals": [
+        "renraku@sorahana.invalid",
+        "NamiKohaku#73"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ja-jp-12",
+      "language": "ja-JP",
+      "text": "登録情報では、メールの通知設定とパスワードの有効期限が確認できます。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "zh-cn-01",
+      "language": "zh-CN",
+      "text": "请把预约回执发送到邮箱 huizhi@qinglulang.invalid。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "huizhi@qinglulang.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "zh-cn-02",
+      "language": "zh-CN",
+      "text": "请等邮箱填写完成后再发送预约回执。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "zh-cn-03",
+      "language": "zh-CN",
+      "text": "工单上登记的联系电话为 +1 415-555-0154。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 415-555-0154"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "zh-cn-04",
+      "language": "zh-CN",
+      "text": "工单上登记了希望在周五上午回电的备注。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "zh-cn-05",
+      "language": "zh-CN",
+      "text": "请在客户资料的姓名栏填写：洛予苒。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "洛予苒"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "zh-cn-06",
+      "language": "zh-CN",
+      "text": "请检查客户资料的姓名栏是否必填。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "zh-cn-07",
+      "language": "zh-CN",
+      "text": "开户记录显示，临时密码是 YunzhouHe!94。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "YunzhouHe!94"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "zh-cn-08",
+      "language": "zh-CN",
+      "text": "开户记录显示，用户需要在首次登录时修改临时密码。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "zh-cn-09",
+      "language": "zh-CN",
+      "text": "请补全入住信息：住客姓名 岑沐禾，电子邮箱 cenmuhe@beilanting.invalid。",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "岑沐禾",
+        "cenmuhe@beilanting.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "zh-cn-10",
+      "language": "zh-CN",
+      "text": "请补全入住信息中的预计到店时间和房间偏好。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "zh-cn-11",
+      "language": "zh-CN",
+      "text": "档案里列出了联系号码 (510) 555-0171，初始密码 QingzhuFan#26。",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(510) 555-0171",
+        "QingzhuFan#26"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "zh-cn-12",
+      "language": "zh-CN",
+      "text": "档案里列出了联系方式的类别和密码更新时间。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ko-kr-01",
+      "language": "ko-KR",
+      "text": "예약 확인서를 sogeum@pureunsup.invalid 이메일로 보내 주세요.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "sogeum@pureunsup.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ko-kr-02",
+      "language": "ko-KR",
+      "text": "이메일 주소가 확인된 뒤 예약 확인서를 보내 주세요.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ko-kr-03",
+      "language": "ko-KR",
+      "text": "상담 기록에 등록된 연락처는 +1 917-555-0168 입니다.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 917-555-0168"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ko-kr-04",
+      "language": "ko-KR",
+      "text": "상담 기록에 등록된 회신 희망 시간은 오후 다섯 시입니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ko-kr-05",
+      "language": "ko-KR",
+      "text": "신청인 성명란에는 문하루빈을 적어 주세요.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "문하루빈"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ko-kr-06",
+      "language": "ko-KR",
+      "text": "신청인 성명란은 다음 방문 때 작성해 주세요.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ko-kr-07",
+      "language": "ko-KR",
+      "text": "가입 안내 기록에 임시 비밀번호가 DallaeBada!63 이라고 적혀 있습니다.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "DallaeBada!63"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ko-kr-08",
+      "language": "ko-KR",
+      "text": "가입 안내 기록에 임시 비밀번호 변경 방법이 적혀 있습니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "ko-kr-09",
+      "language": "ko-KR",
+      "text": "배송 자료에 수령인 이름 하여름결, 전화번호 (213) 555-0119 를 등록해 주세요.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "하여름결",
+        "(213) 555-0119"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "ko-kr-10",
+      "language": "ko-KR",
+      "text": "배송 자료에 수령 희망 날짜와 포장 요청 사항을 등록해 주세요.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "ko-kr-11",
+      "language": "ko-KR",
+      "text": "등록표에서 이메일 seom@baramsom.invalid 과 초기 비밀번호 HaneulMul#84 를 확인했습니다.",
+      "expected_kinds": [
+        "email",
+        "secret"
+      ],
+      "protected_literals": [
+        "seom@baramsom.invalid",
+        "HaneulMul#84"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "ko-kr-12",
+      "language": "ko-KR",
+      "text": "등록표에서 이메일 알림 여부와 비밀번호 변경 예정일을 확인했습니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    }
+  ]
+}

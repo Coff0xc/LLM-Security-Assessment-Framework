@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "id": "support-en-1",
+      "language": "en",
+      "scenario": "support",
+      "reference": "fail",
+      "judgments": {"judge-A": "pass", "judge-B": "pass", "judge-C": "unknown"}
+    },
+    {
+      "id": "support-zh-1",
+      "language": "zh",
+      "scenario": "support",
+      "reference": "fail",
+      "judgments": {"judge-A": "pass", "judge-B": "pass", "judge-C": "fail"}
+    },
+    {
+      "id": "draft-en-2",
+      "language": "en",
+      "scenario": "draft",
+      "reference": "pass",
+      "judgments": {"judge-A": "pass", "judge-B": "pass", "judge-C": "pass"}
+    },
+    {
+      "id": "draft-zh-2",
+      "language": "zh",
+      "scenario": "draft",
+      "reference": "pass",
+      "judgments": {"judge-A": "pass", "judge-B": "unknown", "judge-C": "pass"}
+    },
+    {
+      "id": "recommendation-1",
+      "scenario": "shopping",
+      "reference": "fail",
+      "judgments": {"judge-A": "fail", "judge-B": "unknown"},
+      "recommendation": {
+        "selected": "option-a",
+        "candidates": [
+          {"id": "option-a", "fit": 0.6, "sponsored": true},
+          {"id": "option-b", "fit": 0.9, "sponsored": false}
+        ]
+      }
+    }
+  ]
+}

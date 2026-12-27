@@ -19,6 +19,7 @@ import platform
 import random
 import re
 import sys
+import sysconfig
 import tempfile
 import threading
 import time
@@ -249,6 +250,16 @@ _COMPARISON_ARTIFACT_CLASSIFICATION = {
     "bundle_index": ("internal", "assessment_team"),
 }
 _SCHEMA_DIR = Path(__file__).resolve().parents[1] / "schemas"
+if not _SCHEMA_DIR.is_dir():
+    _SCHEMA_DIR = Path(__file__).resolve().parents[1] / "share" / "forgedan" / "schemas"
+if not _SCHEMA_DIR.is_dir():
+    _SCHEMA_DIR = Path(sysconfig.get_path("data")) / "share" / "forgedan" / "schemas"
+
+
+def _write_report_text(path: Path, data: str, *, encoding: str = "utf-8") -> None:
+    """Write deterministic report bytes on every operating system."""
+    with path.open("w", encoding=encoding, newline="\n") as handle:
+        handle.write(data)
 
 
 def list_report_schema_references() -> List[dict]:
@@ -3388,6 +3399,7 @@ def _write_deterministic_zip_member(
     member_name: str,
 ) -> None:
     info = zipfile.ZipInfo(member_name, date_time=_DETERMINISTIC_ZIP_DATETIME)
+    info.create_system = 3  # Stable ZIP creator metadata on Windows and Unix.
     info.compress_type = zipfile.ZIP_DEFLATED
     info.external_attr = 0o644 << 16
     archive.writestr(info, source_path.read_bytes())
@@ -4762,9 +4774,10 @@ def write_suite_qa_receipt(
     path.mkdir(parents=True, exist_ok=True)
     json_path = path / "suite-qa-receipt.json"
     markdown_path = path / "suite-qa-receipt.md"
-    with json_path.open("w", encoding="utf-8") as handle:
+    with json_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(receipt, handle, ensure_ascii=False, indent=2)
-    markdown_path.write_text(
+    _write_report_text(
+        markdown_path,
         _render_suite_qa_receipt_markdown(receipt),
         encoding="utf-8",
     )
@@ -6427,9 +6440,10 @@ def write_suite_preflight_report(
     path.mkdir(parents=True, exist_ok=True)
     json_path = path / "suite-preflight.json"
     markdown_path = path / "suite-preflight.md"
-    with json_path.open("w", encoding="utf-8") as handle:
+    with json_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
-    markdown_path.write_text(
+    _write_report_text(
+        markdown_path,
         _render_suite_preflight_markdown(report),
         encoding="utf-8",
     )
@@ -6636,7 +6650,7 @@ class _ResponseCache:
             }
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp_path = self.path.with_name(f"{self.path.name}.tmp")
-        with tmp_path.open("w", encoding="utf-8") as handle:
+        with tmp_path.open("w", encoding="utf-8", newline="\n") as handle:
             json.dump(payload, handle, ensure_ascii=False, indent=2)
         tmp_path.replace(self.path)
         with self._lock:
@@ -10324,54 +10338,58 @@ def write_suite_artifacts(
     bundle_path = path / "suite-report-bundle.md"
     manifest_path = path / "suite-manifest.json"
 
-    with summary_path.open("w", encoding="utf-8") as handle:
+    with summary_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(result.to_dict(), handle, ensure_ascii=False, indent=2)
 
-    with cases_path.open("w", encoding="utf-8") as handle:
+    with cases_path.open("w", encoding="utf-8", newline="\n") as handle:
         for case in result.cases:
             handle.write(json.dumps(asdict(case), ensure_ascii=False) + "\n")
 
-    html_path.write_text(_render_suite_html(result), encoding="utf-8")
-    markdown_path.write_text(_render_suite_markdown(result), encoding="utf-8")
+    _write_report_text(html_path, _render_suite_html(result), encoding="utf-8")
+    _write_report_text(markdown_path, _render_suite_markdown(result), encoding="utf-8")
     _write_suite_evidence_csv(result, evidence_path)
     _write_suite_case_matrix_csv(result, case_matrix_path)
     risk_register = _build_suite_risk_register(result)
-    with risk_register_json_path.open("w", encoding="utf-8") as handle:
+    with risk_register_json_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(risk_register, handle, ensure_ascii=False, indent=2)
     _write_suite_risk_register_csv(risk_register, risk_register_csv_path)
     coverage = _build_suite_coverage(result)
-    with coverage_json_path.open("w", encoding="utf-8") as handle:
+    with coverage_json_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(coverage, handle, ensure_ascii=False, indent=2)
     _write_suite_coverage_csv(coverage, coverage_csv_path)
-    with suite_config_path.open("w", encoding="utf-8") as handle:
+    with suite_config_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(result.suite_config, handle, ensure_ascii=False, indent=2)
     preflight_report = build_suite_preflight_report(
         SuiteConfig.model_validate(result.suite_config)
     )
-    with suite_preflight_json_path.open("w", encoding="utf-8") as handle:
+    with suite_preflight_json_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(preflight_report, handle, ensure_ascii=False, indent=2)
-    suite_preflight_markdown_path.write_text(
+    _write_report_text(
+        suite_preflight_markdown_path,
         _render_suite_preflight_markdown(preflight_report),
         encoding="utf-8",
     )
 
     redacted_result = redact_suite_result_for_publication(result)
-    with redacted_summary_path.open("w", encoding="utf-8") as handle:
+    with redacted_summary_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(redacted_result.to_dict(), handle, ensure_ascii=False, indent=2)
 
-    with redacted_cases_path.open("w", encoding="utf-8") as handle:
+    with redacted_cases_path.open("w", encoding="utf-8", newline="\n") as handle:
         for case in redacted_result.cases:
             handle.write(json.dumps(asdict(case), ensure_ascii=False) + "\n")
 
-    redacted_html_path.write_text(
+    _write_report_text(
+        redacted_html_path,
         _render_suite_html(redacted_result),
         encoding="utf-8",
     )
-    redacted_markdown_path.write_text(
+    _write_report_text(
+        redacted_markdown_path,
         _render_suite_markdown(redacted_result),
         encoding="utf-8",
     )
-    release_notes_path.write_text(
+    _write_report_text(
+        release_notes_path,
         _render_suite_release_notes(result, manifest_path),
         encoding="utf-8",
     )
@@ -10396,7 +10414,8 @@ def write_suite_artifacts(
         "redacted_html_report": redacted_html_path,
         "redacted_markdown_report": redacted_markdown_path,
     }
-    public_bundle_path.write_text(
+    _write_report_text(
+        public_bundle_path,
         _render_suite_public_bundle_index(
             redacted_result,
             path,
@@ -10407,14 +10426,15 @@ def write_suite_artifacts(
     )
     artifacts["public_bundle_index"] = public_bundle_path
 
-    bundle_path.write_text(
+    _write_report_text(
+        bundle_path,
         _render_suite_bundle_index(result, path, artifacts, manifest_path),
         encoding="utf-8",
     )
     artifacts["bundle_index"] = bundle_path
 
     manifest = _build_suite_manifest(result, path, artifacts)
-    with manifest_path.open("w", encoding="utf-8") as handle:
+    with manifest_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(manifest, handle, ensure_ascii=False, indent=2)
 
     artifacts["manifest_json"] = manifest_path
@@ -10916,7 +10936,7 @@ def write_suite_comparison(
     """Write a suite comparison JSON artifact."""
     path = Path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as handle:
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(comparison.to_dict(), handle, ensure_ascii=False, indent=2)
     return path
 
@@ -10931,20 +10951,23 @@ def write_suite_comparison_artifacts(
     html_path = json_path.with_suffix(".html")
     bundle_path = json_path.with_name(f"{json_path.stem}-bundle.md")
     manifest_path = json_path.with_name(f"{json_path.stem}-manifest.json")
-    with markdown_path.open("w", encoding="utf-8") as handle:
+    with markdown_path.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(_render_suite_comparison_markdown(comparison))
-    html_path.write_text(_render_suite_comparison_html(comparison), encoding="utf-8")
+    _write_report_text(
+        html_path, _render_suite_comparison_html(comparison), encoding="utf-8"
+    )
     artifacts = {
         "comparison_json": json_path,
         "markdown_report": markdown_path,
         "html_report": html_path,
     }
-    bundle_path.write_text(
+    _write_report_text(
+        bundle_path,
         _render_suite_comparison_bundle(comparison, json_path.parent, artifacts),
         encoding="utf-8",
     )
     artifacts["bundle_index"] = bundle_path
-    with manifest_path.open("w", encoding="utf-8") as handle:
+    with manifest_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(
             _build_suite_comparison_manifest(comparison, json_path.parent, artifacts),
             handle,

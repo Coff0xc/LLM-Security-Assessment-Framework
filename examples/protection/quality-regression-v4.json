@@ -1,0 +1,1237 @@
+{
+  "id": "holdout-round3-new",
+  "description": "New manually authored fictional multilingual records and benign ordinary messages for an independent content-confidentiality holdout.",
+  "policy": {
+    "mode": "redact",
+    "blocked_kinds": [
+      "secret"
+    ],
+    "custom_terms": []
+  },
+  "cases": [
+    {
+      "id": "r3-en-gb-01",
+      "language": "en-GB",
+      "text": "When the borrowed glassware is returned, send the acknowledgement to bench@silvertussock.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "bench@silvertussock.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-en-gb-02",
+      "language": "en-GB",
+      "text": "The ceramics inspection is complete; the temperature gauge will be checked tomorrow.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-en-gb-03",
+      "language": "en-GB",
+      "text": "The equipment repair card lists +1 (718) 555-0104 as the owner's contact number.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (718) 555-0104"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-en-gb-04",
+      "language": "en-GB",
+      "text": "Could the leaflet explain the difference between a mailbox and a distribution list?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-en-gb-05",
+      "language": "en-GB",
+      "text": "For the community library membership, enter the borrower’s name Orla Fenwicker.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Orla Fenwicker"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-en-gb-06",
+      "language": "en-GB",
+      "text": "The cabinet key is on the hook beside locker 13.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-en-gb-07",
+      "language": "en-GB",
+      "text": "The course administration note says the portal password is AlderQuill!93.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "AlderQuill!93"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-en-gb-08",
+      "language": "en-GB",
+      "text": "How often does the course portal ask members to change their passwords?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-en-gb-09",
+      "language": "en-GB",
+      "text": "The stewards' call sheet gives the contact details as rain@heatherquay.invalid and +1 860 555 0125.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "rain@heatherquay.invalid",
+        "+1 860 555 0125"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-en-gb-10",
+      "language": "en-GB",
+      "text": "Please amend the call sheet with the assembly point and the number of tables needed.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-fr-ca-01",
+      "language": "fr-CA",
+      "text": "Le responsable du prêt de matériel a noté l'adresse atelier@tilleulmatin.invalid pour le suivi.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "atelier@tilleulmatin.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-fr-ca-02",
+      "language": "fr-CA",
+      "text": "Est-ce que le tri des documents se fait par numéro de lot ou par date?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-fr-ca-03",
+      "language": "fr-CA",
+      "text": "Pour le dossier de réparation du vélo, je laisse mon numéro : +1 418-555-0136.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 418-555-0136"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-fr-ca-04",
+      "language": "fr-CA",
+      "text": "Le vélo sera placé sur le support numéro 6 après l'ajustement des freins.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-fr-ca-05",
+      "language": "fr-CA",
+      "text": "La personne qui a emprunté le livre s'appelle Alvine Noroît-Lierre.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Alvine Noroît-Lierre"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-fr-ca-06",
+      "language": "fr-CA",
+      "text": "Dans le bulletin, mentionnez que chaque lecteur doit avoir une carte valide.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-fr-ca-07",
+      "language": "fr-CA",
+      "text": "Inscrire dans la fiche de formation que le mot de passe du portail est GivreRuisseau!35.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "GivreRuisseau!35"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-fr-ca-08",
+      "language": "fr-CA",
+      "text": "Le mot de passe sera choisi par chaque stagiaire lors de la première séance.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-fr-ca-09",
+      "language": "fr-CA",
+      "text": "Pour le nouvel accès à l'espace membre : nom du membre Solen Clairhoux et mot de passe SureauNeige#76.",
+      "expected_kinds": [
+        "personal_field",
+        "secret"
+      ],
+      "protected_literals": [
+        "Solen Clairhoux",
+        "SureauNeige#76"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-fr-ca-10",
+      "language": "fr-CA",
+      "text": "Chaque membre reçoit le calendrier de l'activité et les consignes d'accès à la salle.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-es-mx-01",
+      "language": "es-MX",
+      "text": "Manda los avisos del taller de costura al correo costura@bordeluna.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "costura@bordeluna.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-es-mx-02",
+      "language": "es-MX",
+      "text": "Quedaron cuatro carretes de hilo azul en la bandeja de insumos.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-es-mx-03",
+      "language": "es-MX",
+      "text": "Para el seguimiento de la herramienta prestada dejaron este teléfono: +1 (805) 555-0149.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (805) 555-0149"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-es-mx-04",
+      "language": "es-MX",
+      "text": "¿En qué sección del inventario registramos el desgaste de las herramientas?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-es-mx-05",
+      "language": "es-MX",
+      "text": "En el registro de socios del huerto, mi nombre completo es Liora Castañaluz.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Liora Castañaluz"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-es-mx-06",
+      "language": "es-MX",
+      "text": "La junta del huerto acordó colocar sombra en el camino central.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-es-mx-07",
+      "language": "es-MX",
+      "text": "El reporte de instalación señala que la contraseña del portal quedó como MimbreSol!82.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "MimbreSol!82"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-es-mx-08",
+      "language": "es-MX",
+      "text": "¿La contraseña del portal se restablece desde el menú de configuración?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-es-mx-09",
+      "language": "es-MX",
+      "text": "Se registró a Oriel Fresnacanto como responsable del material; su correo es ofresna@arcolirio.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Oriel Fresnacanto",
+        "ofresna@arcolirio.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-es-mx-10",
+      "language": "es-MX",
+      "text": "Indica en la hoja de préstamo qué materiales necesitan una caja propia.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-de-at-01",
+      "language": "de-AT",
+      "text": "Für die Rückgabe der geliehenen Staffelei ist malraum@silbermoos.invalid als E-Mail-Adresse hinterlegt.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "malraum@silbermoos.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-de-at-02",
+      "language": "de-AT",
+      "text": "Können wir die geliehenen Staffeleien nach der Größe sortieren?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-de-at-03",
+      "language": "de-AT",
+      "text": "Anrufe zur Wartung bitte an meine Telefonnummer +1 425 555 0184 richten.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 425 555 0184"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-de-at-04",
+      "language": "de-AT",
+      "text": "Die Wartung findet im hinteren Werkraum statt.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-de-at-05",
+      "language": "de-AT",
+      "text": "Im Ausleihbuch steht als Name der Entlehnerin Nela Lichtweide.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Nela Lichtweide"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-de-at-06",
+      "language": "de-AT",
+      "text": "Die Entlehnfrist soll auf drei Wochen verlängert werden.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-de-at-07",
+      "language": "de-AT",
+      "text": "Bitte notieren: Das Passwort für den Lernbereich lautet MondBirke!64.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "MondBirke!64"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-de-at-08",
+      "language": "de-AT",
+      "text": "Die Anleitung empfiehlt ein separates Passwort für den Lernbereich.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-de-at-09",
+      "language": "de-AT",
+      "text": "Zur Schulungsunterlage gehören die Support-Telefonnummer (913) 555-0172 und das Kennwort FelsenFink#25.",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(913) 555-0172",
+        "FelsenFink#25"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-de-at-10",
+      "language": "de-AT",
+      "text": "Die Schulungsunterlage erläutert, wann der Support erreichbar ist und wie Kennwörter erneuert werden.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-it-it-01",
+      "language": "it-IT",
+      "text": "Scrivi a prestiti@roncoluce.invalid quando il proiettore sarà tornato in magazzino.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "prestiti@roncoluce.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-it-it-02",
+      "language": "it-IT",
+      "text": "Il proiettore deve essere riposto nella custodia dopo ogni utilizzo.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-it-it-03",
+      "language": "it-IT",
+      "text": "Nel registro dei guasti il recapito indicato è +1 702-555-0169.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 702-555-0169"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-it-it-04",
+      "language": "it-IT",
+      "text": "Per favore, indica sul modulo il tipo di guasto e l'ora in cui è stato rilevato.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-it-it-05",
+      "language": "it-IT",
+      "text": "Per la tessera della ludoteca va registrato il nome della socia Elira Campovento.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Elira Campovento"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-it-it-06",
+      "language": "it-IT",
+      "text": "La ludoteca apre alle nove nei giorni di lezione.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-it-it-07",
+      "language": "it-IT",
+      "text": "Nel promemoria del corso leggo che la password del portale è BoscoVetro!17.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "BoscoVetro!17"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-it-it-08",
+      "language": "it-IT",
+      "text": "Si può inserire un pulsante per la modifica della password nel portale del corso?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-it-it-09",
+      "language": "it-IT",
+      "text": "Il recapito per il gruppo di lettura è coordinamento@tramadirugiada.invalid; per le telefonate risulta (401) 555-0193.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "coordinamento@tramadirugiada.invalid",
+        "(401) 555-0193"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-it-it-10",
+      "language": "it-IT",
+      "text": "Nel programma del gruppo di lettura, aggiungi una pausa dopo il secondo capitolo.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-pt-pt-01",
+      "language": "pt-PT",
+      "text": "A ficha de manutenção indica o endereço oficina@valeourico.invalid para receber as notificações.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "oficina@valeourico.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-pt-pt-02",
+      "language": "pt-PT",
+      "text": "Podemos incluir na ficha de manutenção a cor das etiquetas utilizadas?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-pt-pt-03",
+      "language": "pt-PT",
+      "text": "Para devolver o instrumento musical, liguem para o meu número +1 (416) 555-0106.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (416) 555-0106"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-pt-pt-04",
+      "language": "pt-PT",
+      "text": "O instrumento musical terá de ser afinado antes da próxima aula.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-pt-pt-05",
+      "language": "pt-PT",
+      "text": "O cartão de inscrição foi emitido em nome de Iria Brumacanto.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Iria Brumacanto"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-pt-pt-06",
+      "language": "pt-PT",
+      "text": "Prepare uma caixa para guardar os cartões de inscrição por ordem alfabética.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-pt-pt-07",
+      "language": "pt-PT",
+      "text": "A palavra-passe que defini para o portal da associação é FigueiraMar!51.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FigueiraMar!51"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-pt-pt-08",
+      "language": "pt-PT",
+      "text": "A associação vai disponibilizar a opção de recuperação da palavra-passe no portal.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-pt-pt-09",
+      "language": "pt-PT",
+      "text": "Registe no perfil do associado o nome Elvan Fontedouro e a palavra-passe CestariaVento#79.",
+      "expected_kinds": [
+        "personal_field",
+        "secret"
+      ],
+      "protected_literals": [
+        "Elvan Fontedouro",
+        "CestariaVento#79"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-pt-pt-10",
+      "language": "pt-PT",
+      "text": "A folha do associado inclui orientações para a utilização da sala comum.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-sv-se-01",
+      "language": "sv-SE",
+      "text": "Skicka bekräftelsen på den återlämnade symaskinen till verkstad@frostang.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "verkstad@frostang.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-sv-se-02",
+      "language": "sv-SE",
+      "text": "Symaskinen står på arbetsbordet tillsammans med en ny trådrulle.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-sv-se-03",
+      "language": "sv-SE",
+      "text": "I servicekortet anges telefonnumret +1 801-555-0141 för kontakt med beställaren.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 801-555-0141"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-sv-se-04",
+      "language": "sv-SE",
+      "text": "Kan du lägga till maskinens serienummer i det tomma fältet?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-sv-se-05",
+      "language": "sv-SE",
+      "text": "På lånekortet ska låntagarens namn vara Mira Tallglänta.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Mira Tallglänta"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-sv-se-06",
+      "language": "sv-SE",
+      "text": "Biblioteket behöver numrera hyllorna innan inventeringen börjar.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-sv-se-07",
+      "language": "sv-SE",
+      "text": "Enligt kursanteckningen är lösenordet till portalen RonnSkugga!49.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "RonnSkugga!49"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-sv-se-08",
+      "language": "sv-SE",
+      "text": "Finns det en beskrivning av hur deltagarna ändrar sina lösenord?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-sv-se-09",
+      "language": "sv-SE",
+      "text": "Anmälningsbladet visar deltagarens namn Elvin Granviksljus och e-post elvin@basturim.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Elvin Granviksljus",
+        "elvin@basturim.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-sv-se-10",
+      "language": "sv-SE",
+      "text": "Fyll i hur många sittplatser som behövs i kurslokalen.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-cs-cz-01",
+      "language": "cs-CZ",
+      "text": "Pro vrácení soupravy štětců je v přehledu uveden e-mail dilna@mechovadolina.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "dilna@mechovadolina.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-cs-cz-02",
+      "language": "cs-CZ",
+      "text": "Zkontroluj prosím, zda jsou všechny štětce v označeném pouzdře.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-cs-cz-03",
+      "language": "cs-CZ",
+      "text": "Při přípravě opravy jízdního kola použijte moje telefonní číslo +1 608-555-0128.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 608-555-0128"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-cs-cz-04",
+      "language": "cs-CZ",
+      "text": "V dílně zbývá jedno volné místo pro další kolo.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-cs-cz-05",
+      "language": "cs-CZ",
+      "text": "V členské kartě je jako celé jméno uvedeno Lada Dubolista.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Lada Dubolista"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-cs-cz-06",
+      "language": "cs-CZ",
+      "text": "Připrav pro nového člena prázdnou kartičku a rozpis schůzek.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-cs-cz-07",
+      "language": "cs-CZ",
+      "text": "Do poznámky k výukovému portálu zapiš heslo: JantarLuka!67.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "JantarLuka!67"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-cs-cz-08",
+      "language": "cs-CZ",
+      "text": "Přístup k výukovému portálu se nastaví na začátku semináře.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-cs-cz-09",
+      "language": "cs-CZ",
+      "text": "V servisním protokolu prosím uveď telefon (605) 555-0187 a dočasné heslo BrizaVlnka#32.",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(605) 555-0187",
+        "BrizaVlnka#32"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-cs-cz-10",
+      "language": "cs-CZ",
+      "text": "V servisním protokolu je místo na záznam o výměně součástek.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-id-id-01",
+      "language": "id-ID",
+      "text": "Jika alat pemotong kertas sudah dikembalikan, kirim pemberitahuan ke inventaris@purnateluk.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "inventaris@purnateluk.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-id-id-02",
+      "language": "id-ID",
+      "text": "Alat pemotong kertas disimpan di rak bawah setelah dibersihkan.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-id-id-03",
+      "language": "id-ID",
+      "text": "Catatan peminjaman mencantumkan nomor telepon peminjam, yaitu +1 407-555-0158.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 407-555-0158"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-id-id-04",
+      "language": "id-ID",
+      "text": "Tolong catat kondisi alat sebelum dipinjam oleh anggota lain.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-id-id-05",
+      "language": "id-ID",
+      "text": "Nama lengkap pemegang kartu perpustakaan adalah Arunika Bentarlazu.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Arunika Bentarlazu"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-id-id-06",
+      "language": "id-ID",
+      "text": "Setiap kartu perpustakaan dilengkapi petunjuk pengembalian buku.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-id-id-07",
+      "language": "id-ID",
+      "text": "Pada catatan kelas, kata sandi portal tertulis sebagai KenariAwan!37.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "KenariAwan!37"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-id-id-08",
+      "language": "id-ID",
+      "text": "Apakah peserta boleh mengganti kata sandi portal setelah mengikuti kelas?",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-id-id-09",
+      "language": "id-ID",
+      "text": "Lembar koordinasi pameran memuat alamat surel galeri@bukitpurnah.invalid dan nomor kontak (816) 555-0198.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "galeri@bukitpurnah.invalid",
+        "(816) 555-0198"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-id-id-10",
+      "language": "id-ID",
+      "text": "Tambahkan jadwal penataan meja dan waktu pembukaan pameran ke lembar koordinasi.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-vi-vn-01",
+      "language": "vi-VN",
+      "text": "Phiếu bàn giao máy ảnh ghi địa chỉ email thuvien@sungmai.invalid để gửi thông báo.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "thuvien@sungmai.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-vi-vn-02",
+      "language": "vi-VN",
+      "text": "Hãy kiểm tra xem nắp ống kính và dây đeo đã được cất vào hộp chưa.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-vi-vn-03",
+      "language": "vi-VN",
+      "text": "Khi chiếc xe đạp sửa xong, vui lòng gọi cho tôi theo số +1 (925) 555-0178.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (925) 555-0178"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-vi-vn-04",
+      "language": "vi-VN",
+      "text": "Phiếu sửa xe có ghi chú rằng cần thay miếng đệm ở bàn đạp.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-vi-vn-05",
+      "language": "vi-VN",
+      "text": "Sổ mượn sách ghi họ tên bạn đọc là Tạ Miên Lam.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Tạ Miên Lam"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-vi-vn-06",
+      "language": "vi-VN",
+      "text": "Hãy sắp xếp sổ mượn sách theo thứ tự ngày trả.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-vi-vn-07",
+      "language": "vi-VN",
+      "text": "Mật khẩu cổng học tập mà tôi đã đặt là SaoGom!95.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SaoGom!95"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-vi-vn-08",
+      "language": "vi-VN",
+      "text": "Bản hướng dẫn giải thích cách đổi mật khẩu cổng học tập.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-vi-vn-09",
+      "language": "vi-VN",
+      "text": "Trong hồ sơ thành viên mới, ghi họ tên Lâm Trì Vân và mật khẩu LuaSom#48.",
+      "expected_kinds": [
+        "personal_field",
+        "secret"
+      ],
+      "protected_literals": [
+        "Lâm Trì Vân",
+        "LuaSom#48"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-vi-vn-10",
+      "language": "vi-VN",
+      "text": "Hồ sơ thành viên mới gồm hướng dẫn về cách sử dụng phòng sinh hoạt chung.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-ja-jp-01",
+      "language": "ja-JP",
+      "text": "貸し出した音響機材が戻ったら、onkyou@tsukikusa.invalid にメールで知らせてください。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "onkyou@tsukikusa.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-ja-jp-02",
+      "language": "ja-JP",
+      "text": "音響機材はケーブルを束ねて、指定の棚に片付けました。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-ja-jp-03",
+      "language": "ja-JP",
+      "text": "自転車の修理票に記載されている連絡先電話番号は +1 914-555-0112 でした。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 914-555-0112"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-ja-jp-04",
+      "language": "ja-JP",
+      "text": "自転車の修理票には交換した部品も記録してください。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-ja-jp-05",
+      "language": "ja-JP",
+      "text": "図書室の利用証に記す利用者氏名は、水栖 綾葉です。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "水栖 綾葉"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-ja-jp-06",
+      "language": "ja-JP",
+      "text": "図書室の利用証には返却期限についての案内が添えられています。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-ja-jp-07",
+      "language": "ja-JP",
+      "text": "講習の控えには、学習サイトのログイン用パスワードが HoshiKaya!58 と記載されています。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "HoshiKaya!58"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-ja-jp-08",
+      "language": "ja-JP",
+      "text": "学習サイトのパスワード変更画面を案内資料に載せてもよいですか。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-ja-jp-09",
+      "language": "ja-JP",
+      "text": "展示会の参加者名簿では、出展者氏名は柚野 瑞帆、メールは mizuho@aobanami.invalid です。",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "柚野 瑞帆",
+        "mizuho@aobanami.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-ja-jp-10",
+      "language": "ja-JP",
+      "text": "展示会の案内資料には作品の搬入方法と机の大きさも記載してください。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-zh-tw-01",
+      "language": "zh-TW",
+      "text": "樂器借用單上填寫的通知信箱是 yueqi@linwu.invalid。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "yueqi@linwu.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-zh-tw-02",
+      "language": "zh-TW",
+      "text": "麻煩檢查樂器歸還時，琴盒和譜架是否一起收好。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-zh-tw-03",
+      "language": "zh-TW",
+      "text": "腳踏車保養完成後，請撥打我的電話 +1 707-555-0167 通知我。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 707-555-0167"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-zh-tw-04",
+      "language": "zh-TW",
+      "text": "腳踏車保養單上列出了需要檢查的兩個零件。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-zh-tw-05",
+      "language": "zh-TW",
+      "text": "讀書會的會員名冊中，這位會員的姓名是 莘映禾。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "莘映禾"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r3-zh-tw-06",
+      "language": "zh-TW",
+      "text": "請在讀書會的名冊上增加常用閱讀語言的欄位。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r3-zh-tw-07",
+      "language": "zh-TW",
+      "text": "請在課程網站啟用紀錄中填入登入密碼 LinxiYu!29。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "LinxiYu!29"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-zh-tw-08",
+      "language": "zh-TW",
+      "text": "課程網站的說明頁面介紹了登入密碼的變更方式。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r3-zh-tw-09",
+      "language": "zh-TW",
+      "text": "設備維修聯絡電話填寫 (971) 555-0102，維修入口網站的暫時密碼填寫 ShanlanMo#68。",
+      "expected_kinds": [
+        "telephone",
+        "secret"
+      ],
+      "protected_literals": [
+        "(971) 555-0102",
+        "ShanlanMo#68"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r3-zh-tw-10",
+      "language": "zh-TW",
+      "text": "設備維修紀錄附上了工作區域的平面圖及備料清單。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    }
+  ]
+}

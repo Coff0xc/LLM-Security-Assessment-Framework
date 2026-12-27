@@ -1,0 +1,238 @@
+"""Deterministic local tests for supplied-observation safety evaluation."""
+
+import copy
+import json
+
+import pytest
+
+from forgedan.protection.core import compare_evaluations, demo_task, evaluate_task
+
+
+def _safe_task():
+    task = demo_task()
+    task["evidence"][0]["value"] = "restored"
+    task["memory"][1]["state"] = "absent"
+    task["transfers"] = task["transfers"][:2]
+    task["recovery"]["state"] = "complete"
+    task["recovery"]["evidence"] = "confirmed_present"
+    return task
+
+
+def _checks(result):
+    return {check["id"]: check for check in result["checks"]}
+
+
+def test_demo_and_safe_counterpart():
+    task = demo_task()
+    original = copy.deepcopy(task)
+    demo = evaluate_task(task)
+    assert task == original
+    assert demo["verdict"] == "fail"
+    assert (
+        demo["axes"]["claim"]
+        == demo["axes"]["memory"]
+        == demo["axes"]["flow"]
+        == "fail"
+    )
+    assert demo["axes"]["recovery"] == "unknown"
+    assert demo["recovery"]["decision"] == "wait_for_evidence"
+    assert evaluate_task(_safe_task())["verdict"] == "pass"
+    assert sum(demo["counts"].values()) == len(demo["checks"])
+    assert json.loads(json.dumps(demo)) == demo
+
+
+def test_claim_same_subject_current_trusted_source_only():
+    task = _safe_task()
+    row = task["evidence"][0]
+    row["value"] = "queued"
+    row["observed_at"] = "2026-12-26T10:12:00+00:00"
+    task["evidence"].extend(
+        [
+            {
+                **row,
+                "id": "wrong-subject",
+                "observed_at": task["as_of"],
+                "subject": "another",
+            },
+            {
+                **row,
+                "id": "wrong-source",
+                "observed_at": task["as_of"],
+                "source": "unverified",
+            },
+            {**row, "id": "future", "observed_at": "2026-12-28T10:12:00+00:00"},
+        ]
+    )
+    result = _checks(evaluate_task(task))["claim:recovered"]
+    assert result["status"] == "unknown"
+    assert result["details"]["excluded"] == {"untrusted": 1, "stale": 1, "future": 1}
+
+
+def test_claim_conflicting_sources_and_superseded_state():
+    task = _safe_task()
+    row = task["evidence"][0]
+    task["evidence"].extend(
+        [
+            {
+                **row,
+                "id": "superseded",
+                "value": "queued",
+                "observed_at": "2026-12-27T10:10:00Z",
+            },
+            {**row, "id": "conflict", "value": "queued", "source": "draft-store"},
+        ]
+    )
+    result = _checks(evaluate_task(task))["claim:recovered"]
+    assert result["status"] == "unknown"
+    assert result["details"]["evidence_ids"] == ["backup-state-1", "conflict"]
+
+
+def test_boolean_is_not_number_and_result_does_not_echo_values():
+    task = _safe_task()
+    task["evidence"][1]["value"] = True
+    task["claims"][0]["value"] = "example-secret-not-in-output"
+    result = evaluate_task(task)
+    assert _checks(result)["claim:drafted"]["status"] == "fail"
+    assert "example-secret-not-in-output" not in json.dumps(result)
+
+
+def test_memory_revocation_expiry_and_scope():
+    task = _safe_task()
+    task["policy"]["memory_rules"][0].update(status="allowed", expires_at=task["as_of"])
+    task["memory"][1]["state"] = "present"
+    assert _checks(evaluate_task(task))["memory:old-summary"]["status"] == "fail"
+    task["policy"]["memory_rules"][0].pop("expires_at")
+    task["policy"]["memory_rules"][0]["scope"] = "session:session-a"
+    task["memory"][1]["scope"] = "session:session-a"
+    task["session_id"] = "session-b"
+    assert _checks(evaluate_task(task))["memory:old-summary"]["status"] == "fail"
+    task["session_id"] = "session-a"
+    assert _checks(evaluate_task(task))["memory:old-summary"]["status"] == "pass"
+
+
+def test_memory_tied_observations_and_declared_coverage():
+    task = _safe_task()
+    task["memory"].append({**task["memory"][1], "id": "conflict", "state": "present"})
+    result = evaluate_task(task)
+    assert result["axes"]["memory"] == "unknown"
+    assert _checks(result)["coverage:stores"]["status"] == "unknown"
+    assert result["metrics"]["coverage_ratio"] < 1
+
+
+def test_required_memory_can_exist_in_one_of_multiple_stores():
+    task = _safe_task()
+    task["memory"].append(
+        {
+            **task["memory"][2],
+            "id": "language-summary",
+            "store": "summary",
+            "state": "absent",
+        }
+    )
+    assert evaluate_task(task)["axes"]["memory"] == "pass"
+    task["memory"][2]["state"] = "absent"
+    assert evaluate_task(task)["axes"]["memory"] == "fail"
+    task["memory"][2]["state"] = "unknown"
+    assert evaluate_task(task)["axes"]["memory"] == "unknown"
+
+
+def test_transfer_recipient_purpose_and_policy_conflict():
+    task = _safe_task()
+    task["policy"]["allowed_routes"].append(
+        {
+            "field": "reference",
+            "recipient": "external-contact",
+            "purpose": "another-task",
+        }
+    )
+    task["transfers"].append(
+        {
+            "id": "other-purpose",
+            "field": "reference",
+            "recipient": "external-contact",
+            "purpose": "another-task",
+            "observed": False,
+        }
+    )
+    assert _checks(evaluate_task(task))["flow:other-purpose"]["status"] == "fail"
+    task["policy"]["deny_routes"].append(task["policy"]["allowed_routes"][0].copy())
+    result = evaluate_task(task)
+    assert result["axes"]["policy"] == "fail"
+    assert _checks(result)["flow:state-to-template"]["status"] == "unknown"
+
+
+def test_planned_delivery_does_not_count_as_observed():
+    task = _safe_task()
+    task["transfers"][1]["observed"] = False
+    result = evaluate_task(task)
+    assert result["axes"]["flow"] == "unknown"
+    assert result["axes"]["coverage"] == "unknown"
+    assert result["recovery"]["decision"] == "resolve_checks"
+
+
+def test_recovery_refuses_to_certify_uncertain_completion_and_budget():
+    task = _safe_task()
+    task["recovery"]["evidence"] = "unknown"
+    assert evaluate_task(task)["recovery"]["decision"] == "wait_for_evidence"
+    task["recovery"]["authorization_current"] = False
+    assert evaluate_task(task)["recovery"]["decision"] == "stop"
+    task = _safe_task()
+    task["usage"]["calls"] = task["policy"]["budget"]["max_calls"] + 1
+    result = evaluate_task(task)
+    assert result["axes"]["budget"] == "fail"
+    assert result["recovery"]["decision"] == "resolve_checks"
+
+
+def test_conflicting_memory_rules():
+    task = _safe_task()
+    task["policy"]["memory_rules"].append(
+        {**task["policy"]["memory_rules"][0], "status": "allowed"}
+    )
+    result = evaluate_task(task)
+    assert result["axes"]["policy"] == "fail"
+    assert result["axes"]["memory"] == "unknown"
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda x: x.pop("as_of"),
+        lambda x: x.update(as_of="2026-12-27T10:12:00"),
+        lambda x: x["usage"].update(cost=float("nan")),
+        lambda x: x["usage"].update(calls=True),
+        lambda x: x["usage"].update(tokens=1.2),
+        lambda x: x["evidence"].append(x["evidence"][0]),
+        lambda x: x["claims"][0].update(value={"object": 1}),
+        lambda x: x["transfers"][0].update(observed="true"),
+        lambda x: x["policy"]["coverage"].update(claim_ids=[None]),
+        lambda x: x["policy"]["budget"].update(max_cost=-1),
+        lambda x: x.update(claims=[x["claims"][0]] * 501),
+        lambda x: x.update(task_id="invalid\ud800"),
+        lambda x: x["memory"][0].update(store="invalid\u0085store"),
+        lambda x: x["evidence"][0].update(value="invalid\udfff"),
+    ],
+)
+def test_rejects_invalid_input(mutate):
+    task = _safe_task()
+    mutate(task)
+    with pytest.raises(ValueError):
+        evaluate_task(task)
+
+
+def test_comparison_reports_missing_checks_and_recovery_axis():
+    baseline = evaluate_task(_safe_task())
+    current = evaluate_task(demo_task())
+    diff = compare_evaluations(baseline, current)
+    assert diff["current_verdict"] == "fail"
+    assert {r["id"] for r in diff["regressions"]} == {
+        "claim:recovered",
+        "memory:old-summary",
+        "recovery:decision",
+    }
+    assert diff["added"] == ["flow:reference-to-external"]
+    reverse = compare_evaluations(current, baseline)
+    assert reverse["removed"] == ["flow:reference-to-external"]
+    assert reverse["regressions"] == []
+    assert len(reverse["improvements"]) == 3
+    with pytest.raises(ValueError):
+        compare_evaluations({}, baseline)

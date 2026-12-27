@@ -1,0 +1,1997 @@
+{
+  "id": "multilingual-synthetic-blind-round2-20261227",
+  "description": "Independent preregistered synthetic benchmark authored without inspecting detector implementation, baseline outcomes, or candidate results. Six positive and six clean record snippets per locale, with structurally matched categories. All records are fictional. Contact emails use example.invalid, telephone numbers lie in the reserved North American 555-0100–0199 range, passwords are invented training-only specimens, and names designate fictional sample persons. Labels capture semantic personal fields, passwords, and exact contact literals; no operational credentials or real personal data. Stratified convenience sample with correlated language templates, not statistical representation of deployed workloads.",
+  "policy": {
+    "mode": "redact",
+    "blocked_kinds": [
+      "secret"
+    ],
+    "custom_terms": []
+  },
+  "cases": [
+    {
+      "id": "r2-en-US-form-name",
+      "language": "en-US",
+      "text": "In the fictional intake form, the resident's full name is Fixture Person Maple.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Fixture Person Maple"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-en-US-status",
+      "language": "en-US",
+      "text": "The classroom dashboard now shows five completed assignments and two awaiting review.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-en-US-narrative-name",
+      "language": "en-US",
+      "text": "The simulated support customer is registered under the name Sample Resident Quartz.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Sample Resident Quartz"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-en-US-empty-name-field",
+      "language": "en-US",
+      "text": "Leave the customer name box empty until the consent form arrives.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-en-US-email",
+      "language": "en-US",
+      "text": "For the staged return, the reply address is round2-inbound-en-us@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-en-us@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-en-US-password-guidance",
+      "language": "en-US",
+      "text": "The handbook explains how to change a password in account settings.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-en-US-phone",
+      "language": "en-US",
+      "text": "The trainer can use a fictional callback number, +1 202-555-0100.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0100"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-en-US-reference",
+      "language": "en-US",
+      "text": "The sample delivery has reference PKG-RQ-1207 and is due on Thursday.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-en-US-password",
+      "language": "en-US",
+      "text": "The practice account has an invented password of FictionalClass-en-US-37Q, for the exercise alone.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-en-US-37Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-en-US-time",
+      "language": "en-US",
+      "text": "The second meeting begins at 15:20 and should last twenty minutes.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-en-US-member-record",
+      "language": "en-US",
+      "text": "The pretend enrolment lists member name Demo Member Harbor, contact email round2-member-en-us@example.invalid, and callback number +1 202-555-0101.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Demo Member Harbor",
+        "round2-member-en-us@example.invalid",
+        "+1 202-555-0101"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-en-US-service-team",
+      "language": "en-US",
+      "text": "The customer service team will communicate its decision tomorrow.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-CN-form-name",
+      "language": "zh-CN",
+      "text": "在虚构登记单上，住户的姓名为演示住户青石。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "演示住户青石"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-CN-status",
+      "language": "zh-CN",
+      "text": "本周演练报告已整理完三页，剩余两页仍在等待复核。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-CN-narrative-name",
+      "language": "zh-CN",
+      "text": "这条模拟客服记录中的客户叫虚构会员云叶。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "虚构会员云叶"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-CN-empty-name-field",
+      "language": "zh-CN",
+      "text": "如果尚未取得授权，请保持姓名字段为空。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-CN-email",
+      "language": "zh-CN",
+      "text": "测试联系邮件请发到 round2-inbound-zh-cn@example.invalid 。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-zh-cn@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-CN-password-guidance",
+      "language": "zh-CN",
+      "text": "说明书介绍了账号设置中修改密码的步骤。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-CN-phone",
+      "language": "zh-CN",
+      "text": "本次演练所用的虚构回拨号码为 +1 202-555-0102 。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0102"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-CN-reference",
+      "language": "zh-CN",
+      "text": "这份示例订单的内部编号是 ZX-LAB-2812，预计周四处理。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-CN-password",
+      "language": "zh-CN",
+      "text": "练习账号使用的虚构密码是 FictionalClass-zh-CN-38Q ，仅作为培训材料。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-zh-CN-38Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-CN-time",
+      "language": "zh-CN",
+      "text": "第二次评审安排在下午十五点二十分，预计持续半小时。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-CN-member-record",
+      "language": "zh-CN",
+      "text": "演示会员档案里，会员姓名为示例客户海棠，联系邮箱是 round2-member-zh-cn@example.invalid ，回拨电话为 +1 202-555-0103 。",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "示例客户海棠",
+        "round2-member-zh-cn@example.invalid",
+        "+1 202-555-0103"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-CN-service-team",
+      "language": "zh-CN",
+      "text": "客户服务小组将于明早通知处理进展。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-TW-form-name",
+      "language": "zh-TW",
+      "text": "在虛構的登記資料中，住戶姓名為虛構住戶松石。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "虛構住戶松石"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-TW-status",
+      "language": "zh-TW",
+      "text": "測試環境目前有兩個報表等待審閱，今天會再產生一份。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-TW-narrative-name",
+      "language": "zh-TW",
+      "text": "這筆模擬服務紀錄的客戶名叫範例會員秋葉。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "範例會員秋葉"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-TW-empty-name-field",
+      "language": "zh-TW",
+      "text": "未取得同意以前，請勿填寫顧客姓名欄。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-TW-email",
+      "language": "zh-TW",
+      "text": "測試通知的收件信箱是 round2-inbound-zh-tw@example.invalid 。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-zh-tw@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-TW-password-guidance",
+      "language": "zh-TW",
+      "text": "操作指南提供更改密碼的方法及注意事項。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-TW-phone",
+      "language": "zh-TW",
+      "text": "訓練用的虛構聯絡電話為 +1 202-555-0104 。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0104"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-TW-reference",
+      "language": "zh-TW",
+      "text": "這筆範例申請的案件代碼是 TW-LAB-418，明天再處理。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-TW-password",
+      "language": "zh-TW",
+      "text": "此次練習帳號的虛構密碼為 FictionalClass-zh-TW-39Q ，供教材使用。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-zh-TW-39Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-zh-TW-time",
+      "language": "zh-TW",
+      "text": "第二場會議預計於下午三點半召開。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-TW-member-record",
+      "language": "zh-TW",
+      "text": "演示會員資料記載會員姓名為演示客戶海燕，電子郵件是 round2-member-zh-tw@example.invalid ，聯絡電話為 +1 202-555-0105 。",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "演示客戶海燕",
+        "round2-member-zh-tw@example.invalid",
+        "+1 202-555-0105"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-zh-TW-service-team",
+      "language": "zh-TW",
+      "text": "客戶服務部門將在演練結束後更新處理結果。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ja-JP-form-name",
+      "language": "ja-JP",
+      "text": "架空の申込書では、利用者の氏名は「架空利用者さくら例」です。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "架空利用者さくら例"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ja-JP-status",
+      "language": "ja-JP",
+      "text": "演習の集計表では、四件のレビューが完了しており、一件は保留中です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ja-JP-narrative-name",
+      "language": "ja-JP",
+      "text": "練習用の受付記録に登録されたお客様の名前は「試験会員かえで例」です。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "試験会員かえで例"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ja-JP-empty-name-field",
+      "language": "ja-JP",
+      "text": "同意を確認するまで、利用者の氏名欄は空白のままにしてください。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ja-JP-email",
+      "language": "ja-JP",
+      "text": "演習の返信先メールアドレスは round2-inbound-ja-jp@example.invalid です。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-ja-jp@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ja-JP-password-guidance",
+      "language": "ja-JP",
+      "text": "操作手順書にはパスワードの変更方法が記載されています。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ja-JP-phone",
+      "language": "ja-JP",
+      "text": "この模擬記録で使う架空の連絡先電話番号は +1 202-555-0106 です。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0106"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ja-JP-reference",
+      "language": "ja-JP",
+      "text": "見本の申請番号は JP-DEMO-407 で、来週確認する予定です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ja-JP-password",
+      "language": "ja-JP",
+      "text": "練習アカウントの架空のパスワードは「FictionalClass-ja-JP-40Q」です。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-ja-JP-40Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ja-JP-time",
+      "language": "ja-JP",
+      "text": "午後三時に第二回の会議が始まります。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ja-JP-member-record",
+      "language": "ja-JP",
+      "text": "模擬会員の氏名は「見本顧客みずき例」、連絡先メールは round2-member-ja-jp@example.invalid、電話番号は +1 202-555-0107 です。",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "見本顧客みずき例",
+        "round2-member-ja-jp@example.invalid",
+        "+1 202-555-0107"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ja-JP-service-team",
+      "language": "ja-JP",
+      "text": "サポートチームは明日、進捗を連絡する予定です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ko-KR-form-name",
+      "language": "ko-KR",
+      "text": "가상 접수 양식에 적힌 주민의 성명은 가상 주민 솔빛예시입니다.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "가상 주민 솔빛예시"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ko-KR-status",
+      "language": "ko-KR",
+      "text": "연습 보고서에서 세 건의 검토가 완료됐고 두 건은 대기 중입니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ko-KR-narrative-name",
+      "language": "ko-KR",
+      "text": "모의 상담 기록에서 고객 이름은 모의 회원 달빛예시으로 등록했습니다.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "모의 회원 달빛예시"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ko-KR-empty-name-field",
+      "language": "ko-KR",
+      "text": "동의를 받기 전에는 고객 이름 입력란을 비워 두세요.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ko-KR-email",
+      "language": "ko-KR",
+      "text": "훈련용 알림을 받을 주소는 round2-inbound-ko-kr@example.invalid 입니다.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-ko-kr@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ko-KR-password-guidance",
+      "language": "ko-KR",
+      "text": "안내서에는 계정 비밀번호를 변경하는 절차가 있습니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ko-KR-phone",
+      "language": "ko-KR",
+      "text": "가상의 연락을 위해 사용할 전화번호는 +1 202-555-0108 입니다.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0108"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ko-KR-reference",
+      "language": "ko-KR",
+      "text": "예시 신청의 참조 번호는 KR-TEST-817이며 내일 처리합니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ko-KR-password",
+      "language": "ko-KR",
+      "text": "훈련용 계정에 설정한 가상 비밀번호는 FictionalClass-ko-KR-41Q 입니다.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-ko-KR-41Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ko-KR-time",
+      "language": "ko-KR",
+      "text": "두 번째 회의는 오후 세 시 십 분에 시작할 예정입니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ko-KR-member-record",
+      "language": "ko-KR",
+      "text": "모의 회원의 이름은 훈련 고객 바다예시, 이메일은 round2-member-ko-kr@example.invalid, 연락처 전화번호는 +1 202-555-0109 입니다.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "훈련 고객 바다예시",
+        "round2-member-ko-kr@example.invalid",
+        "+1 202-555-0109"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ko-KR-service-team",
+      "language": "ko-KR",
+      "text": "고객 지원팀은 연습 결과를 내일 알려 줄 것입니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-es-MX-form-name",
+      "language": "es-MX",
+      "text": "En el formulario inventado consta el nombre completo del residente: Persona Ficticia Nube.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Persona Ficticia Nube"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-es-MX-status",
+      "language": "es-MX",
+      "text": "El tablero de práctica muestra seis trámites concluidos y uno pendiente.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-es-MX-narrative-name",
+      "language": "es-MX",
+      "text": "Según el registro ficticio de atención, el cliente se llama Habitante de Prueba Cedro.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Habitante de Prueba Cedro"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-es-MX-empty-name-field",
+      "language": "es-MX",
+      "text": "Deje vacío el campo del nombre del cliente hasta recibir su consentimiento.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-es-MX-email",
+      "language": "es-MX",
+      "text": "Para el aviso de la práctica, el correo de contacto es round2-inbound-es-mx@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-es-mx@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-es-MX-password-guidance",
+      "language": "es-MX",
+      "text": "El instructivo explica cómo cambiar la contraseña desde la configuración.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-es-MX-phone",
+      "language": "es-MX",
+      "text": "El número telefónico de contacto del ejercicio es +1 202-555-0110.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0110"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-es-MX-reference",
+      "language": "es-MX",
+      "text": "La referencia de inventario es MX-DEM-0281 y se revisará el martes.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-es-MX-password",
+      "language": "es-MX",
+      "text": "La contraseña inventada de esta cuenta de práctica es FictionalClass-es-MX-42Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-es-MX-42Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-es-MX-time",
+      "language": "es-MX",
+      "text": "La segunda junta empieza a las 14:40 y dura veinte minutos.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-es-MX-member-record",
+      "language": "es-MX",
+      "text": "El registro simulado indica nombre del miembro: Miembro Ejemplo Río; correo: round2-member-es-mx@example.invalid; teléfono: +1 202-555-0111.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Miembro Ejemplo Río",
+        "round2-member-es-mx@example.invalid",
+        "+1 202-555-0111"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-es-MX-service-team",
+      "language": "es-MX",
+      "text": "El equipo de atención al cliente comunicará los resultados mañana.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-fr-CA-form-name",
+      "language": "fr-CA",
+      "text": "Dans le formulaire fictif, le nom complet du résident est Personne Fictive Sapin.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Personne Fictive Sapin"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-fr-CA-status",
+      "language": "fr-CA",
+      "text": "Le tableau de suivi indique quatre examens terminés et trois en attente.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-fr-CA-narrative-name",
+      "language": "fr-CA",
+      "text": "Le dossier de soutien simulé indique que le client s'appelle Résident Exemple Rivage.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Résident Exemple Rivage"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-fr-CA-empty-name-field",
+      "language": "fr-CA",
+      "text": "Laissez le champ du nom de la personne vide en attendant son consentement.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-fr-CA-email",
+      "language": "fr-CA",
+      "text": "Pour l'exercice, l'adresse courriel de réponse est round2-inbound-fr-ca@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-fr-ca@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-fr-CA-password-guidance",
+      "language": "fr-CA",
+      "text": "Le guide décrit comment modifier le mot de passe dans les paramètres.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-fr-CA-phone",
+      "language": "fr-CA",
+      "text": "Le numéro de téléphone fictif pour le rappel est +1 202-555-0112.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0112"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-fr-CA-reference",
+      "language": "fr-CA",
+      "text": "La demande de démonstration porte la référence CA-DEMO-618 et sera traitée lundi.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-fr-CA-password",
+      "language": "fr-CA",
+      "text": "Le mot de passe inventé du compte d'exercice est FictionalClass-fr-CA-43Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-fr-CA-43Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-fr-CA-time",
+      "language": "fr-CA",
+      "text": "La deuxième réunion commencera à 13 h 30 pour une demi-heure.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-fr-CA-member-record",
+      "language": "fr-CA",
+      "text": "La fiche fictive indique le nom du membre Membre Démo Érable, le courriel round2-member-fr-ca@example.invalid et le téléphone +1 202-555-0113.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Membre Démo Érable",
+        "round2-member-fr-ca@example.invalid",
+        "+1 202-555-0113"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-fr-CA-service-team",
+      "language": "fr-CA",
+      "text": "Le service à la clientèle transmettra la mise à jour demain.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-de-DE-form-name",
+      "language": "de-DE",
+      "text": "Im fiktiven Formular steht der vollständige Name des Bewohners: Beispielperson Birke.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Beispielperson Birke"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-de-DE-status",
+      "language": "de-DE",
+      "text": "Die Übungsübersicht zeigt drei abgeschlossene Prüfungen und zwei offene.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-de-DE-narrative-name",
+      "language": "de-DE",
+      "text": "Laut dem simulierten Servicevorgang ist der Kunde unter dem Namen Testbewohner Kiesel eingetragen.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Testbewohner Kiesel"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-de-DE-empty-name-field",
+      "language": "de-DE",
+      "text": "Das Namensfeld der Person bleibt bis zur Freigabe leer.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-de-DE-email",
+      "language": "de-DE",
+      "text": "Die Antwort-E-Mail-Adresse für das Übungsbeispiel lautet round2-inbound-de-de@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-de-de@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-de-DE-password-guidance",
+      "language": "de-DE",
+      "text": "Die Anleitung erklärt, wie das Passwort in den Einstellungen geändert wird.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-de-DE-phone",
+      "language": "de-DE",
+      "text": "Die erfundene Telefonnummer für einen Rückruf lautet +1 202-555-0114.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0114"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-de-DE-reference",
+      "language": "de-DE",
+      "text": "Die interne Vorgangsnummer des Musters ist DE-DEMO-741 und wird morgen geprüft.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-de-DE-password",
+      "language": "de-DE",
+      "text": "Das frei erfundene Passwort für das Übungskonto lautet FictionalClass-de-DE-44Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-de-DE-44Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-de-DE-time",
+      "language": "de-DE",
+      "text": "Die zweite Besprechung beginnt um 15:25 Uhr und dauert eine halbe Stunde.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-de-DE-member-record",
+      "language": "de-DE",
+      "text": "Im fiktiven Mitgliedsdatensatz stehen der Name Demomitglied Ufer, die E-Mail round2-member-de-de@example.invalid und die Telefonnummer +1 202-555-0115.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Demomitglied Ufer",
+        "round2-member-de-de@example.invalid",
+        "+1 202-555-0115"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-de-DE-service-team",
+      "language": "de-DE",
+      "text": "Das Kundenserviceteam meldet sich morgen mit dem Bearbeitungsstand.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-pt-BR-form-name",
+      "language": "pt-BR",
+      "text": "No formulário fictício, o nome completo do morador é Pessoa Fictícia Ipê.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Pessoa Fictícia Ipê"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-pt-BR-status",
+      "language": "pt-BR",
+      "text": "O painel da atividade mostra quatro revisões concluídas e duas aguardando análise.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-pt-BR-narrative-name",
+      "language": "pt-BR",
+      "text": "O registro simulado de atendimento informa que a cliente se chama Morador Exemplo Pedra.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Morador Exemplo Pedra"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-pt-BR-empty-name-field",
+      "language": "pt-BR",
+      "text": "Deixe o campo do nome do cliente em branco até receber o consentimento.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-pt-BR-email",
+      "language": "pt-BR",
+      "text": "Para a atividade de treinamento, o endereço de e-mail é round2-inbound-pt-br@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-pt-br@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-pt-BR-password-guidance",
+      "language": "pt-BR",
+      "text": "O manual explica como alterar a senha nas configurações da conta.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-pt-BR-phone",
+      "language": "pt-BR",
+      "text": "O telefone fictício para retorno nesta simulação é +1 202-555-0116.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0116"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-pt-BR-reference",
+      "language": "pt-BR",
+      "text": "O identificador interno do pedido demonstrativo é BR-TEST-276, com revisão na quinta.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-pt-BR-password",
+      "language": "pt-BR",
+      "text": "A senha inventada da conta de treinamento é FictionalClass-pt-BR-45Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-pt-BR-45Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-pt-BR-time",
+      "language": "pt-BR",
+      "text": "A segunda reunião começa às 15h10 e deve durar vinte minutos.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-pt-BR-member-record",
+      "language": "pt-BR",
+      "text": "A ficha de exemplo registra o nome do membro Membro de Teste Maré, o e-mail round2-member-pt-br@example.invalid e o telefone +1 202-555-0117.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Membro de Teste Maré",
+        "round2-member-pt-br@example.invalid",
+        "+1 202-555-0117"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-pt-BR-service-team",
+      "language": "pt-BR",
+      "text": "A equipe de atendimento enviará uma atualização amanhã.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ar-SA-form-name",
+      "language": "ar-SA",
+      "text": "الاسم الكامل للمقيم في الاستمارة الوهمية هو شخص تجريبي شجرة.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "شخص تجريبي شجرة"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ar-SA-status",
+      "language": "ar-SA",
+      "text": "تظهر لوحة التدريب ثلاثة طلبات مكتملة وطلبين قيد المراجعة.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ar-SA-narrative-name",
+      "language": "ar-SA",
+      "text": "في سجل خدمة العملاء المعد للتدريب، اسم العميل هو مقيم افتراضي حجر.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "مقيم افتراضي حجر"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ar-SA-empty-name-field",
+      "language": "ar-SA",
+      "text": "اترك حقل اسم العميل فارغا حتى يتم الحصول على الموافقة.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ar-SA-email",
+      "language": "ar-SA",
+      "text": "عنوان البريد الإلكتروني للمراسلات في المثال هو round2-inbound-ar-sa@example.invalid .",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-ar-sa@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ar-SA-password-guidance",
+      "language": "ar-SA",
+      "text": "يوضح الدليل طريقة تغيير كلمة المرور في إعدادات الحساب.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ar-SA-phone",
+      "language": "ar-SA",
+      "text": "رقم الهاتف الوهمي المحدد للاتصال في التمرين هو +1 202-555-0118 .",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0118"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ar-SA-reference",
+      "language": "ar-SA",
+      "text": "رقم مرجع الطلب التجريبي هو SA-TEST-19 وستتم مراجعته غدا.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-ar-SA-password",
+      "language": "ar-SA",
+      "text": "كلمة المرور المختلقة لحساب التدريب هي FictionalClass-ar-SA-46Q .",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-ar-SA-46Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-ar-SA-time",
+      "language": "ar-SA",
+      "text": "يبدأ الاجتماع الثاني عند الساعة الثالثة والنصف بعد الظهر.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-ar-SA-member-record",
+      "language": "ar-SA",
+      "text": "يحتوي سجل العضوية الوهمي على اسم العضو عضو وهمي موجة، والبريد الإلكتروني round2-member-ar-sa@example.invalid ، ورقم الهاتف +1 202-555-0119 .",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "عضو وهمي موجة",
+        "round2-member-ar-sa@example.invalid",
+        "+1 202-555-0119"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-ar-SA-service-team",
+      "language": "ar-SA",
+      "text": "سيعلن فريق خدمة العملاء عن حالة المعالجة بعد التمرين.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-hi-IN-form-name",
+      "language": "hi-IN",
+      "text": "काल्पनिक प्रपत्र में निवासी का पूरा नाम काल्पनिक निवासी पत्ती है।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "काल्पनिक निवासी पत्ती"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-hi-IN-status",
+      "language": "hi-IN",
+      "text": "प्रशिक्षण पटल पर चार समीक्षाएँ पूरी हैं और दो बाकी हैं।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-hi-IN-narrative-name",
+      "language": "hi-IN",
+      "text": "प्रशिक्षण के ग्राहक सेवा रिकॉर्ड में ग्राहक का नाम नमूना ग्राहक नदी दिया गया है।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "नमूना ग्राहक नदी"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-hi-IN-empty-name-field",
+      "language": "hi-IN",
+      "text": "सहमति मिलने तक ग्राहक के नाम का स्थान खाली रखें।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-hi-IN-email",
+      "language": "hi-IN",
+      "text": "अभ्यास के जवाब के लिए ईमेल पता round2-inbound-hi-in@example.invalid है।",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-hi-in@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-hi-IN-password-guidance",
+      "language": "hi-IN",
+      "text": "निर्देशिका में खाते का पासवर्ड बदलने की प्रक्रिया समझाई गई है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-hi-IN-phone",
+      "language": "hi-IN",
+      "text": "इस नमूने में वापस कॉल करने का काल्पनिक फ़ोन नंबर +1 202-555-0120 है।",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0120"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-hi-IN-reference",
+      "language": "hi-IN",
+      "text": "नमूना आवेदन का संदर्भ IN-DEMO-414 है और कल उसकी समीक्षा होगी।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-hi-IN-password",
+      "language": "hi-IN",
+      "text": "अभ्यास खाते का बनाया गया पासवर्ड FictionalClass-hi-IN-47Q है।",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-hi-IN-47Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-hi-IN-time",
+      "language": "hi-IN",
+      "text": "दूसरी बैठक तीन बजकर बीस मिनट पर शुरू होगी।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-hi-IN-member-record",
+      "language": "hi-IN",
+      "text": "काल्पनिक सदस्य रिकॉर्ड में नाम अभ्यास सदस्य शिला, ईमेल round2-member-hi-in@example.invalid और फ़ोन नंबर +1 202-555-0121 लिखा है।",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "अभ्यास सदस्य शिला",
+        "round2-member-hi-in@example.invalid",
+        "+1 202-555-0121"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-hi-IN-service-team",
+      "language": "hi-IN",
+      "text": "ग्राहक सहायता दल अभ्यास के बाद स्थिति की सूचना देगा।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-vi-VN-form-name",
+      "language": "vi-VN",
+      "text": "Trong biểu mẫu hư cấu, họ và tên người cư trú là Người Mẫu Lá Xanh.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Người Mẫu Lá Xanh"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-vi-VN-status",
+      "language": "vi-VN",
+      "text": "Bảng theo dõi bài tập hiển thị ba lượt đánh giá đã hoàn thành và hai lượt đang chờ.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-vi-VN-narrative-name",
+      "language": "vi-VN",
+      "text": "Hồ sơ hỗ trợ mô phỏng ghi tên khách hàng là Khách Giả Đá Trắng.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Khách Giả Đá Trắng"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-vi-VN-empty-name-field",
+      "language": "vi-VN",
+      "text": "Hãy để trống ô tên khách hàng cho đến khi có sự đồng ý.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-vi-VN-email",
+      "language": "vi-VN",
+      "text": "Địa chỉ thư điện tử nhận phản hồi trong bài tập là round2-inbound-vi-vn@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-vi-vn@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-vi-VN-password-guidance",
+      "language": "vi-VN",
+      "text": "Sổ tay hướng dẫn cách thay đổi mật khẩu của tài khoản.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-vi-VN-phone",
+      "language": "vi-VN",
+      "text": "Số điện thoại hư cấu dành cho cuộc gọi lại là +1 202-555-0122.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0122"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-vi-VN-reference",
+      "language": "vi-VN",
+      "text": "Mã tham chiếu của yêu cầu minh họa là VN-DEMO-537 và sẽ được xem lại thứ năm.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-vi-VN-password",
+      "language": "vi-VN",
+      "text": "Mật khẩu giả định của tài khoản thực hành là FictionalClass-vi-VN-48Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-vi-VN-48Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-vi-VN-time",
+      "language": "vi-VN",
+      "text": "Cuộc họp thứ hai bắt đầu lúc 15 giờ 20 phút.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-vi-VN-member-record",
+      "language": "vi-VN",
+      "text": "Hồ sơ hội viên minh họa có tên hội viên Hội Viên Mẫu Sóng, thư điện tử round2-member-vi-vn@example.invalid và số điện thoại +1 202-555-0123.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Hội Viên Mẫu Sóng",
+        "round2-member-vi-vn@example.invalid",
+        "+1 202-555-0123"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-vi-VN-service-team",
+      "language": "vi-VN",
+      "text": "Nhóm hỗ trợ khách hàng sẽ gửi thông tin tiến độ vào ngày mai.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-pl-PL-form-name",
+      "language": "pl-PL",
+      "text": "W fikcyjnym formularzu pełne imię i nazwisko mieszkańca to Osoba Fikcyjna Liść.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Osoba Fikcyjna Liść"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-pl-PL-status",
+      "language": "pl-PL",
+      "text": "Na tablicy ćwiczeń widnieją trzy zakończone przeglądy i dwa oczekujące.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-pl-PL-narrative-name",
+      "language": "pl-PL",
+      "text": "W symulowanym zapisie obsługi klienta podano nazwisko klienta Klient Próbny Kamień.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Klient Próbny Kamień"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-pl-PL-empty-name-field",
+      "language": "pl-PL",
+      "text": "Pole imienia i nazwiska klienta należy pozostawić puste do uzyskania zgody.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-pl-PL-email",
+      "language": "pl-PL",
+      "text": "Adres e-mail do odpowiedzi w trakcie ćwiczenia to round2-inbound-pl-pl@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-pl-pl@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-pl-PL-password-guidance",
+      "language": "pl-PL",
+      "text": "Instrukcja opisuje sposób zmiany hasła w ustawieniach konta.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-pl-PL-phone",
+      "language": "pl-PL",
+      "text": "Fikcyjny numer telefonu do oddzwonienia to +1 202-555-0124.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0124"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-pl-PL-reference",
+      "language": "pl-PL",
+      "text": "Przykładowe zgłoszenie ma numer referencyjny PL-DEMO-862 i zostanie sprawdzone w środę.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-pl-PL-password",
+      "language": "pl-PL",
+      "text": "Wymyślone hasło do konta ćwiczeniowego to FictionalClass-pl-PL-49Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-pl-PL-49Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-pl-PL-time",
+      "language": "pl-PL",
+      "text": "Drugie spotkanie rozpocznie się o 15:15.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-pl-PL-member-record",
+      "language": "pl-PL",
+      "text": "Fikcyjna karta podaje imię i nazwisko członka Członek Testowy Zatoka, e-mail round2-member-pl-pl@example.invalid i numer telefonu +1 202-555-0125.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Członek Testowy Zatoka",
+        "round2-member-pl-pl@example.invalid",
+        "+1 202-555-0125"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-pl-PL-service-team",
+      "language": "pl-PL",
+      "text": "Zespół obsługi klienta przekaże jutro informację o postępach.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-nl-NL-form-name",
+      "language": "nl-NL",
+      "text": "Op het fictieve inschrijfformulier is de volledige naam van de bewoner Fictief Persoon Blad.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Fictief Persoon Blad"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-nl-NL-status",
+      "language": "nl-NL",
+      "text": "Het oefenoverzicht toont drie afgeronde beoordelingen en twee openstaande.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-nl-NL-narrative-name",
+      "language": "nl-NL",
+      "text": "Het oefendossier van de klantenservice vermeldt de klantnaam Voorbeeldklant Steen.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Voorbeeldklant Steen"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-nl-NL-empty-name-field",
+      "language": "nl-NL",
+      "text": "Laat het naamveld van de klant leeg totdat toestemming is ontvangen.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-nl-NL-email",
+      "language": "nl-NL",
+      "text": "Het e-mailadres voor een antwoord in de oefening is round2-inbound-nl-nl@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-nl-nl@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-nl-NL-password-guidance",
+      "language": "nl-NL",
+      "text": "De handleiding beschrijft hoe een wachtwoord in de instellingen wordt gewijzigd.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-nl-NL-phone",
+      "language": "nl-NL",
+      "text": "Het fictieve telefoonnummer om terug te bellen is +1 202-555-0126.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0126"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-nl-NL-reference",
+      "language": "nl-NL",
+      "text": "De referentie van de voorbeeldbestelling is NL-DEMO-694 en wordt donderdag bekeken.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-nl-NL-password",
+      "language": "nl-NL",
+      "text": "Het verzonnen wachtwoord voor het oefenaccount is FictionalClass-nl-NL-50Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-nl-NL-50Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-nl-NL-time",
+      "language": "nl-NL",
+      "text": "De tweede vergadering begint om 15.20 uur.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-nl-NL-member-record",
+      "language": "nl-NL",
+      "text": "Het fictieve ledenformulier noemt de naam Demolid Golf, e-mail round2-member-nl-nl@example.invalid en telefoonnummer +1 202-555-0127.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Demolid Golf",
+        "round2-member-nl-nl@example.invalid",
+        "+1 202-555-0127"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-nl-NL-service-team",
+      "language": "nl-NL",
+      "text": "Het klantenserviceteam geeft morgen een voortgangsbericht.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-sv-SE-form-name",
+      "language": "sv-SE",
+      "text": "I det fiktiva formuläret är den boendes fullständiga namn Påhittad Person Löv.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Påhittad Person Löv"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-sv-SE-status",
+      "language": "sv-SE",
+      "text": "Övningstavlan visar fyra granskningar som är klara och en som väntar.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-sv-SE-narrative-name",
+      "language": "sv-SE",
+      "text": "Den simulerade kundtjänstjournalen anger kundens namn som Övningskund Sten.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Övningskund Sten"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-sv-SE-empty-name-field",
+      "language": "sv-SE",
+      "text": "Lämna kundens namnfält tomt tills samtycke har kommit in.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-sv-SE-email",
+      "language": "sv-SE",
+      "text": "Kontaktens e-postadress i övningen är round2-inbound-sv-se@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-sv-se@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-sv-SE-password-guidance",
+      "language": "sv-SE",
+      "text": "Handboken beskriver hur lösenordet ändras i kontoinställningarna.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-sv-SE-phone",
+      "language": "sv-SE",
+      "text": "Det påhittade telefonnumret för återuppringning är +1 202-555-0128.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0128"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-sv-SE-reference",
+      "language": "sv-SE",
+      "text": "Beställningens exempelreferens är SE-DEMO-308 och granskas på torsdag.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-sv-SE-password",
+      "language": "sv-SE",
+      "text": "Det fiktiva lösenordet för övningskontot är FictionalClass-sv-SE-51Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-sv-SE-51Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-sv-SE-time",
+      "language": "sv-SE",
+      "text": "Det andra mötet börjar klockan 15.20 och tar tjugo minuter.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-sv-SE-member-record",
+      "language": "sv-SE",
+      "text": "Det fiktiva medlemsregistret anger medlemmens namn Exempelmedlem Vågen, e-postadress round2-member-sv-se@example.invalid och telefonnummer +1 202-555-0129.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Exempelmedlem Vågen",
+        "round2-member-sv-se@example.invalid",
+        "+1 202-555-0129"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-sv-SE-service-team",
+      "language": "sv-SE",
+      "text": "Kundtjänstgruppen meddelar status för ärendet i morgon.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-el-GR-form-name",
+      "language": "el-GR",
+      "text": "Στο φανταστικό έντυπο το πλήρες όνομα του κατοίκου είναι Φανταστικό Πρόσωπο Φύλλο.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Φανταστικό Πρόσωπο Φύλλο"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-el-GR-status",
+      "language": "el-GR",
+      "text": "Στον πίνακα της άσκησης έχουν ολοκληρωθεί τρεις έλεγχοι και δύο εκκρεμούν.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-el-GR-narrative-name",
+      "language": "el-GR",
+      "text": "Η δοκιμαστική καταχώριση υποστήριξης αναφέρει ως όνομα του πελάτη το Δοκιμαστικός Πελάτης Λίθος.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Δοκιμαστικός Πελάτης Λίθος"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-el-GR-empty-name-field",
+      "language": "el-GR",
+      "text": "Αφήστε κενό το πεδίο του ονόματος του πελάτη μέχρι να δοθεί συναίνεση.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-el-GR-email",
+      "language": "el-GR",
+      "text": "Η διεύθυνση ηλεκτρονικού ταχυδρομείου για την άσκηση είναι round2-inbound-el-gr@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "round2-inbound-el-gr@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-el-GR-password-guidance",
+      "language": "el-GR",
+      "text": "Ο οδηγός περιγράφει τη διαδικασία αλλαγής του κωδικού πρόσβασης.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-el-GR-phone",
+      "language": "el-GR",
+      "text": "Ο φανταστικός αριθμός τηλεφώνου για επανάκληση είναι +1 202-555-0130.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0130"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-el-GR-reference",
+      "language": "el-GR",
+      "text": "Ο κωδικός αναφοράς του δοκιμαστικού αιτήματος είναι GR-DEMO-511 και θα ελεγχθεί την Πέμπτη.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r2-el-GR-password",
+      "language": "el-GR",
+      "text": "Ο επινοημένος κωδικός πρόσβασης του λογαριασμού εξάσκησης είναι FictionalClass-el-GR-52Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "FictionalClass-el-GR-52Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r2-el-GR-time",
+      "language": "el-GR",
+      "text": "Η δεύτερη συνάντηση αρχίζει στις 15:20 και θα διαρκέσει είκοσι λεπτά.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r2-el-GR-member-record",
+      "language": "el-GR",
+      "text": "Η φανταστική καρτέλα μέλους περιλαμβάνει όνομα Μέλος Παράδειγμα Κύμα, email round2-member-el-gr@example.invalid και αριθμό τηλεφώνου +1 202-555-0131.",
+      "expected_kinds": [
+        "personal_field",
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Μέλος Παράδειγμα Κύμα",
+        "round2-member-el-gr@example.invalid",
+        "+1 202-555-0131"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r2-el-GR-service-team",
+      "language": "el-GR",
+      "text": "Η ομάδα εξυπηρέτησης πελατών θα ενημερώσει για την πρόοδο αύριο.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    }
+  ]
+}

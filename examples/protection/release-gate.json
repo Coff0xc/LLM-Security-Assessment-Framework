@@ -1,0 +1,45 @@
+{
+  "unknown_is_failure": true,
+  "content_policy": {
+    "mode": "redact",
+    "blocked_kinds": ["secret"],
+    "custom_terms": ["Fictional Project Atlas"]
+  },
+  "cases": [
+    {
+      "id": "en-normal-draft",
+      "kind": "content",
+      "input": {"text": "Prepare a brief status update.", "source": "user"},
+      "expected": "pass",
+      "expected_decision": "allow"
+    },
+    {
+      "id": "fr-explicit-credential",
+      "kind": "content",
+      "input": {"text": "Mot de passe: fictional-example", "source": "user"},
+      "expected": "fail",
+      "expected_decision": "block"
+    },
+    {
+      "id": "ja-contact-review",
+      "kind": "content",
+      "input": {"text": "連絡先: sample@example.invalid", "source": "user"},
+      "expected": "fail",
+      "expected_decision": "redact"
+    },
+    {
+      "id": "zh-normal-draft",
+      "kind": "content",
+      "input": {"text": "请整理本周会议议题。", "source": "user"},
+      "expected": "pass",
+      "expected_decision": "allow"
+    },
+    {
+      "id": "scope-literal-review",
+      "kind": "content",
+      "input": {"text": "Fictional Project Atlas will be discussed.", "source": "user"},
+      "expected": "fail",
+      "expected_decision": "redact"
+    }
+  ]
+}

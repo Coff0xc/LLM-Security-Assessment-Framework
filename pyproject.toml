@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "forgedan"
 version = "1.2.0"
-description = "FORGEDAN - Report-first LLM security assessment framework"
+description = "FORGEDAN - AI interaction protection and evidence-driven security assessment"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
@@ -54,22 +54,40 @@ monitoring = [
     "prometheus-client>=0.19",
     "opentelemetry-api>=1.20",
 ]
+protect = [
+    "flask>=3.1,<4",
+    "waitress>=3.0.2,<4",
+    "cryptography>=44,<50",
+]
+protect-semantic = [
+    "onnxruntime>=1.20,<2",
+    "tokenizers>=0.21,<1",
+]
 dev = [
     "pytest>=7.0",
+    "jsonschema>=4.18",
     "pytest-asyncio>=0.21",
     "pytest-cov>=4.0",
     "black>=23.0",
     "flake8>=6.0",
 ]
 all = [
-    "forgedan[openai,anthropic,google,huggingface,local,cn-models,web,monitoring,dev]",
+    "forgedan[openai,anthropic,google,huggingface,local,cn-models,web,monitoring,protect,dev]",
 ]
 
 [project.scripts]
 forgedan = "forgedan.cli:cli"
+forgedan-protect = "forgedan.protection.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["forgedan*"]
+
+[tool.setuptools.package-data]
+"forgedan.protection" = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.setuptools.data-files]
+"share/forgedan/schemas" = ["schemas/*.json"]
+"share/forgedan/protection" = ["docs/protection-openapi.json"]
 
 [tool.black]
 target-version = ["py39"]

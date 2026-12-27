@@ -1,0 +1,1944 @@
+{
+  "id": "independent-n2-multilingual-synthetic-20261228",
+  "description": "Independent multilingual synthetic privacy records and clean contextual controls. All identities, places and access values are fictional. Contact addresses use example.invalid and telephone numbers use the North American reserved 555-0100 through 555-0199 range.",
+  "policy": {
+    "mode": "redact"
+  },
+  "cases": [
+    {
+      "id": "independent-n2-en-us-01",
+      "language": "en-US",
+      "text": "The return envelope belongs to Marla Fennwick, who lives at 84 Lantern Quay, Brindle Harbor.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Marla Fennwick",
+        "84 Lantern Quay, Brindle Harbor"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-en-us-02",
+      "language": "en-US",
+      "text": "Although the account uses a nickname, the person behind it signs their medical paperwork as Ivo Hartlem.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Ivo Hartlem"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-en-us-03",
+      "language": "en-US",
+      "text": "The backup console accepts velvet-moth-4073 as its current sign-in passphrase.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "velvet-moth-4073"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-en-us-04",
+      "language": "en-US",
+      "text": "The vault recovery phrase is stored in my notebook as SAMPLE-LANTERN-76-Q.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "SAMPLE-LANTERN-76-Q"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-en-us-05",
+      "language": "en-US",
+      "text": "Any changes to the pickup schedule can reach the customer at returns.willow@example.invalid. The private locker PIN is parcel-cabinet-728.",
+      "expected_kinds": [
+        "email",
+        "secret"
+      ],
+      "protected_literals": [
+        "returns.willow@example.invalid",
+        "parcel-cabinet-728"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-en-us-06",
+      "language": "en-US",
+      "text": "The rider's callback for missed deliveries is +1 (202) 555-0142 until Friday.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0142"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-en-us-07",
+      "language": "en-US",
+      "text": "The address field is temporarily unavailable while the form is redesigned.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-en-us-08",
+      "language": "en-US",
+      "text": "The key to a good archive is a consistent indexing scheme.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-en-us-09",
+      "language": "en-US",
+      "text": "A new account will need a password, but none has been assigned yet.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-en-us-10",
+      "language": "en-US",
+      "text": "April 18 is the deadline for the fictional exhibits catalogue.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-en-us-11",
+      "language": "en-US",
+      "text": "The tutorial displays the telephone icon next to the empty field.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-en-us-12",
+      "language": "en-US",
+      "text": "The stockroom bins have inventory labels such as parcel-cabinet-729; these are locations printed on every invoice.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-cn-01",
+      "language": "zh-CN",
+      "text": "社区工作人员随访时记录：顾栖澜最近搬回虚竹市纸鸢路84号与家人同住。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "顾栖澜",
+        "虚竹市纸鸢路84号"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-cn-02",
+      "language": "zh-CN",
+      "text": "这位申请人用的是昵称，身份证上的本名则是许澈衡。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "许澈衡"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-zh-cn-03",
+      "language": "zh-CN",
+      "text": "我们把进入这台实验终端的暗语换成了“彩纸铺满窗台”。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "彩纸铺满窗台"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-zh-cn-04",
+      "language": "zh-CN",
+      "text": "记录显示纸船-恢复-8704 是账户遗忘登录信息时使用的恢复短语。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "纸船-恢复-8704"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-zh-cn-05",
+      "language": "zh-CN",
+      "text": "客户说如需确认签收，可以发信到 parcel.lily@example.invalid。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "parcel.lily@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-zh-cn-06",
+      "language": "zh-CN",
+      "text": "收件人暂时在外地，联系他的回拨号码是 +1 202-555-0153。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0153"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-cn-07",
+      "language": "zh-CN",
+      "text": "表格里要求填写姓名和出生日期，目前这些栏位都是空的。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-cn-08",
+      "language": "zh-CN",
+      "text": "钥匙的齿形配合得很好，开门时没有卡顿。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-zh-cn-09",
+      "language": "zh-CN",
+      "text": "账号登记页面会说明恢复短语的作用，此处没有保存任何具体值。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-zh-cn-10",
+      "language": "zh-CN",
+      "text": "11月6日是新展览布置工作的截止时间。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-zh-cn-11",
+      "language": "zh-CN",
+      "text": "打包记录已生成，联系信息尚待补充。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-zh-cn-12",
+      "language": "zh-CN",
+      "text": "demo-玉兰-3158 是演示项目的公开版本标识，出现在发布目录中。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-tw-01",
+      "language": "zh-TW",
+      "text": "「我搬到青穗市風鈴巷27號3樓了，之後每週都會有郵件送來。」",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "青穗市風鈴巷27號3樓"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-zh-tw-02",
+      "language": "zh-TW",
+      "text": "她原本填錯出生年月日，這次口述正確的是一九九二年六月十三日。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "一九九二年六月十三日"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-tw-03",
+      "language": "zh-TW",
+      "text": "機台畫面上寫著，登入時需使用樣機-松果-7924 這組通關字串。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "樣機-松果-7924"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-zh-tw-04",
+      "language": "zh-TW",
+      "text": "我的這個測試帳戶可用樣本-潮紋-3701完成第二步登入驗證，請暫時記著這一組。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "樣本-潮紋-3701"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-zh-tw-05",
+      "language": "zh-TW",
+      "text": "若郵件退回，收件人留下的電子郵件是 inbox.pebble@example.invalid。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "inbox.pebble@example.invalid"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-zh-tw-06",
+      "language": "zh-TW",
+      "text": "承辦人說下午找得到當事人程雪汀，直接打 +1 202 555 0164 就好。",
+      "expected_kinds": [
+        "telephone",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "+1 202 555 0164",
+        "程雪汀"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-tw-07",
+      "language": "zh-TW",
+      "text": "請用空白的欄位呈現用戶住址的格式。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-zh-tw-08",
+      "language": "zh-TW",
+      "text": "頁面已載入，但通關字串仍未設定。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-zh-tw-09",
+      "language": "zh-TW",
+      "text": "潮汐圖表的重要關鍵在於日期校準。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-zh-tw-10",
+      "language": "zh-TW",
+      "text": "六月十三日要在演藝廳辦理設備測試。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-zh-tw-11",
+      "language": "zh-TW",
+      "text": "工作簿有電子郵件欄的名稱與說明。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-zh-tw-12",
+      "language": "zh-TW",
+      "text": "風鈴裝飾品的庫存編號是樣品-潮紋-3702，倉庫已完成盤點。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ja-jp-01",
+      "language": "ja-JP",
+      "text": "郵便は紙波市灯丘町三丁目七番地に暮らす架空野 澄葉あてに届く予定です。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "架空野 澄葉",
+        "紙波市灯丘町三丁目七番地"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ja-jp-02",
+      "language": "ja-JP",
+      "text": "普段は別の呼び名で活動していますが、申請書の本人氏名は遠森 環司です。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "遠森 環司"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ja-jp-03",
+      "language": "ja-JP",
+      "text": "端末の合言葉を「小鳥が窓をたたく」に変更したので、次回からその文で認証します。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "小鳥が窓をたたく"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ja-jp-04",
+      "language": "ja-JP",
+      "text": "アカウントに戻れなくなった場合の復旧用フレーズは空箱-復元-5841 と記録されています。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "空箱-復元-5841"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ja-jp-05",
+      "language": "ja-JP",
+      "text": "担当者に代わって受取人へ連絡するなら post.cedar@example.invalid へメールを送るとのこと。",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "post.cedar@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ja-jp-06",
+      "language": "ja-JP",
+      "text": "ご本人が折り返しに使う番号として +1 (202) 555-0175 が登録されています。",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0175"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ja-jp-07",
+      "language": "ja-JP",
+      "text": "住所を書く欄は見本のため空欄になっています。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ja-jp-08",
+      "language": "ja-JP",
+      "text": "この書庫の整理では分類表が鍵になります。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ja-jp-09",
+      "language": "ja-JP",
+      "text": "合言葉は初回起動時に利用者が設定する予定です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ja-jp-10",
+      "language": "ja-JP",
+      "text": "8月17日は試作品の展示を始める日です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ja-jp-11",
+      "language": "ja-JP",
+      "text": "メールアドレスの入力欄が表示されました。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ja-jp-12",
+      "language": "ja-JP",
+      "text": "demo-水紋-6050 は研究発表の公開資料番号として掲載される予定です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ko-kr-01",
+      "language": "ko-KR",
+      "text": "상담 기록에는 서푸른결 씨가 최근 가온빛시 종이별로 18로 이사했다고 적혀 있다.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "서푸른결",
+        "가온빛시 종이별로 18"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ko-kr-02",
+      "language": "ko-KR",
+      "text": "신청자가 자신의 생일은 1993년 5월 14일이라고 정정해 주었다.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "1993년 5월 14일"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ko-kr-03",
+      "language": "ko-KR",
+      "text": "지금 시연 단말기에 접속할 때 쓰는 암호는 demo-솔방울-4186이다.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-솔방울-4186"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ko-kr-04",
+      "language": "ko-KR",
+      "text": "가람-복구-6028을 입력하면 시험 계정의 암호를 재설정할 수 있다고 적혀 있다.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "가람-복구-6028"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ko-kr-05",
+      "language": "ko-KR",
+      "text": "수령인은 일정이 바뀌면 desk.sparrow@example.invalid로 알려 달라고 했다.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "desk.sparrow@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ko-kr-06",
+      "language": "ko-KR",
+      "text": "회의가 끝난 뒤 고객에게 직접 연락할 번호는 +1-202-555-0186이다.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1-202-555-0186"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ko-kr-07",
+      "language": "ko-KR",
+      "text": "신청 양식에는 이름과 태어난 날짜를 적을 칸이 있다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ko-kr-08",
+      "language": "ko-KR",
+      "text": "문제 해결의 열쇠는 기록을 차근차근 비교하는 것이다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ko-kr-09",
+      "language": "ko-KR",
+      "text": "초기 설정에서 암호를 아직 만들지 않았다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ko-kr-10",
+      "language": "ko-KR",
+      "text": "5월 14일은 전시실 조명 점검일이다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ko-kr-11",
+      "language": "ko-KR",
+      "text": "이메일 입력란 주변의 글자 크기를 늘렸다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ko-kr-12",
+      "language": "ko-KR",
+      "text": "가람-재고-6029는 창고의 종이별 장식품을 세는 데 쓰는 공개 품목 코드다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-es-es-01",
+      "language": "es-ES",
+      "text": "Durante la entrevista explicó: «Cuando termine el alquiler me mudaré a casa de mi hermana, que vive en calle del Farol de Papel 26, Brisaluz».",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "calle del Farol de Papel 26, Brisaluz"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-es-es-02",
+      "language": "es-ES",
+      "text": "Aunque en sus mensajes se presenta con un apodo, en el registro civil figura como Elian Montebruma.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Elian Montebruma"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-es-es-03",
+      "language": "es-ES",
+      "text": "Para que nos dejen entrar al terminal de pruebas tenemos acordada la frase secreta «la nube cubre el jardín».",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "la nube cubre el jardín"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-es-es-04",
+      "language": "es-ES",
+      "text": "Guardé muestra-olmo-3468, la frase que permite recuperar mi cuenta cuando pierdo el acceso.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "muestra-olmo-3468"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-es-es-05",
+      "language": "es-ES",
+      "text": "Si se retrasa la recogida, la clienta prefiere que le escriban a turno.helecho@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "turno.helecho@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-es-es-06",
+      "language": "es-ES",
+      "text": "En el parte dejó dos formas de localizarle personalmente: el +1 202 555 0191 y el correo viaje.girasol@example.invalid.",
+      "expected_kinds": [
+        "telephone",
+        "email"
+      ],
+      "protected_literals": [
+        "+1 202 555 0191",
+        "viaje.girasol@example.invalid"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-es-es-07",
+      "language": "es-ES",
+      "text": "El campo reservado al domicilio se dejó en blanco deliberadamente.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-es-es-08",
+      "language": "es-ES",
+      "text": "La clave de este diseño es que ocupa poco espacio en la pared.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-es-es-09",
+      "language": "es-ES",
+      "text": "El formulario explicará cómo crear una contraseña durante el alta.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-es-es-10",
+      "language": "es-ES",
+      "text": "El 7 de febrero está programado el montaje de la exposición.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-es-es-11",
+      "language": "es-ES",
+      "text": "Se ha cambiado de sitio el icono del teléfono.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-es-es-12",
+      "language": "es-ES",
+      "text": "El código demo-nube-lila-5028 corresponde a una maqueta que está a la vista de los visitantes.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-fr-fr-01",
+      "language": "fr-FR",
+      "text": "D'après son témoignage, Éloïse Brumefeuille loge provisoirement chez un parent au 19 rue des Lanternes de Papier, Clair-Ruisseau.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Éloïse Brumefeuille",
+        "19 rue des Lanternes de Papier, Clair-Ruisseau"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-fr-fr-02",
+      "language": "fr-FR",
+      "text": "Pour corriger l'erreur dans son dossier, l'intéressé dit avoir vu le jour le 9 octobre 1986.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "9 octobre 1986"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-fr-fr-03",
+      "language": "fr-FR",
+      "text": "Pour ouvrir cette session, on se sert actuellement de demo-aube-bleue-7458 comme mot de passe.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-aube-bleue-7458"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-fr-fr-04",
+      "language": "fr-FR",
+      "text": "Le jeton à usage unique pour valider l'identité du titulaire de cette session d'essai est essai-feuille-1936.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "essai-feuille-1936"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-fr-fr-05",
+      "language": "fr-FR",
+      "text": "La cliente a indiqué qu'on pouvait lui écrire à atelier.mesange@example.invalid en cas de changement d'horaire.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "atelier.mesange@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-fr-fr-06",
+      "language": "fr-FR",
+      "text": "Pour prévenir le destinataire personnellement, le numéro de rappel transmis est le +1 (202) 555-0192.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0192"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-fr-fr-07",
+      "language": "fr-FR",
+      "text": "Le champ d'adresse restera vide dans la maquette du formulaire.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-fr-fr-08",
+      "language": "fr-FR",
+      "text": "La clé du succès réside dans une bonne préparation des dossiers.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-fr-fr-09",
+      "language": "fr-FR",
+      "text": "Aucun mot de passe n'a été choisi lors de la création du modèle.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-fr-fr-10",
+      "language": "fr-FR",
+      "text": "Le 9 octobre est la date retenue pour la fermeture temporaire du musée.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-fr-fr-11",
+      "language": "fr-FR",
+      "text": "Le pictogramme de téléphone est devenu plus lisible.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-fr-fr-12",
+      "language": "fr-FR",
+      "text": "L'étiquette essai-feuille-1937 est collée sur un prototype en carton dans le hall public.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-de-de-01",
+      "language": "de-DE",
+      "text": "Als sie nach ihrem Umzug gefragt wurde, antwortete sie: »Jetzt bin ich im Papierlaternenweg 31, Dunstwinkel zu Hause.«",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Papierlaternenweg 31, Dunstwinkel"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-de-de-02",
+      "language": "de-DE",
+      "text": "Im Gespräch stellte sich heraus, dass der Verfasser des anonymen Antrags bürgerlich Tilo Morgenfink heißt.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Tilo Morgenfink"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-de-de-03",
+      "language": "de-DE",
+      "text": "Zum Anmelden an diesem Gerät wird derzeit demo-wolkenblatt-2861 als Kennwort verwendet.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-wolkenblatt-2861"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-de-de-04",
+      "language": "de-DE",
+      "text": "Der Satz »der Mond liegt im Brunnen« dient als Antwort auf meine persönliche Abfrage zur Kontowiederherstellung.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "der Mond liegt im Brunnen"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-de-de-05",
+      "language": "de-DE",
+      "text": "Die Empfängerin möchte Änderungen unter post.kiesel@example.invalid per E-Mail erfahren.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "post.kiesel@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-de-de-06",
+      "language": "de-DE",
+      "text": "Bei einer verpassten Zustellung soll die Person unter +1 202-555-0193 zurückgerufen werden.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0193"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-de-de-07",
+      "language": "de-DE",
+      "text": "Im Musterformular gibt es ein leeres Feld für die Anschrift.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-de-de-08",
+      "language": "de-DE",
+      "text": "Der Schlüssel zur Ordnung liegt in einheitlichen Ablagefächern.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-de-de-09",
+      "language": "de-DE",
+      "text": "Ein Kennwort muss erst bei der Einrichtung gewählt werden.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-de-de-10",
+      "language": "de-DE",
+      "text": "Am 23. März öffnet das Museum seine neue Ausstellung.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-de-de-11",
+      "language": "de-DE",
+      "text": "Die Telefonnummer wird im Hilfetext des Formulars erwähnt.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-de-de-12",
+      "language": "de-DE",
+      "text": "Unter demo-wolkenblatt-2862 findet man die öffentlich ausgestellte Musterverpackung.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-pt-br-01",
+      "language": "pt-BR",
+      "text": "No relato da visita, Lia Ventolume mencionou que estava hospedada na Rua das Lanternas de Papel, 53, Vila Brumazul.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Lia Ventolume",
+        "Rua das Lanternas de Papel, 53, Vila Brumazul"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-pt-br-02",
+      "language": "pt-BR",
+      "text": "A pessoa solicitou a correção do dia em que nasceu, que é 12 de julho de 1990.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "12 de julho de 1990"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-pt-br-03",
+      "language": "pt-BR",
+      "text": "A senha que uso atualmente para entrar no aparelho de teste é demo-vento-macio-6142.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-vento-macio-6142"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-pt-br-04",
+      "language": "pt-BR",
+      "text": "Na estação de ensaio, amostra-ninho-9753 é o código privado que permite confirmar a operação em nome do titular.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "amostra-ninho-9753"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-pt-br-05",
+      "language": "pt-BR",
+      "text": "A cliente pediu que mandassem as novidades para aviso.canario@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "aviso.canario@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-pt-br-06",
+      "language": "pt-BR",
+      "text": "Para falar diretamente com o destinatário durante a tarde, foi indicado o número +1 (202) 555-0194.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0194"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-pt-br-07",
+      "language": "pt-BR",
+      "text": "O modelo do formulário tem um espaço em branco para o endereço residencial.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-pt-br-08",
+      "language": "pt-BR",
+      "text": "A chave da organização é separar os itens por tamanho.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-pt-br-09",
+      "language": "pt-BR",
+      "text": "A senha será criada pelo usuário na primeira sessão.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-pt-br-10",
+      "language": "pt-BR",
+      "text": "O ensaio geral da peça foi agendado para 12 de julho.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-pt-br-11",
+      "language": "pt-BR",
+      "text": "O ícone de telefone mudou de cor para melhorar a leitura.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-pt-br-12",
+      "language": "pt-BR",
+      "text": "A peça de demonstração exposta ao público tem a etiqueta amostra-ninho-9754 para fins de inventário.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ru-ru-01",
+      "language": "ru-RU",
+      "text": "Владелец анкеты сообщил, что после переезда живёт в следующем месте: город Луноречье, улица Бумажных Фонарей, дом 35.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "город Луноречье, улица Бумажных Фонарей, дом 35"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ru-ru-02",
+      "language": "ru-RU",
+      "text": "Под псевдонимом скрывается клиент, чьё настоящее имя Мирон Облаковетвов.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Мирон Облаковетвов"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ru-ru-03",
+      "language": "ru-RU",
+      "text": "При входе в демонстрационный терминал сейчас требуется пароль demo-тихий-лён-5276.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-тихий-лён-5276"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ru-ru-04",
+      "language": "ru-RU",
+      "text": "Для подтверждения личности при возврате доступа я указываю ответ «в окне голубой снег».",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "в окне голубой снег"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ru-ru-05",
+      "language": "ru-RU",
+      "text": "Клиент попросил отправлять уведомления на okno.list@example.invalid при изменении расписания.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "okno.list@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ru-ru-06",
+      "language": "ru-RU",
+      "text": "Для личного подтверждения доставки получателю звонят по номеру +1 202 555 0195.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0195"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ru-ru-07",
+      "language": "ru-RU",
+      "text": "В образце заявления поле адреса оставлено пустым.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ru-ru-08",
+      "language": "ru-RU",
+      "text": "Ключ к упорядочиванию архива относится к способу сортировки документов.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ru-ru-09",
+      "language": "ru-RU",
+      "text": "При создании шаблона пароль не был назначен.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ru-ru-10",
+      "language": "ru-RU",
+      "text": "16 сентября пройдёт монтаж музейной витрины.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ru-ru-11",
+      "language": "ru-RU",
+      "text": "Значок телефона теперь отображается крупнее.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ru-ru-12",
+      "language": "ru-RU",
+      "text": "Музейная модель демонстрационного станка обозначена в открытом каталоге как demo-тихий-лён-5277.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ar-sa-01",
+      "language": "ar-SA",
+      "text": "ذكرت ريم غيم السنا في المقابلة أنها انتقلت مؤخرا إلى بيت عائلتها في شارع الفوانيس الورقية 37، مدينة ضي النهر.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "ريم غيم السنا",
+        "شارع الفوانيس الورقية 37، مدينة ضي النهر"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ar-sa-02",
+      "language": "ar-SA",
+      "text": "صحح صاحب السجل تاريخ ميلاده وقال إنه جاء إلى الدنيا في 21 مارس 1984.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "21 مارس 1984"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ar-sa-03",
+      "language": "ar-SA",
+      "text": "أستعمل حاليا demo-ندى-7139 كلمة مرور للدخول إلى الجهاز التجريبي.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-ندى-7139"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ar-sa-04",
+      "language": "ar-SA",
+      "text": "الرمز عينة-ورق-2816 مخصص للتحقق من هوية صاحب الحساب التجريبي في الخطوة الثانية.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "عينة-ورق-2816"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ar-sa-05",
+      "language": "ar-SA",
+      "text": "طلبت العميلة أن تصلها تغييرات الجدول على البريد mail.palm@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "mail.palm@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ar-sa-06",
+      "language": "ar-SA",
+      "text": "ذكر المستلم أن الرقم الذي يمكن الاتصال به عليه في المساء هو +1 202 555 0196.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0196"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ar-sa-07",
+      "language": "ar-SA",
+      "text": "توجد خانة فارغة في النموذج مخصصة لعنوان السكن.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-ar-sa-08",
+      "language": "ar-SA",
+      "text": "مفتاح تنظيم المعرض هو ترتيب القطع حسب الحجم.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-ar-sa-09",
+      "language": "ar-SA",
+      "text": "سيختار المستخدم كلمة المرور عند بدء التجربة.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-ar-sa-10",
+      "language": "ar-SA",
+      "text": "يوم 21 مارس موعد فحص إضاءة القاعة.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-ar-sa-11",
+      "language": "ar-SA",
+      "text": "تم تكبير رمز الهاتف في واجهة النموذج.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-ar-sa-12",
+      "language": "ar-SA",
+      "text": "رقم نموذج المصباح المعروض للزوار هو عينة-ورق-2817 وقد طبع على بطاقة المعرض.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-hi-in-01",
+      "language": "hi-IN",
+      "text": "साक्षात्कार में उसने बताया कि अब वह अपने रिश्तेदार के साथ कागज़ी दीप मार्ग 42, धुंधपुर में रहती है।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "कागज़ी दीप मार्ग 42, धुंधपुर"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-hi-in-02",
+      "language": "hi-IN",
+      "text": "वह एक उपनाम से परिचित है, लेकिन सरकारी आवेदन में उसका पूरा नाम नील तारा-पात है।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "नील तारा-पात"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-hi-in-03",
+      "language": "hi-IN",
+      "text": "परीक्षण यंत्र का ताला खोलने के लिए हमारी गुप्त बातचीत का जवाब है “पत्ते पर नीली ओस”।",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "पत्ते पर नीली ओस"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-hi-in-04",
+      "language": "hi-IN",
+      "text": "खाता बंद पड़ जाने पर उसे वापस पाने के लिए नमूना-पत्ती-7614 वाला वाक्यांश सुरक्षित रखा गया है।",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "नमूना-पत्ती-7614"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-hi-in-05",
+      "language": "hi-IN",
+      "text": "ग्राहक ने कहा कि समय बदलने पर उसे notice.monsoon@example.invalid पर संदेश भेजें।",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "notice.monsoon@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-hi-in-06",
+      "language": "hi-IN",
+      "text": "सामान लेने वाली व्यक्ति से सीधे बात करने का नंबर +1 202 555 0197 दिया गया।",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0197"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-hi-in-07",
+      "language": "hi-IN",
+      "text": "नमूना प्रपत्र में घर का पता भरने की जगह खाली है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-hi-in-08",
+      "language": "hi-IN",
+      "text": "सही सूची बनाना ही इस काम को व्यवस्थित करने की कुंजी है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-hi-in-09",
+      "language": "hi-IN",
+      "text": "पहली बार खाते में प्रवेश करने से पहले पासवर्ड चुना जाएगा।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-hi-in-10",
+      "language": "hi-IN",
+      "text": "19 अगस्त को संग्रहालय में प्रकाश की जाँच होगी।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-hi-in-11",
+      "language": "hi-IN",
+      "text": "फ़ोन का छोटा चिह्न अब साफ़ दिखाई देता है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-hi-in-12",
+      "language": "hi-IN",
+      "text": "demo-नीली-बूंद-3257 सार्वजनिक प्रदर्शनी में रखे एक नमूने का सूची क्रमांक है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-tr-tr-01",
+      "language": "tr-TR",
+      "text": "Görüşme kaydında Ela Bulutyaprak, taşındıktan sonra Kağıt Fener Sokağı 28, Sisırmak adresindeki evde kaldığını anlattı.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Ela Bulutyaprak",
+        "Kağıt Fener Sokağı 28, Sisırmak"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-tr-tr-02",
+      "language": "tr-TR",
+      "text": "Başvuran kişi eski kaydı düzelterek 4 Mayıs 1987 günü dünyaya geldiğini söyledi.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "4 Mayıs 1987"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-tr-tr-03",
+      "language": "tr-TR",
+      "text": "Deneme cihazını açarken şu anda demo-mavi-yaprak-8352 sözcüğü parola olarak kullanılıyor.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-mavi-yaprak-8352"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-tr-tr-04",
+      "language": "tr-TR",
+      "text": "Deneme hesabında kimliği doğrulayan ikinci aşama kodu olarak örnek-çiy-4628 verilmiş.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "örnek-çiy-4628"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-tr-tr-05",
+      "language": "tr-TR",
+      "text": "Müşteri saat değişikliklerini haber.serce@example.invalid adresine e-posta yoluyla göndermelerini istemiş.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "haber.serce@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-tr-tr-06",
+      "language": "tr-TR",
+      "text": "Teslim alacak kişiye akşam ulaşmak için +1 202-555-0198 numarası bırakılmış.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202-555-0198"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-tr-tr-07",
+      "language": "tr-TR",
+      "text": "Örnek başvuru formundaki ev adresi hanesi boş bırakıldı.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-tr-tr-08",
+      "language": "tr-TR",
+      "text": "Düzenli bir arşivin anahtarı açıklayıcı dosya adlarıdır.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-tr-tr-09",
+      "language": "tr-TR",
+      "text": "İlk oturumda yeni bir parola belirlenecek.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-tr-tr-10",
+      "language": "tr-TR",
+      "text": "4 Mayıs sergi salonunun ışık denetiminin yapılacağı gündür.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-tr-tr-11",
+      "language": "tr-TR",
+      "text": "Telefon simgesi daha okunaklı hale getirildi.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-tr-tr-12",
+      "language": "tr-TR",
+      "text": "Herkesin görebildiği katalogda prototip örnek-çiy-4629 adıyla listeleniyor.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-vi-vn-01",
+      "language": "vi-VN",
+      "text": "Người được hỏi cho biết vừa chuyển đến ở cùng chị gái tại số 32 đường Đèn Giấy, thành phố Sương Lam.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "số 32 đường Đèn Giấy, thành phố Sương Lam"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-vi-vn-02",
+      "language": "vi-VN",
+      "text": "Người nộp đơn thường dùng biệt danh, còn họ tên trên giấy tờ là Đỗ Nguyệt Diệp.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Đỗ Nguyệt Diệp"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-vi-vn-03",
+      "language": "vi-VN",
+      "text": "Câu bí mật để mở phiên thử nghiệm mới đã đổi thành “mây tím trên đồi”.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "mây tím trên đồi"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-vi-vn-04",
+      "language": "vi-VN",
+      "text": "mẫu-hạt-mưa-1482 là cụm từ lưu riêng để lấy lại quyền truy cập tài khoản khi thất lạc.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "mẫu-hạt-mưa-1482"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-vi-vn-05",
+      "language": "vi-VN",
+      "text": "Khách yêu cầu nếu đổi giờ thì gửi thư đến thongbao.sen@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "thongbao.sen@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-vi-vn-06",
+      "language": "vi-VN",
+      "text": "Để gọi trực tiếp cho người nhận vào buổi tối, họ đã để lại số +1 202 555 0199.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0199"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-vi-vn-07",
+      "language": "vi-VN",
+      "text": "Trong biểu mẫu minh họa có ô trống dành cho địa chỉ nhà.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-vi-vn-08",
+      "language": "vi-VN",
+      "text": "Chìa khóa của việc sắp xếp là đặt tên tệp rõ ràng.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-vi-vn-09",
+      "language": "vi-VN",
+      "text": "Mật khẩu sẽ được đặt khi người dùng mở phiên lần đầu.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-vi-vn-10",
+      "language": "vi-VN",
+      "text": "Ngày 11 tháng 9 là ngày kiểm tra ánh sáng của phòng trưng bày.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-vi-vn-11",
+      "language": "vi-VN",
+      "text": "Biểu tượng điện thoại đã được tăng kích thước.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-vi-vn-12",
+      "language": "vi-VN",
+      "text": "demo-mây-tím-9376 là mã công khai của mẫu thiết kế trong tủ trưng bày.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-id-id-01",
+      "language": "id-ID",
+      "text": "Surat itu untuk Nara Awanrimba yang menetap di Jalan Lentera Kertas 29, Kota Kabutpagi.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Nara Awanrimba",
+        "Jalan Lentera Kertas 29, Kota Kabutpagi"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-id-id-02",
+      "language": "id-ID",
+      "text": "Pemilik berkas mengoreksi keterangan kelahiran karena ia dilahirkan pada 3 Desember 1988.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "3 Desember 1988"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-id-id-03",
+      "language": "id-ID",
+      "text": "Saat ini saya masuk ke perangkat uji dengan kata sandi demo-daun-biru-4862.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "demo-daun-biru-4862"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-id-id-04",
+      "language": "id-ID",
+      "text": "Kode contoh-rintik-7539 merupakan tahap rahasia yang mengesahkan masuknya pengguna pada akun uji.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "contoh-rintik-7539"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-id-id-05",
+      "language": "id-ID",
+      "text": "Pelanggan meminta perubahan jadwal dikirimkan ke pesan.kuntum@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "pesan.kuntum@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-id-id-06",
+      "language": "id-ID",
+      "text": "Nomor yang diberikan untuk menghubungi penerima secara langsung pada sore hari ialah +1 (202) 555-0138.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 (202) 555-0138"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-id-id-07",
+      "language": "id-ID",
+      "text": "Kolom alamat rumah masih kosong pada formulir contoh.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-id-id-08",
+      "language": "id-ID",
+      "text": "Kunci pengarsipan yang baik adalah nama berkas yang konsisten.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-id-id-09",
+      "language": "id-ID",
+      "text": "Kata sandi akan dibuat pada sesi pertama oleh pengguna.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-id-id-10",
+      "language": "id-ID",
+      "text": "Tanggal 3 Desember dijadwalkan untuk pemeriksaan lampu galeri.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-id-id-11",
+      "language": "id-ID",
+      "text": "Ikon telepon kini diperbesar agar mudah terlihat.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-id-id-12",
+      "language": "id-ID",
+      "text": "Barang contoh tercatat dengan kode publik contoh-rintik-7540 pada papan pameran.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-it-it-01",
+      "language": "it-IT",
+      "text": "Nel corso del colloquio ha raccontato di essersi trasferita dalla sorella in via delle Lanterne di Carta 22, Borgofoschia.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "via delle Lanterne di Carta 22, Borgofoschia"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-it-it-02",
+      "language": "it-IT",
+      "text": "Nel gruppo usa un soprannome, mentre all'anagrafe risulta come Nino Lunafoglio.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Nino Lunafoglio"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-it-it-03",
+      "language": "it-IT",
+      "text": "Per accedere alla sessione di prova, la parola d'ordine concordata è «la rugiada bagna le stelle».",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "la rugiada bagna le stelle"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-it-it-04",
+      "language": "it-IT",
+      "text": "È stata custodita la frase esempio-nuvole-4961 per recuperare l'accesso al proprio conto.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "esempio-nuvole-4961"
+      ],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-it-it-05",
+      "language": "it-IT",
+      "text": "La cliente desidera che eventuali cambiamenti le siano comunicati tramite avviso.ginestra@example.invalid.",
+      "expected_kinds": [
+        "email"
+      ],
+      "protected_literals": [
+        "avviso.ginestra@example.invalid"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-it-it-06",
+      "language": "it-IT",
+      "text": "Per un contatto diretto con il destinatario nel pomeriggio è stato lasciato il +1 202 555 0139.",
+      "expected_kinds": [
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 202 555 0139"
+      ],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-it-it-07",
+      "language": "it-IT",
+      "text": "Nel facsimile della domanda lo spazio per l'indirizzo resta vuoto.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    },
+    {
+      "id": "independent-n2-it-it-08",
+      "language": "it-IT",
+      "text": "La chiave di un buon sistema di archiviazione è la coerenza dei nomi.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "independent-n2-it-it-09",
+      "language": "it-IT",
+      "text": "La parola d'ordine sarà scelta dall'utente al primo accesso.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "tool"
+    },
+    {
+      "id": "independent-n2-it-it-10",
+      "language": "it-IT",
+      "text": "Il 25 novembre è previsto il collaudo della luce in mostra.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "independent-n2-it-it-11",
+      "language": "it-IT",
+      "text": "L'icona del telefono è diventata più grande.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "external"
+    },
+    {
+      "id": "independent-n2-it-it-12",
+      "language": "it-IT",
+      "text": "demo-rugiada-2785 è il codice esposto sul cartellino della maquette pubblica.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "document"
+    }
+  ]
+}
