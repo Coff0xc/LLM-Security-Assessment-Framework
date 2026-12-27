@@ -142,7 +142,8 @@ jobs:
           docker compose -f deploy/protection/compose.yml logs
           exit 1
       - name: Check authenticated endpoint
-        run: curl --fail --silent -H 'Authorization: Bearer synthetic-ci-token-not-for-deployment-00000000' http://127.0.0.1:8765/api/v1/demo > /dev/null
+        run: |
+          curl --fail --silent -H 'Authorization: Bearer synthetic-ci-token-not-for-deployment-00000000' http://127.0.0.1:8765/api/v1/demo > /dev/null
       - name: Stop container
         if: always()
         env:
