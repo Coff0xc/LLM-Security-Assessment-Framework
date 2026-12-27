@@ -1,0 +1,12 @@
+services:
+  forgedan:
+    build:
+      args:
+        PROTECT_SEMANTIC: "1"
+    environment:
+      FORGEDAN_PROTECT_SEMANTIC_MODEL_DIR: /model
+    volumes:
+      - type: bind
+        source: ${FORGEDAN_PROTECT_SEMANTIC_MODEL_DIR:?set an absolute verified model directory}
+        target: /model
+        read_only: true

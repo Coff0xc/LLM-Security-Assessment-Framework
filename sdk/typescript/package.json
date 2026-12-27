@@ -1,0 +1,19 @@
+{
+  "name": "@forgedan/protection",
+  "version": "1.4.0",
+  "description": "TypeScript client for an operator-controlled FORGEDAN protection workspace",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": { "typescript": "6.0.3" }
+}

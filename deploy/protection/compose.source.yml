@@ -1,0 +1,9 @@
+services:
+  forgedan:
+    environment:
+      FORGEDAN_PROTECT_SOURCE_ROOT: /workspace
+    volumes:
+      - type: bind
+        source: ${FORGEDAN_SOURCE_CHECKOUT:?provide an authorized local Git checkout root}
+        target: /workspace
+        read_only: true

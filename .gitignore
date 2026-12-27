@@ -48,6 +48,7 @@ nul
 # Node.js (Web界面)
 node_modules/
 package-lock.json
+!sdk/typescript/package-lock.json
 .npm/
 frontend/dist/
 frontend/node_modules/

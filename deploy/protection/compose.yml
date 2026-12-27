@@ -1,0 +1,27 @@
+services:
+  forgedan:
+    build:
+      context: ../..
+      dockerfile: deploy/protection/Dockerfile
+    environment:
+      FORGEDAN_PROTECT_TOKEN: ${FORGEDAN_PROTECT_TOKEN:?set a long random token}
+      FORGEDAN_PROTECT_MEMORY_KEY: ${FORGEDAN_PROTECT_MEMORY_KEY:-}
+      FORGEDAN_PROTECT_FEEDBACK_KEY: ${FORGEDAN_PROTECT_FEEDBACK_KEY:-}
+      FORGEDAN_PROTECT_GITHUB_REPOS: ${FORGEDAN_PROTECT_GITHUB_REPOS:-}
+      FORGEDAN_PROTECT_GITHUB_WEBHOOK_SECRET: ${FORGEDAN_PROTECT_GITHUB_WEBHOOK_SECRET:-}
+      FORGEDAN_PROTECT_GITHUB_CACHE: /data/github-cache
+      GH_TOKEN: ${FORGEDAN_PROTECT_GITHUB_TOKEN:-}
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - protection-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+volumes:
+  protection-data:
