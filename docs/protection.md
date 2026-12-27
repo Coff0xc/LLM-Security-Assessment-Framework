@@ -24,7 +24,9 @@ python3 -m venv .venv
 
 打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)。服务默认绑定本机回环接口。停止时在运行服务的终端按 Ctrl+C。可通过 `--port` 更换端口，通过 `--database` 选择数据文件位置。默认数据文件是用户目录 `.forgedan/protection/receipts.sqlite3`。
 
-![本机工作台实际运行画面](protection-overview.png)
+![本机中文工作台实际运行画面](screenshots/workbench-overview-zh.png)
+
+[产品架构与保护流程](architecture.zh-CN.md) · [全部产品功能展示](../README.zh-CN.md#产品功能展示)
 
 服务使用 Waitress WSGI。工作台静态资源随 Python 安装包分发，无需 npm、外部 CDN 或远端模型。原有 `forgedan` 评估套件的入口继续可用。
 

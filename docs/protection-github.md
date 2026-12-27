@@ -166,9 +166,9 @@ During local integration verification on 2026-12-27, the authenticated account e
 | Historical [Actions run 51282482671](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/51282482671) | Four existing artifacts observed |
 | Historical suite import and reimport | 20/20 artifact checks, 7/7 schema checks, cross-artifact consistency confirmed, GitHub archive digest verified, identical summary digest |
 
-![Exact GitHub PR review and replay](protection-github-review.png)
+![Exact GitHub PR review and replay](screenshots/workbench-github-pr-verification.png)
 
-![Imported historical Actions suite verification](protection-github-import.png)
+![Imported historical Actions suite verification](screenshots/workbench-github-import.png)
 
 This verification used read-only GitHub access. No remote repository changes, live webhook delivery or custom check publication were performed. The workflow changes described above are local configuration for subsequent authorized deployment.
 
