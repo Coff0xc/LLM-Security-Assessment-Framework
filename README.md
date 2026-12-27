@@ -6,7 +6,7 @@
 
 # FORGEDAN
 
-### Report-first LLM Security Assessment Framework
+### AI interaction protection and evidence-driven security assessment
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![CI](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/workflows/ci.yml/badge.svg)](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/workflows/ci.yml)
@@ -14,9 +14,10 @@
 [![Paper](https://img.shields.io/badge/arXiv-2511.13548-b31b1b.svg)](https://arxiv.org/abs/2511.13548)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vue.js)](https://vuejs.org/)
 [![Report Pack](https://img.shields.io/badge/report%20pack-schema%20verified-2ea44f.svg)](docs/sample-report-pack/ready-for-handoff/README.md)
+[![Protection Workbench](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/workflows/protection.yml/badge.svg)](.github/workflows/protection.yml)
 
 
-**Reproducible suites | Evidence-rich report packs | QA receipts | Verifiable archives**
+**Local protection · versioned policies · evidence review · developer release gates**
 
 [English Version](#en) ·
 [Screenshots](#screenshots) ·
@@ -26,6 +27,55 @@
 </div>
 
 ---
+
+## AI Interaction Safety Workbench
+
+FORGEDAN provides a self-hostable protection workbench and application interfaces for developers, researchers and AI users. Review text and documents before sharing, evaluate claims against supplied evidence, manage purpose-bound local memory, inspect task data flows and recovery conditions, compare evaluation receipts, and analyze labeled model judgments. Build and pin independently versioned content policies, then evaluate release fixtures in CI.
+
+```sh
+python -m pip install ".[protect]"
+forgedan-protect serve
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Local processing uses SQLite and does not require a model API. The workbench provides multilingual navigation and evaluation workflows. Its HTTP API supports authenticated deployment and the memory vault supports operator-managed encrypted values.
+
+Workbench 1.3 adds a multi-repository GitHub workspace. Discover repositories accessible to your authenticated account, explicitly register the repositories you maintain, compare exact pull-request commits, replay source evidence from a dedicated local cache, and import existing Actions reports or historical suite archive summaries. Review receipts can be retained locally. An optional signed webhook inbox records events for operator review, and the GitHub check preview defaults to read-only operation.
+
+Workbench 1.4 adds a local quality feedback workflow. Explicitly retain synthetic or consented labeled cases, review their revisions, freeze development and holdout datasets, evaluate releases, and compare paired results with configurable quality thresholds. Import a prior minimized evaluation of the same frozen corpus to verify cross-version progress. The developer retains control of every collection, review and release decision.
+
+Workbench 1.5 adds multilingual contextual entity attribution and an optional local CPU entity recognition model. Versioned content policies can require a verified model and backend fingerprint for text, artifact and release checks. Fresh independent quality measurements and partial-span masking evidence are retained alongside prior regressions.
+
+```sh
+gh auth status
+forgedan-protect serve
+```
+
+Select **GitHub** in the workbench to register an authorized repository. Private source preparation requires your existing Git credential helper. The [GitHub integration guide](docs/protection-github.md) covers setup, access scopes, source replay, artifact import, and local deployment.
+
+- [Developer quickstart and deployment](docs/protection-api.md)
+- [Feedback, frozen datasets and release quality](docs/protection-flywheel.md)
+- [Local semantic recognition and model provisioning](docs/protection-semantic.md)
+- [Localized quick start](docs/protection-locales.md)
+- [OpenAPI contract](docs/protection-openapi.json)
+- [TypeScript SDK](sdk/typescript/README.md)
+- [GitHub linkage and reproducible source assurance](docs/protection-github.md)
+- [Measured content quality and holdout limits](docs/protection-quality.md)
+- [中文部署与产品能力](docs/protection.md)
+- [Research protocol](research/task-safety/README.md)
+
+Run the example release gate with the offline CLI.
+
+```sh
+forgedan-protect gate examples/protection/release-gate.json --out gate.json --junit gate.xml
+```
+
+The gate returns an exit status for automation and emits a structured report with counts, outcomes and the policy digest. Integration clients can pin the profile revision when issuing runtime checks.
+
+![FORGEDAN developer workbench showing actual synthetic reviews](docs/protection-overview.png)
+
+![FORGEDAN GitHub exact pull request source review](docs/protection-github-review.png)
+
+![FORGEDAN GitHub Actions historical suite artifact import](docs/protection-github-import.png)
 
 <a id="en"></a>
 This README is the English version of the project documentation. It covers the project positioning, screenshots, quick start, report workflow, artifact list, validation gates, development commands, roadmap, security notes, and license.
@@ -39,7 +89,7 @@ Use [README.zh-CN.md](README.zh-CN.md) for Chinese-only handoff or internal shar
 
 The repository still contains evolutionary jailbreak attacks, model adapters, WebScan utilities, a REST API, and a Vue dashboard. Its current priority is to produce auditable, reproducible, handoff-ready report packs: YAML suites, deterministic scanners and scorers, evidence matrices, risk registers, coverage summaries, JSON Schema contracts, QA receipts, redacted publication packs, and ZIP archives that can be verified after copying or sharing.
 
-This is a report-delivery project, not a commercial security platform. Its core value is report evidence quality: traceable inputs, reproducible outputs, verifiable artifacts, signed-off handoff, and re-checkable archives.
+The assessment workflow focuses on report evidence quality, including traceable inputs, reproducible outputs, verifiable artifacts, signed-off handoff, and re-checkable archives. The interaction safety workbench extends that evidence-oriented approach to day-to-day AI use.
 
 ### Delivery Snapshot
 

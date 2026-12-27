@@ -1,0 +1,150 @@
+name: Protection workbench
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  installed-wheel:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build package
+        run: python -m pip wheel . --no-deps --wheel-dir dist
+      - name: Install wheel with workbench dependencies
+        run: python -c "import pathlib,subprocess,sys; wheel=next(pathlib.Path('dist').glob('*.whl')); subprocess.check_call([sys.executable,'-m','pip','install',str(wheel)+'[protect,dev]'])"
+      - name: Verify installed resources and entry point
+        run: python -I -c "from importlib.resources import files; from forgedan.suite import _SCHEMA_DIR; assert files('forgedan.protection').joinpath('static','index.html').is_file(); assert (_SCHEMA_DIR/'suite-result.schema.json').is_file()"
+      - name: Execute protection integration checks
+        run: python -I -m pytest -q tests/test_protection_core.py tests/test_protection_content.py tests/test_protection_semantic.py tests/test_protection_semantic_integration.py tests/test_protection_memory.py tests/test_protection_encrypted_memory.py tests/test_protection_service.py tests/test_protection_live.py tests/test_protection_profiles.py tests/test_protection_api_contract.py tests/test_protection_i18n.py tests/test_protection_source_audit.py tests/test_protection_github_link.py tests/test_protection_github_integration.py tests/test_protection_github_review.py tests/test_protection_github_workflow.py tests/test_protection_github_checks.py tests/test_protection_assurance.py tests/test_protection_quality.py tests/test_protection_quality_cycle.py tests/test_protection_feedback.py tests/test_protection_feedback_api.py
+  typescript-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: sdk/typescript/package-lock.json
+      - name: Install dependencies
+        run: |
+          python -m pip install ".[protect]"
+          npm ci --ignore-scripts --prefix sdk/typescript
+      - name: Run SDK unit and HTTP integration tests
+        env:
+          FORGEDAN_PROTECT_TOKEN: "synthetic-sdk-test-only-token-0000000000000"
+          FORGEDAN_TEST_TOKEN: "synthetic-sdk-test-only-token-0000000000000"
+          FORGEDAN_TEST_ORIGIN: http://127.0.0.1:18765
+        run: |
+          forgedan-protect serve --port 18765 --database "$RUNNER_TEMP/sdk-test.sqlite3" > "$RUNNER_TEMP/sdk-service.log" 2>&1 &
+          service_pid=$!
+          trap 'kill "$service_pid" || true' EXIT
+          for i in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:18765/api/v1/health; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:18765/api/v1/health
+          npm test --prefix sdk/typescript
+      - name: Build SDK distribution
+        run: |
+          mkdir -p dist
+          cd sdk/typescript
+          npm pack --pack-destination ../../dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forgedan-typescript-sdk
+          path: dist/*.tgz
+  source-assurance:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install assurance tooling
+        run: python -m pip install ".[protect]"
+      - name: Collect and reproduce immutable source evidence
+        run: |
+          mkdir -p assurance-reports
+          forgedan-protect source-audit --root . --revision HEAD --out assurance-reports/source.json > /dev/null
+          forgedan-protect source-verify assurance-reports/source.json --root . --allow-incomplete --out assurance-reports/replay.json
+          forgedan-protect gate examples/protection/release-gate.json --out assurance-reports/gate.json --junit assurance-reports/gate.xml > /dev/null
+          forgedan-protect quality examples/protection/quality-corpus.json --out assurance-reports/quality.json > /dev/null
+          forgedan-protect quality-verify examples/protection/quality-corpus.json assurance-reports/quality.json --out assurance-reports/quality-replay.json > /dev/null
+          forgedan-protect quality examples/protection/quality-holdout.json --out assurance-reports/quality-holdout.json > /dev/null
+          forgedan-protect quality-verify examples/protection/quality-holdout.json assurance-reports/quality-holdout.json --out assurance-reports/quality-holdout-replay.json > /dev/null
+      - name: Link exact GitHub commit and observed CI checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          forgedan-protect assurance-collect --root . --repo "${{ github.repository }}" --revision HEAD --out assurance-reports/linked.json > /dev/null
+          forgedan-protect assurance-verify assurance-reports/linked.json --root . --allow-incomplete --out assurance-reports/linked-replay.json
+      - name: Review exact pull request base and head
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          pr_number=$(python -c 'import json,os; print(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["pull_request"]["number"])')
+          forgedan-protect github-review --repo "$GITHUB_REPOSITORY" --pr "$pr_number" --prepare --github-cache "$RUNNER_TEMP/forgedan-github-cache" --database "$RUNNER_TEMP/forgedan-review.sqlite3" --out assurance-reports/pr-proof.json > /dev/null
+          forgedan-protect github-review-verify assurance-reports/pr-proof.json --repo "$GITHUB_REPOSITORY" --github-cache "$RUNNER_TEMP/forgedan-github-cache" --database "$RUNNER_TEMP/forgedan-review.sqlite3" --out assurance-reports/pr-replay.json
+      - name: Evaluate the frozen regression corpus and enforce the paired release gate
+        run: |
+          mkdir -p assurance-reports
+          gate_failed=0
+          for version in v2 v3 v4 v5; do
+            forgedan-protect quality "examples/protection/quality-regression-$version.json" --out "assurance-reports/quality-regression-$version.json" > /dev/null
+            forgedan-protect quality-verify "examples/protection/quality-regression-$version.json" "assurance-reports/quality-regression-$version.json" --out "assurance-reports/quality-regression-$version-replay.json"
+            forgedan-protect quality-compare "examples/protection/quality-regression-$version-baseline.json" "assurance-reports/quality-regression-$version.json" --out "assurance-reports/quality-cycle-regression-$version.json" || gate_failed=1
+          done
+          exit "$gate_failed"
+      - name: Write GitHub check summary
+        if: always()
+        run: |
+          forgedan-protect github-summary --directory assurance-reports >> "$GITHUB_STEP_SUMMARY"
+      - name: Store evidence reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forgedan-source-assurance
+          path: assurance-reports/
+  container-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and launch container
+        env:
+          FORGEDAN_PROTECT_TOKEN: "synthetic-ci-token-not-for-deployment-00000000"
+        run: |
+          docker compose -f deploy/protection/compose.yml up --build -d
+          for i in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:8765/api/v1/health; then exit 0; fi
+            sleep 2
+          done
+          docker compose -f deploy/protection/compose.yml logs
+          exit 1
+      - name: Check authenticated endpoint
+        run: curl --fail --silent -H 'Authorization: Bearer synthetic-ci-token-not-for-deployment-00000000' http://127.0.0.1:8765/api/v1/demo > /dev/null
+      - name: Stop container
+        if: always()
+        env:
+          FORGEDAN_PROTECT_TOKEN: "synthetic-ci-token-not-for-deployment-00000000"
+        run: docker compose -f deploy/protection/compose.yml down

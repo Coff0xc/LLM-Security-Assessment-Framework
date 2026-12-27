@@ -5,6 +5,57 @@ All notable changes to FORGEDAN will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — Protection workbench 1.5
+
+### Added
+
+- Bounded multilingual attribution and candidate recognition shared by text, artifact, profile and release checks.
+- Optional offline multilingual entity recognition with a locally provisioned, immutable ONNX checkpoint, explicit model and runtime pins and fail-closed coverage reporting.
+- Pinned semantic policy controls in the nine-locale workbench, API contracts and SDKs.
+- Additional disclosed 1.4 and 1.5 independent corpora with their original failed reports as regression gates.
+- Supplemental research diagnostics measuring full and partial masking of labeled source spans, with reproducible character-level coverage receipts.
+
+### Fixed
+
+- Imported quality reports reject inconsistent decision, status and category combinations.
+- Python SDK saves initial service policy revision zero and verifies the normalized returned policy and required semantic coverage.
+
+## Protection workbench 1.4
+
+### Added
+
+- Bilingual AI interaction safety workbench and local HTTP API.
+- Evidence-based task, memory, data-flow, resource, coverage and advisory recovery evaluation.
+- Local content review, redaction, bounded text and Office artifact inspection, and a text-model boundary adapter.
+- Labeled model judgment and recommendation analysis, revisioned content policy, and minimized SQLite evaluation history.
+- Consent-scoped local memory storage with expiration, revocation, metadata and audit views.
+- Redesigned workbench in nine complete interface locales, localized copy and responsive developer workflows.
+- Versioned named policy profiles, revision-pinned checks, batch release gates, JSON and JUnit reports.
+- OpenAPI 3.1, TypeScript SDK, and Python profile and gate methods.
+- Authenticated process metrics in JSON and Prometheus formats.
+- International sensitive-field coverage and offset-preserving width and digit matching.
+- Optional authenticated memory-value encryption, explicit migration and key rotation.
+- Read-only GitHub Actions and check evidence linked to exact commit SHA, with configured workspace repository scope.
+- Local source assurance with code-context-aware control evidence, per-file hashes and deterministic replay.
+- Combined GitHub/source evidence reports, CLI verification and CI artifact delivery.
+- Authenticated GitHub account discovery, explicit multi-repository registration, and repository identity/permission checks.
+- Branch and PR browsing, exact commit-pair comparison, dedicated HTTPS Git object cache, bounded asynchronous review jobs and independent cache-only replay.
+- Explicitly retained local GitHub review receipts with source evidence and digest references.
+- Existing Actions artifact import, exact report binding and replay, and privacy-bounded historical suite archive and manifest verification summaries.
+- Optional signature-verified, deduplicated GitHub event inbox and operator-controlled GitHub check preview/publication.
+- Read-only PR evidence collection, local workflow summary and associated CI evidence artifacts.
+- Multi-locale labeled development and holdout quality corpora, measurement reports and opt-in quality thresholds.
+- Operator-approved quality feedback registry with revision checks, bounded batch intake, immutable partitions, consent expiry, separate authenticated encryption and local duplicate detection.
+- Frozen labeled datasets, retained quality runs, explicit prior report import, holdout exposure tracking and paired version comparison with a fail-closed release gate.
+- Nine-locale feedback workspace and Python/TypeScript API clients for labeled feedback and release evaluation.
+- Multilingual natural record attribution improvements, expanded regression fixtures and an independently authored holdout evaluation.
+- Python SDK, offline CLI, wheel resources and authenticated container deployment configuration.
+
+### Fixed
+
+- Stable UTF-8 report artifact line endings and ZIP creator metadata for reproducible verification across operating systems.
+- Included report schemas in installed wheels.
+
 ## [1.2.0] - 2026-03-24
 
 ### Added

@@ -2,8 +2,8 @@
 
 # FORGEDAN
 
-### 面向报告交付的 LLM 安全评估框架
-### Report-first LLM Security Assessment Framework
+### AI 交互保护与证据驱动的安全评估
+### AI Interaction Protection and Security Assessment
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -14,7 +14,7 @@
 
 **可复现套件 | 证据化报告包 | QA 交接回执 | 归档校验**
 
-[主 README：全量中文 + 全量 English](README.md) · [简体中文独立版](README.zh-CN.md)
+[English README](README.md) · [简体中文](README.zh-CN.md)
 
 [快速开始](#快速开始) · [使用截图](#使用截图) · [文档导航](#文档导航) · [攻击方法](#攻击方法) · [报告工作流](#报告工作流) · [报告包组成](#报告包组成) · [API 端点](#api-端点) · [开发与验证](#开发与验证)
 
@@ -22,9 +22,47 @@
 
 ---
 
+## AI 交互安全工作台
+
+面向全球个人用户、开发者、安全研究员和应用团队。支持多语言交互、待共享内容与文件检查、关键事实核对、实际本地记忆管理、数据流评估、安全恢复建议、预算评估、版本化策略、发布门禁及匿名评估回执，以及具有人工参考标签的多模型共识分析。
+
+```powershell
+python -m pip install ".[protect]"
+forgedan-protect serve
+```
+
+访问 [http://127.0.0.1:8765](http://127.0.0.1:8765)。服务采用本地 SQLite，工作台内置明确标识的合成任务示例。可以通过 Python SDK、TypeScript SDK、OpenAPI 和 CLI 集成。
+
+工作台 1.3 提供多仓库 GitHub 接入。用户通过已认证的 GitHub 账户发现可访问仓库，逐个明确注册，查看分支及 PR，并以精确提交 SHA 进行源码证据比较和本地缓存复验。支持保留本地审查回执、导入 Actions 证据包及旧版套件归档摘要，以及部署者配置的签名事件收件箱。检查结果预览默认保持只读。
+
+工作台 1.5 强化多语言记录的上下文实体识别，支持可选的本地 CPU 语义模型。版本化内容策略可以要求固定模型及后端指纹，适用于文本、文件和发布门禁。持续评测保留独立留出集的实际失败结果，并补充标注跨度的完整和部分脱敏证据。
+
+```powershell
+gh auth status
+forgedan-protect serve
+```
+
+打开工作台中的 GitHub 页面，选择自己拥有或获授权维护的仓库。私有源码准备使用操作者已配置的 Git 凭据助手。[GitHub 联动手册](docs/protection-github.md) 提供账户注册、部署、证据导入与复验说明。
+
+- [部署与使用手册](docs/protection.md)
+- [多语言快速上手](docs/protection-locales.md)
+- [English developer guide](docs/protection-api.md)
+- [OpenAPI 合同](docs/protection-openapi.json)
+- [TypeScript SDK](sdk/typescript/README.md)
+- [GitHub 联动、代码证据审计与复验](docs/protection-github.md)
+- [数据反馈、冻结数据集与跨版本质量门禁](docs/protection-flywheel.md)
+- [本地语义识别与模型部署](docs/protection-semantic.md)
+- [内容检测评测与独立留出结果](docs/protection-quality.md)
+
+![FORGEDAN 中文工作台（合成任务验证）](docs/protection-overview-zh.png)
+
+![FORGEDAN 真实 GitHub PR 源码证据审查](docs/protection-github-review.png)
+
+![FORGEDAN GitHub Actions 历史套件证据导入](docs/protection-github-import.png)
+
 ## README 格式说明
 
-主 [README.md](README.md) 采用 **全量中文 + 全量 English** 结构。上半部分是完整中文版，下半部分是完整 English version；两种语言覆盖相同的项目定位、截图、快速 smoke path、报告工作流、制品清单、校验门禁、开发命令、路线图、安全说明和许可证。
+主 [README.md](README.md) 提供英文项目介绍、产品入口、开发者集成与报告工作流；本文件提供简体中文说明。其他语言可以通过多语言快速上手指南及工作台语言选择器使用。
 
 本文件是独立中文版本，便于中文评审人、报告接收方或内部交接场景直接阅读与转发。需要完整中英镜像时，请使用主 [README.md](README.md)。
 
@@ -36,7 +74,7 @@
 
 它面向授权安全评估、研究复现和报告交付场景，帮助评估团队生成可审计、可复核、可交接的报告包：YAML 套件、确定性扫描器与评分器、证据矩阵、风险登记、覆盖率摘要、JSON Schema 合约、QA 回执、脱敏发布包，以及复制或分享后仍可重新校验的 ZIP 归档。
 
-项目仍保留进化式越狱攻击、模型适配器、WebScan、REST API 和 Vue 仪表盘；但当前目标不是商业化平台，而是让报告证据、审计链路和交付质量更稳。
+原有报告交付工作流继续服务评估证据、审计链路和交付质量。交互安全工作台将这一方法延伸到日常 AI 使用和应用接入。
 
 ## 核心能力
 
@@ -118,7 +156,7 @@ frontend/                 # Vue 3 SPA 仪表盘
 | [docs/llm-security-landscape.md](docs/llm-security-landscape.md) | 同类项目扫描、差异化定位和后续优化优先级 |
 | [docs/lint-roadmap.md](docs/lint-roadmap.md) | 当前 CI lint 门禁、历史债务统计和更严格质量门禁推进路径 |
 | [docs/sample-report-pack/ready-for-handoff/](docs/sample-report-pack/ready-for-handoff/README.md) | 可直接查看的 mock 样例报告包，包含 QA 回执和已校验 ZIP |
-| [README.md](README.md) | 主 README，全量中文 + 全量 English |
+| [README.md](README.md) | 英文项目说明和产品入口 |
 | [schemas/](schemas/) | 报告制品 JSON Schema 合约，用于机器校验与交付验收 |
 | [examples/](examples/) | 可运行 suite 样例、case fixture、MCP manifest 和模型制品输入样例 |
 
