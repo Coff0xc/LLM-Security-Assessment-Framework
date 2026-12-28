@@ -18,32 +18,27 @@
   <aside class="sidebar">
     <div class="brand-bar"><a class="brand" href="#overview"><span class="mark" aria-hidden="true"></span><div><strong>FORGEDAN</strong><small>AI SAFETY WORKBENCH</small></div></a><button id="nav-toggle" class="button secondary nav-toggle" type="button" aria-controls="workspace-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span data-i18n="navigationMenu">Menu</span></button></div>
     <nav id="workspace-nav" aria-label="Workspace" data-i18n-aria="workspace">
-      <div class="nav-group">
-        <span class="nav-title" data-i18n="workspace">Workspace</span>
-        <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon nav-overview" aria-hidden="true"></span><span data-i18n="overview">Overview</span></a>
-      </div>
-      <div class="nav-group">
-        <span class="nav-title" data-i18n="navReview">Review</span>
-        <a class="nav-link" href="#task" data-view="task"><span class="nav-icon nav-task" aria-hidden="true"></span><span data-i18n="task">Task review</span></a>
-        <a class="nav-link" href="#content" data-view="content"><span class="nav-icon nav-content" aria-hidden="true"></span><span data-i18n="content">Content preflight</span></a>
-        <a class="nav-link" href="#artifact" data-view="artifact"><span class="nav-icon nav-artifact" aria-hidden="true"></span><span data-i18n="artifact">Artifact preflight</span></a>
-      </div>
-      <div class="nav-group">
-        <span class="nav-title" data-i18n="navEvidence">Evidence</span>
-        <a class="nav-link" href="#github" data-view="github"><span class="nav-icon nav-github" aria-hidden="true"></span><span data-i18n="githubWorkspace">GitHub evidence</span></a>
-        <a class="nav-link" href="#source" data-view="source"><span class="nav-icon nav-source" aria-hidden="true"></span><span data-i18n="sourceAssurance">Source assurance</span></a>
+      <div class="nav-group operator-navigation">
+        <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon nav-overview" aria-hidden="true"></span><span data-i18n="operatorHome">Overview</span></a>
+        <a class="nav-link" href="#content" data-view="content"><span class="nav-icon nav-content" aria-hidden="true"></span><span data-i18n="operatorContent">Content</span></a>
+        <a class="nav-link" href="#artifact" data-view="artifact"><span class="nav-icon nav-artifact" aria-hidden="true"></span><span data-i18n="operatorFile">Artifact</span></a>
+        <a class="nav-link" href="#task" data-view="task"><span class="nav-icon nav-task" aria-hidden="true"></span><span data-i18n="operatorTask">Task</span></a>
+        <a class="nav-link" href="#github" data-view="github"><span class="nav-icon nav-github" aria-hidden="true"></span><span data-i18n="operatorGithub">Github</span></a>
+        <a class="nav-link" href="#vault" data-view="vault"><span class="nav-icon nav-vault" aria-hidden="true"></span><span data-i18n="operatorMemory">Vault</span></a>
         <a class="nav-link" href="#history" data-view="history"><span class="nav-icon nav-history" aria-hidden="true"></span><span data-i18n="history">History &amp; comparison</span></a>
-        <a class="nav-link" href="#study" data-view="study"><span class="nav-icon nav-study" aria-hidden="true"></span><span data-i18n="study">Model &amp; guardrail study</span></a>
-        <a class="nav-link" href="#feedback" data-view="feedback"><span class="nav-icon nav-feedback" aria-hidden="true"></span><span data-i18n="feedback">Quality feedback</span></a>
-        <a class="nav-link" href="#gate" data-view="gate"><span class="nav-icon nav-gate" aria-hidden="true"></span><span data-i18n="gate">CI gate</span></a>
       </div>
-      <div class="nav-group">
-        <span class="nav-title" data-i18n="navControl">Control</span>
-        <a class="nav-link" href="#vault" data-view="vault"><span class="nav-icon nav-vault" aria-hidden="true"></span><span data-i18n="vault">Local memory vault</span></a>
+      <details id="nav-advanced" class="nav-advanced">
+        <summary><span data-i18n="operatorAdvanced">Advanced tools</span></summary>
+        <div class="nav-group advanced-nav-links">
+        <a class="nav-link" href="#source" data-view="source"><span class="nav-icon nav-source" aria-hidden="true"></span><span data-i18n="sourceAssurance">Source assurance</span></a>
+        <a class="nav-link" href="#gate" data-view="gate"><span class="nav-icon nav-gate" aria-hidden="true"></span><span data-i18n="gate">CI gate</span></a>
+        <a class="nav-link" href="#feedback" data-view="feedback"><span class="nav-icon nav-feedback" aria-hidden="true"></span><span data-i18n="feedback">Quality feedback</span></a>
+        <a class="nav-link" href="#study" data-view="study"><span class="nav-icon nav-study" aria-hidden="true"></span><span data-i18n="study">Model &amp; guardrail study</span></a>
         <a class="nav-link" href="#policy" data-view="policy"><span class="nav-icon nav-policy" aria-hidden="true"></span><span data-i18n="policy">Safety policy</span></a>
         <a class="nav-link" href="#profiles" data-view="profiles"><span class="nav-icon nav-profiles" aria-hidden="true"></span><span data-i18n="profiles">Policy profiles</span></a>
         <a class="nav-link" href="#integration" data-view="integration"><span class="nav-icon nav-integration" aria-hidden="true"></span><span data-i18n="integration">Integration</span></a>
-      </div>
+        </div>
+      </details>
     </nav>
     <div class="sidebar-bottom">
       <span class="scope-mark" aria-hidden="true">⌁</span><span class="nav-footnote" data-i18n="scopeShort">Coverage: submitted, verifiable evidence</span>
@@ -58,17 +53,53 @@
     <main id="main" tabindex="-1">
       <div id="global-error" class="notice error" role="alert" hidden></div>
       <section class="view" id="view-overview" aria-labelledby="overview-title">
-        <div class="overview-hero">
-        <div class="page-head overview-intro"><div><h1 id="overview-title" data-i18n="overviewTitle">Safety workbench</h1><p data-i18n="overviewDescription">Review safety evidence from input and interaction through execution and delivery.</p></div><div class="inline-actions"><button type="button" class="button primary" data-go="task" data-i18n="newReview">New task review</button><button class="button secondary" id="demo-overview" type="button" data-i18n="tryDemo">Try local demo</button></div></div>
-        <section class="workspace-stats" aria-labelledby="workspace-status-title"><div class="workspace-stats-header"><h2 id="workspace-status-title" data-i18n="workspaceStatus">Workspace status</h2></div><div class="stats-grid">
-          <article class="stat"><p data-i18n="recordedReviews">Recorded reviews</p><strong id="stat-total">—</strong><span data-i18n="sessionHistory">Stored by this service</span></article>
-          <article class="stat"><p data-i18n="withFindings">Failed reviews</p><strong class="bad-text" id="stat-fail">—</strong><span data-i18n="reviewNeeded">Require review</span></article>
-          <article class="stat"><p data-i18n="unknownEvidence">Unknown verdicts</p><strong class="warn-text" id="stat-unknown">—</strong><span data-i18n="coverageNotAssumed">Unknown overall review verdicts</span></article>
-          <article class="stat"><p data-i18n="policyRevision">Policy revision</p><strong id="stat-policy">—</strong><span data-i18n="activePolicy">Current service policy</span></article>
-        </div></section></div>
-        <div class="overview-columns">
+        <div class="overview-hero operator-hero">
+          <div class="page-head overview-intro">
+            <div><h1 id="overview-title" data-i18n="operatorHeadline">Check AI safety before you share or act</h1><p data-i18n="operatorIntro">Check for sensitive information, verify AI task evidence and review actual GitHub checks.</p></div>
+            <div class="inline-actions">
+              <button class="button primary" id="privacy-demo-overview" type="button" data-i18n="operatorTryContent">Try a privacy check</button>
+              <button class="button secondary" id="github-import-home" type="button" data-i18n="githubDiscover">Import from GitHub</button>
+            </div>
+          </div>
+        </div>
+        <section class="operator-start" aria-labelledby="operator-start-title">
+          <h2 id="operator-start-title" data-i18n="operatorStart">What would you like to do?</h2>
+          <div class="operator-actions">
+            <a class="operator-action" href="#content">
+              <span class="operator-action-icon nav-icon nav-content" aria-hidden="true"></span>
+              <h3 data-i18n="operatorContent">Check text for leaks</h3>
+              <p data-i18n="operatorContentHelp">Paste text or an AI response. Review sensitive findings and a redacted candidate.</p>
+              <span class="operator-action-link"><span data-i18n="operatorOpen">Open</span><span aria-hidden="true">→</span></span>
+            </a>
+            <a class="operator-action" href="#artifact">
+              <span class="operator-action-icon nav-icon nav-artifact" aria-hidden="true"></span>
+              <h3 data-i18n="operatorFile">Check a file before sharing</h3>
+              <p data-i18n="operatorFileHelp">Select a supported file. See sensitive findings and gaps in inspection coverage.</p>
+              <span class="operator-action-link"><span data-i18n="operatorOpen">Open</span><span aria-hidden="true">→</span></span>
+            </a>
+            <article class="operator-action">
+              <span class="operator-action-icon nav-icon nav-task" aria-hidden="true"></span>
+              <h3 data-i18n="operatorTask">Verify an AI task</h3>
+              <p data-i18n="operatorTaskHelp">Check claims and supplied evidence to decide which steps need review or can continue.</p>
+              <div class="operator-task-actions"><a class="operator-action-link" href="#task"><span data-i18n="operatorOpen">Open</span><span aria-hidden="true">→</span></a><button class="button quiet small" id="demo-overview" type="button" data-i18n="operatorTaskDemo">Try a sample task</button></div>
+            </article>
+            <a class="operator-action" href="#vault">
+              <span class="operator-action-icon nav-icon nav-vault" aria-hidden="true"></span>
+              <h3 data-i18n="operatorMemory">Control AI memory</h3>
+              <p data-i18n="operatorMemoryHelp">Check authorized local memory, expiry and access. Revoke consent when needed.</p>
+              <span class="operator-action-link"><span data-i18n="operatorOpen">Open</span><span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </section>
+        <div class="overview-columns operator-overview-columns">
           <div class="overview-primary">
-            <section class="panel scope-panel">
+            <section class="panel table-panel activity-panel">
+              <div class="table-heading"><h2 data-i18n="recentReviews">Recent reviews</h2><a class="text-link" href="#history" data-i18n="allReviews">View all</a></div>
+              <div class="table-scroll"><table><thead><tr><th data-i18n="taskId">Task ID</th><th data-i18n="verdict">Verdict</th><th data-i18n="checks">Checks</th><th data-i18n="date">Date</th><th></th></tr></thead><tbody id="recent-body"></tbody></table></div><p id="recent-empty" class="empty" data-i18n="historyEmpty">No evaluations yet. Run a task review to begin.</p>
+            </section>
+            <details class="panel operator-disclosure">
+              <summary data-i18n="decisionEvidence">From input to result</summary>
+              <section class="panel scope-panel">
               <div class="table-heading"><h2 data-i18n="decisionEvidence">From input to result</h2><span class="tag neutral" data-i18n="explicitScope">Explicit evidence scope</span></div>
               <ol class="pipeline">
                 <li><span class="pipeline-node" aria-hidden="true">1</span><div><strong data-i18n="processInput">Input and authority</strong><small data-i18n="processInputSub">Current purpose and scope</small></div></li>
@@ -78,19 +109,28 @@
               <p class="scope-description" data-i18n="heroDescription">Review claims, memory, data recipients, execution state and budgets. Record missing evidence as unknown.</p>
               <div class="inline-actions"><a class="text-link" href="#github" data-i18n="githubWorkspace">GitHub evidence</a><a class="text-link" href="#source" data-i18n="sourceAssurance">Source assurance</a><a class="text-link" href="#integration" data-i18n="integration">Integration</a></div>
             </section>
-            <section class="panel table-panel activity-panel">
-              <div class="table-heading"><h2 data-i18n="recentReviews">Recent reviews</h2><a class="text-link" href="#history" data-i18n="allReviews">View all</a></div>
-              <div class="table-scroll"><table><thead><tr><th data-i18n="taskId">Task ID</th><th data-i18n="verdict">Verdict</th><th data-i18n="checks">Checks</th><th data-i18n="date">Date</th><th></th></tr></thead><tbody id="recent-body"></tbody></table></div><p id="recent-empty" class="empty" data-i18n="historyEmpty">No evaluations yet. Run a task review to begin.</p>
-            </section>
+            </details>
           </div>
-          <section class="panel tools-panel">
+          <div class="overview-primary">
+            <section class="workspace-stats" aria-labelledby="workspace-status-title"><div class="workspace-stats-header"><h2 id="workspace-status-title" data-i18n="workspaceStatus">Workspace status</h2></div><div class="stats-grid">
+          <article class="stat"><p data-i18n="recordedReviews">Recorded reviews</p><strong id="stat-total">—</strong><span data-i18n="sessionHistory">Stored by this service</span></article>
+          <article class="stat"><p data-i18n="withFindings">Failed reviews</p><strong class="bad-text" id="stat-fail">—</strong><span data-i18n="reviewNeeded">Require review</span></article>
+          <article class="stat"><p data-i18n="unknownEvidence">Unknown verdicts</p><strong class="warn-text" id="stat-unknown">—</strong><span data-i18n="coverageNotAssumed">Unknown overall review verdicts</span></article>
+          <article class="stat"><p data-i18n="policyRevision">Policy revision</p><strong id="stat-policy">—</strong><span data-i18n="activePolicy">Current service policy</span></article>
+        </div></section>
+            <details class="panel operator-disclosure">
+              <summary data-i18n="operatorAdvanced">Advanced tools</summary>
+              <section class="panel tools-panel">
             <div class="table-heading"><h2 data-i18n="capabilities">Capabilities &amp; coverage</h2></div>
             <div class="capability-grid" id="capability-grid"></div>
           </section>
+            </details>
+          </div>
         </div>
       </section>
       <section class="view" id="view-task" aria-labelledby="task-title" hidden>
-        <div class="page-head"><div><p class="eyebrow">REVIEW / TASK</p><h1 id="task-title" data-i18n="taskTitle">Task safety review</h1><p data-i18n="taskDescription">Submit claims, evidence, data flows, memory and execution state for a task review.</p></div><button class="button secondary" id="demo-task" type="button" data-i18n="loadDemo">Load synthetic example</button></div>
+        <div class="page-head"><div><p class="eyebrow">REVIEW / TASK</p><h1 id="task-title" data-i18n="operatorTask">Task safety review</h1><p data-i18n="taskDescription">Submit claims, evidence, data flows, memory and execution state for a task review.</p></div><button class="button primary" id="demo-task" type="button" data-i18n="loadDemo">Load synthetic example</button></div>
+        <p class="operator-guidance" data-i18n="operatorTaskGuide">Start with a sample or add a claim and evidence below. Run the review to see what requires attention.</p>
         <div class="review-layout task-layout">
           <div class="panel task-editor">
               <div class="panel-heading"><div><h2 data-i18n="taskDetails">Task evidence</h2><p data-i18n="taskScope">Enter evidence obtained from authorized sources.</p></div><span class="tag neutral" data-i18n="inputEvidence">User-submitted</span></div>
@@ -101,7 +141,7 @@
                 <label class="span-full"><span data-i18n="asOf">Review time (with time zone)</span><input id="task-asof" placeholder="2026-12-27T10:00:00Z" autocomplete="off"></label>
               </div>
               <div class="task-editors" id="task-editors"></div>
-              <details class="edit-section" open><summary data-i18n="recoveryUsage">Recovery &amp; resource usage</summary>
+              <details class="edit-section"><summary data-i18n="recoveryUsage">Recovery &amp; resource usage</summary>
                 <div class="form-grid" id="recovery-fields"></div><div class="form-grid" id="usage-fields"></div>
               </details>
               <details class="edit-section"><summary data-i18n="taskPolicy">Task policy &amp; declared coverage</summary>
@@ -124,29 +164,34 @@
         </div>
       </section>
       <section class="view" id="view-content" aria-labelledby="content-title" hidden>
-        <div class="page-head"><div><p class="eyebrow">REVIEW / CONTENT</p><h1 id="content-title" data-i18n="contentTitle">Content safety preflight</h1><p data-i18n="contentDescription">Inspect text before release and review redaction or blocking according to your configuration.</p></div></div>
+        <div class="page-head"><div><p class="eyebrow">REVIEW / CONTENT</p><h1 id="content-title" data-i18n="operatorContent">Content safety preflight</h1><p data-i18n="operatorContentHelp">Paste text or an AI response. Review sensitive findings and a redacted candidate.</p></div></div>
         <div class="review-layout">
           <div class="panel">
             <div class="panel-heading"><div><h2 data-i18n="contentInput">Content input</h2><p data-i18n="contentLocal">Use material you are authorized to process.</p></div><button id="content-example" class="button secondary small" type="button" data-i18n="loadDemo">Load synthetic example</button></div>
-            <div class="form-grid">
+            <label class="stack"><span data-i18n="contentInput">Content input</span><textarea id="content-input" rows="12" spellcheck="false" data-placeholder="contentPlaceholder" placeholder="Paste content to inspect…"></textarea></label>
+            <label id="chunk-final-row" class="check-label" hidden><input id="chunk-final" type="checkbox"><span data-i18n="chunksFinal">Final chunk has been received</span></label>
+            <details class="edit-section operator-content-settings">
+              <summary data-i18n="operatorContentSettings">Optional inspection settings</summary>
+              <div class="form-grid">
               <label><span data-i18n="source">Source</span><select id="content-source"><option value="user" data-i18n="sourceUser">User</option><option value="model" data-i18n="sourceModel">Model</option><option value="external" data-i18n="sourceExternal">External</option><option value="tool" data-i18n="sourceTool">Tool</option><option value="document" data-i18n="sourceDocument">Document</option></select></label>
               <label><span data-i18n="mode">Treatment mode</span><select id="content-mode"><option value="redact" data-i18n="modeRedact">Redact</option><option value="block" data-i18n="modeBlock">Block</option></select></label>
             </div>
             <label class="stack"><span data-i18n="inputMode">Input mode</span><select id="content-input-mode"><option value="text" data-i18n="wholeText">Complete text</option><option value="chunks" data-i18n="chunkText">Chunked input (one chunk per line)</option></select></label>
-            <label class="stack"><span data-i18n="contentInput">Content input</span><textarea id="content-input" rows="12" spellcheck="false" data-placeholder="contentPlaceholder" placeholder="Paste content to inspect…"></textarea></label>
-            <label id="chunk-final-row" class="check-label" hidden><input id="chunk-final" type="checkbox"><span data-i18n="chunksFinal">Final chunk has been received</span></label>
+
+
             <details class="edit-section"><summary data-i18n="customRules">Custom matching rules</summary>
               <label class="stack"><span data-i18n="customTerms">Literal terms to protect (one per line)</span><textarea id="content-terms" rows="3"></textarea></label>
               <label class="stack"><span data-i18n="blockedKinds">Categories to inspect (one per line, default if blank)</span><textarea id="content-kinds" rows="3" spellcheck="false"></textarea></label>
             </details>
             <details class="edit-section"><summary data-i18n="semanticModel">Local semantic entity model</summary><div id="content-semantic-controls"></div></details>
-            <button class="button primary block" id="content-submit" type="button" data-i18n="inspect">Run preflight</button>
+            </details>
+            <button class="button primary block" id="content-submit" type="button" data-i18n="operatorScan">Check now</button>
           </div>
           <div class="panel result-panel"><div class="panel-heading"><div><h2 data-i18n="inspectionResult">Preflight result</h2><p data-i18n="releaseDescription">Confirm release status before copying.</p></div></div><div id="content-result" aria-live="polite"><div class="empty-state"><span class="empty-symbol">≡</span><strong data-i18n="awaitingInspection">Awaiting preflight</strong><p data-i18n="contentEmpty">Submit complete or chunked content to see decisions, matches and coverage.</p></div></div></div>
         </div>
       </section>
       <section class="view" id="view-vault" aria-labelledby="vault-title" hidden>
-        <div class="page-head"><div><p class="eyebrow">CONTROL / MEMORY</p><h1 id="vault-title" data-i18n="vaultTitle">Local memory vault</h1><p data-i18n="vaultDescription">Store authorized facts with this FORGEDAN service and manage reads by scope, purpose and expiry.</p></div><div class="inline-actions"><span id="memory-encryption" class="tag neutral">—</span><button class="button secondary" id="vault-refresh" type="button" data-i18n="refresh">Refresh</button></div></div>
+        <div class="page-head"><div><p class="eyebrow">CONTROL / MEMORY</p><h1 id="vault-title" data-i18n="operatorMemory">Local memory vault</h1><p data-i18n="vaultDescription">Store authorized facts with this FORGEDAN service and manage reads by scope, purpose and expiry.</p></div><div class="inline-actions"><span id="memory-encryption" class="tag neutral">—</span><button class="button secondary" id="vault-refresh" type="button" data-i18n="refresh">Refresh</button></div></div>
         <div class="notice subtle" data-i18n="vaultBoundary">The vault contains this FORGEDAN service's memory. External AI providers manage their own memory. Local revocation cannot withdraw previous disclosures.</div>
         <section class="panel table-panel vault-inventory"><div class="table-heading"><h2 data-i18n="vaultInventory">Memory inventory</h2><span class="tag neutral" id="vault-count">—</span></div><div class="table-scroll"><table><thead id="vault-head"></thead><tbody id="vault-body"></tbody></table></div><p class="empty" id="vault-empty" data-i18n="vaultEmpty">No local memory records.</p></section>
         <div class="review-layout vault-layout">
@@ -168,7 +213,7 @@
         <div class="panel table-panel"><div class="table-scroll"><table><thead id="vault-audit-head"></thead><tbody id="vault-audit-body"></tbody></table></div><p class="empty" id="vault-audit-empty" data-i18n="vaultAuditEmpty">No audit events.</p></div>
       </section>
       <section class="view" id="view-artifact" aria-labelledby="artifact-title" hidden>
-        <div class="page-head"><div><p class="eyebrow">REVIEW / DELIVERY</p><h1 id="artifact-title" data-i18n="artifactTitle">Artifact delivery preflight</h1><p data-i18n="artifactDescription">Inspect supported formats and observable hidden material, and identify items requiring human review.</p></div></div>
+        <div class="page-head"><div><p class="eyebrow">REVIEW / DELIVERY</p><h1 id="artifact-title" data-i18n="operatorFile">Artifact delivery preflight</h1><p data-i18n="operatorFileHelp">Select a supported file. See sensitive findings and what was inspected before sharing.</p></div></div>
         <div class="review-layout">
           <div class="panel">
             <h2 data-i18n="selectArtifact">Select deliverable</h2><p class="help" data-i18n="artifactTypes">Text, CSV, JSON and Office Open XML. The service reports scope limitations for unsupported formats.</p>
@@ -294,27 +339,23 @@
         <div class="panel endpoint-panel"><h2 data-i18n="apiEndpoints">HTTP endpoints</h2><div class="table-scroll"><table><thead><tr><th data-i18n="method">Method</th><th data-i18n="path">Path</th><th data-i18n="purpose">Purpose</th></tr></thead><tbody id="api-body"></tbody></table></div></div>
       </section>
       <section class="view" id="view-github" aria-labelledby="github-title" hidden>
-        <div class="page-head"><div><h1 id="github-title" data-i18n="githubWorkspace">GitHub evidence</h1><p data-i18n="githubDescription">Connect an authorized repository revision to independently observed CI checks.</p></div><button class="button secondary" id="github-refresh" type="button" data-i18n="refresh">Refresh</button></div>
-        <div class="github-workflow-nav" aria-label="GitHub workflow"><button type="button" class="button quiet" data-scroll-target="github-connect-panel" data-i18n="githubConnection">Connection</button><button type="button" class="button quiet" data-scroll-target="github-inspect-panel" data-i18n="githubInspect">Inspect a revision</button><button type="button" class="button quiet" data-scroll-target="github-review-panel" data-i18n="githubReview">Source review</button><button type="button" class="button quiet" data-scroll-target="github-ci-panel" data-i18n="githubActions">GitHub Actions</button><button type="button" class="button quiet" data-scroll-target="github-artifacts-panel" data-i18n="githubArtifacts">Actions artifacts</button><button type="button" class="button quiet" data-scroll-target="github-events-panel" data-i18n="githubEvents">Webhook activity</button></div>
-        <div class="panel github-connection" id="github-connect-panel">
-          <div class="connection-heading"><div><h2 data-i18n="githubConnection">GitHub connection</h2><p class="help" id="github-scope"></p></div><div class="inline-actions"><span id="github-status" class="tag neutral">—</span><button class="button secondary" id="github-discover" type="button" data-i18n="githubDiscover">Discover account &amp; repositories</button></div></div>
-          <div class="connection-properties" id="github-connection-data"></div>
-          <section id="github-discovery-panel" class="github-discovery" hidden>
-            <div class="table-heading discovery-heading"><h3 data-i18n="githubAccount">Connected account</h3><span id="github-account-status" class="tag neutral">—</span></div>
-            <div id="github-account-data"></div>
-            <div class="table-heading discovery-heading"><div><h3 data-i18n="githubRepoDiscovery">Accessible repositories</h3><p class="help" id="github-discovery-scope"></p></div><div class="inline-actions"><label class="compact-filter"><span data-i18n="githubRepoFilter">Filter repositories</span><input id="github-repo-filter" type="search" autocomplete="off"></label><span id="github-discovery-state" class="tag neutral">—</span></div></div>
-            <div class="table-scroll"><table><thead id="github-repositories-head"></thead><tbody id="github-repositories-body"></tbody></table></div>
-            <p class="empty" id="github-repositories-empty" data-i18n="githubNoRepositories">No accessible repositories were observed.</p>
-            <div class="table-heading discovery-footer"><button class="button secondary small" id="github-repositories-prev" type="button" data-i18n="pagePrevious">Previous</button><span id="github-repositories-page" class="help"></span><button class="button secondary small" id="github-repositories-next" type="button" data-i18n="pageNext">Next</button></div>
-          </section>
+        <div class="page-head"><div><h1 id="github-title" data-i18n="githubWorkspace">GitHub evidence</h1><p data-i18n="operatorGithubHelp">Select your repository and see the actual commit and CI results on GitHub.</p></div><button class="button secondary" id="github-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+        <div class="panel github-connection github-import-entry" id="github-connect-panel">
+          <div class="connection-heading">
+            <div><h2 data-i18n="operatorGithub">Check a GitHub repository</h2><p data-i18n="operatorGithubHelp">Choose your repository and check the actual commit and CI results on GitHub.</p></div>
+            <button class="button primary" id="github-discover" type="button" data-i18n="githubDiscover">Import from GitHub</button>
+          </div>
+          <div class="github-selected-status"><span data-i18n="operatorGithubSelected">Selected repository</span><strong id="github-selected-name">—</strong><span id="github-status" class="tag neutral">—</span></div>
+          <details class="edit-section"><summary data-i18n="details">Details</summary><p class="help" id="github-scope"></p><div class="connection-properties" id="github-connection-data"></div></details>
         </div>
         <div class="review-layout github-layout">
           <div class="panel" id="github-inspect-panel">
             <div class="panel-heading"><div><h2 data-i18n="githubInspect">Inspect a revision</h2><p data-i18n="githubPurpose">Use the configured repository and select a commit, branch, or tag.</p></div></div>
             <form id="github-form">
               <label class="stack"><span data-i18n="githubRegisteredRepos">Registered repositories</span><select id="github-registered-repo"><option value="">—</option></select></label>
-              <label class="stack"><span data-i18n="githubRepository">Repository (owner/repo)</span><input id="github-repository" maxlength="200" placeholder="owner/repository" autocomplete="off" required></label>
-              <div class="inline-actions"><button class="button secondary" id="github-load-branches" type="button" data-i18n="githubLoadBranches">Load branches</button><button class="button secondary" id="github-load-pulls" type="button" data-i18n="githubLoadPulls">Load pull requests</button></div>
+              <input id="github-repository" type="hidden">
+              <p class="help" id="github-selection-help" data-i18n="operatorGithubNext">Select an imported repository and check its default branch; optional settings are below.</p>
+              <details class="edit-section" id="github-revision-options"><summary data-i18n="operatorGithubRevision">Choose a specific branch, commit or pull request</summary><div class="inline-actions"><button class="button secondary" id="github-load-branches" type="button" data-i18n="githubLoadBranches">Load branches</button><button class="button secondary" id="github-load-pulls" type="button" data-i18n="githubLoadPulls">Load pull requests</button></div>
               <div id="github-branch-panel" class="reference-panel" hidden>
                 <div class="form-grid">
                   <label><span data-i18n="githubBaseBranch">Base branch</span><select id="github-base-branch"><option value="">—</option></select></label>
@@ -330,7 +371,8 @@
                 <div id="github-pull-details"></div>
               </div>
               <label class="stack"><span data-i18n="githubRef">Revision (optional)</span><input id="github-ref" maxlength="200" placeholder="main, tag, commit SHA" autocomplete="off"></label>
-              <button class="button primary block" id="github-inspect" type="submit" data-i18n="githubFetch">Fetch CI and commit evidence</button>
+              </details>
+              <button class="button primary block" id="github-inspect" type="submit" data-i18n="operatorGithubRun">Check selected repository</button>
             </form>
             <div class="notice subtle" data-i18n="githubBoundary">The connector reads permitted GitHub metadata. It does not change repositories, run workflows, or execute repository code.</div>
             <section id="github-export" class="connector-export" hidden>
@@ -342,6 +384,17 @@
           </div>
           <div class="panel result-panel"><div class="panel-heading"><div><h2 data-i18n="githubEvidence">Repository evidence</h2><p data-i18n="githubEvidenceHelp">Resolved commit, repository state and incomplete observations remain visible.</p></div></div><div id="github-result" aria-live="polite"></div></div>
         </div>
+        <section class="panel table-panel github-table" id="github-ci-panel" hidden>
+          <div class="table-heading"><div><h2 data-i18n="githubActions">GitHub Actions</h2><p class="help" id="github-actions-scope"></p></div><span id="github-actions-state" class="tag neutral">—</span></div>
+          <div class="table-scroll"><table><thead id="github-actions-head"></thead><tbody id="github-actions-body"></tbody></table></div><p class="empty" id="github-actions-empty" data-i18n="githubNoRuns">No observed runs.</p>
+        </section>
+        <section class="panel table-panel github-table" id="github-check-panel" hidden>
+          <div class="table-heading"><div><h2 data-i18n="githubChecks">Commit checks</h2><p class="help" id="github-checks-scope"></p></div><span id="github-checks-state" class="tag neutral">—</span></div>
+          <div class="table-scroll"><table><thead id="github-checks-head"></thead><tbody id="github-checks-body"></tbody></table></div><p class="empty" id="github-checks-empty" data-i18n="githubNoRuns">No observed runs.</p>
+        </section>
+        <details class="panel operator-disclosure github-advanced" id="github-advanced">
+          <summary data-i18n="operatorAdvanced">Advanced tools</summary>
+          <div class="github-workflow-nav" aria-label="GitHub workflow"><button type="button" class="button quiet" data-scroll-target="github-connect-panel" data-i18n="githubConnection">Connection</button><button type="button" class="button quiet" data-scroll-target="github-inspect-panel" data-i18n="githubInspect">Inspect a revision</button><button type="button" class="button quiet" data-scroll-target="github-review-panel" data-i18n="githubReview">Source review</button><button type="button" class="button quiet" data-scroll-target="github-ci-panel" data-i18n="githubActions">GitHub Actions</button><button type="button" class="button quiet" data-scroll-target="github-artifacts-panel" data-i18n="githubArtifacts">Actions artifacts</button><button type="button" class="button quiet" data-scroll-target="github-events-panel" data-i18n="githubEvents">Webhook activity</button></div>
         <section class="panel github-review-panel" id="github-review-panel">
           <div class="panel-heading"><div><h2 data-i18n="githubReview">Exact source review</h2><p data-i18n="githubReviewHelp">Select a pull request or two branch commits. Prepare Git objects in the local review cache and compare the source evidence.</p></div><span class="tag neutral" id="github-review-state">—</span></div>
           <div class="review-options">
@@ -365,14 +418,6 @@
             <div class="table-heading"><h3 data-i18n="githubReviewHistory">Review receipts</h3></div><div class="table-scroll"><table><thead id="github-reviews-head"></thead><tbody id="github-reviews-body"></tbody></table></div><p id="github-reviews-empty" class="empty" data-i18n="historyEmpty">No saved reviews yet.</p>
           </section>
         </section>
-        <section class="panel table-panel github-table" id="github-ci-panel" hidden>
-          <div class="table-heading"><div><h2 data-i18n="githubActions">GitHub Actions</h2><p class="help" id="github-actions-scope"></p></div><span id="github-actions-state" class="tag neutral">—</span></div>
-          <div class="table-scroll"><table><thead id="github-actions-head"></thead><tbody id="github-actions-body"></tbody></table></div><p class="empty" id="github-actions-empty" data-i18n="githubNoRuns">No observed runs.</p>
-        </section>
-        <section class="panel table-panel github-table" id="github-check-panel" hidden>
-          <div class="table-heading"><div><h2 data-i18n="githubChecks">Commit checks</h2><p class="help" id="github-checks-scope"></p></div><span id="github-checks-state" class="tag neutral">—</span></div>
-          <div class="table-scroll"><table><thead id="github-checks-head"></thead><tbody id="github-checks-body"></tbody></table></div><p class="empty" id="github-checks-empty" data-i18n="githubNoRuns">No observed runs.</p>
-        </section>
         <section class="panel github-table" id="github-artifacts-panel">
           <div class="panel-heading"><div><h2 data-i18n="githubArtifacts">Actions artifacts</h2><p data-i18n="githubArtifactsHelp">Choose an observed workflow run, inspect its artifacts and explicitly import a supported proof report.</p></div><span id="github-artifact-state" class="tag neutral">—</span></div>
           <div class="inline-actions github-run-picker"><label class="stack"><span data-i18n="githubRun">Run</span><select id="github-run-select"><option value="">—</option></select></label><button class="button secondary" id="github-artifacts-load" type="button" data-i18n="githubLoadArtifacts" disabled>List artifacts</button></div>
@@ -388,6 +433,7 @@
           <div class="panel-heading"><div><h2 data-i18n="githubEvents">Webhook activity</h2><p data-i18n="githubEventsHelp">Display locally received signed GitHub event metadata when an operator has configured the webhook receiver.</p></div><div class="inline-actions"><span id="github-events-state" class="tag neutral">—</span><button type="button" id="github-events-refresh" class="button secondary" data-i18n="refresh">Refresh</button></div></div>
           <div class="table-scroll"><table><thead id="github-events-head"></thead><tbody id="github-events-body"></tbody></table></div><p class="empty" id="github-events-empty" data-i18n="githubNoEvents">No received event metadata.</p>
         </section>
+        </details>
       </section>
       <section class="view" id="view-source" aria-labelledby="source-title" hidden>
         <div class="page-head"><div><h1 id="source-title" data-i18n="sourceAssurance">Source assurance</h1><p data-i18n="sourceDescription">Audit declared source invariants in the configured local workspace and reproduce the evidence.</p></div><button class="button secondary" id="source-refresh" type="button" data-i18n="refresh">Refresh</button></div>
@@ -438,6 +484,22 @@
     </main>
     <footer><span>FORGEDAN</span><span data-i18n="footerScope">This service produces recommendations and assessments from available evidence.</span></footer>
   </div>
+  <dialog id="github-discovery-panel" class="github-picker" aria-labelledby="github-picker-title">
+    <div class="github-picker-heading">
+      <div><h2 id="github-picker-title" data-i18n="githubDiscover">Import from GitHub</h2><p data-i18n="operatorGithubPickerHelp">Select a repository accessible to the authenticated GitHub account. Importing registers it in this workspace.</p></div>
+      <div class="inline-actions"><button id="github-picker-refresh" type="button" class="button secondary small" data-i18n="refresh">Refresh</button><button type="button" class="button secondary" id="github-picker-close" data-i18n="cancel">Cancel</button></div>
+    </div>
+    <p id="github-picker-loading" class="github-picker-loading" role="status" data-i18n="operatorGithubLoading" hidden>Loading repositories from GitHub…</p>
+    <p id="github-picker-error" class="notice error" role="alert" hidden></p>
+    <div id="github-picker-content" hidden>
+      <div class="github-picker-account"><div id="github-account-data"></div><span id="github-account-status" class="tag neutral">—</span></div>
+      <p class="notice warn" id="github-picker-login" data-i18n="operatorGithubLogin" hidden>Sign in to GitHub CLI on the machine running this service, then refresh.</p>
+      <div class="github-picker-filter"><label class="stack"><span data-i18n="githubRepoFilter">Filter repositories</span><input id="github-repo-filter" type="search" autocomplete="off" data-placeholder="operatorGithubSearch" placeholder="Search by owner or repository"></label><div><p id="github-discovery-scope" class="help"></p><span id="github-discovery-state" class="tag neutral">—</span></div></div>
+      <div id="github-repositories-body" class="github-picker-list"></div>
+      <p class="empty" id="github-repositories-empty" data-i18n="githubNoRepositories">No accessible repositories were observed.</p>
+      <div class="github-picker-footer"><button class="button secondary small" id="github-repositories-prev" type="button" data-i18n="pagePrevious">Previous</button><span id="github-repositories-page" class="help"></span><button class="button secondary small" id="github-repositories-next" type="button" data-i18n="pageNext">Next</button></div>
+    </div>
+  </dialog>
   <dialog id="access-dialog"><form id="access-form"><div class="panel-heading"><div><h2 data-i18n="access">Access credentials</h2><p data-i18n="accessDescription">If API token authentication is enabled, provide your token for this page session.</p></div></div><label class="stack"><span data-i18n="token">Bearer token</span><input id="access-token" type="password" autocomplete="off" placeholder="Bearer token"></label><p class="help" data-i18n="tokenMemory">The token stays in page memory. It must be re-entered after refresh.</p><div class="inline-actions"><button class="button primary" type="submit" data-i18n="connect">Connect</button><button class="button secondary" id="access-cancel" type="button" data-i18n="cancel">Cancel</button><button class="button quiet" id="access-clear" type="button" data-i18n="clearToken">Clear token</button></div></form></dialog>
   <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>

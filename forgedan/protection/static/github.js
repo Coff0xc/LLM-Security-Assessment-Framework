@@ -2,7 +2,7 @@
 {
   const languages=["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt-BR"];
   const phrases=[
-    ["githubWorkspace","GitHub evidence","GitHub 证据","GitHub 證據","GitHub の証拠","GitHub 증거","Evidencias de GitHub","Preuves GitHub","GitHub-Nachweise","Evidências do GitHub"],
+    ["githubWorkspace","GitHub repository","GitHub 仓库","GitHub 儲存庫","GitHub リポジトリ","GitHub 저장소","Repositorio GitHub","Dépôt GitHub","GitHub-Repository","Repositório GitHub"],
     ["githubDescription","Connect an authorized repository revision to independently observed CI checks.","将已授权仓库版本与独立观测的 CI 检查关联。","將已授權儲存庫版本與獨立觀測的 CI 檢查關聯。","許可されたリビジョンを CI の観測記録に関連付けます。","승인된 저장소 리비전을 관측된 CI 검사와 연결합니다.","Vincule una revisión autorizada con comprobaciones de CI observadas.","Reliez une révision autorisée aux vérifications CI observées.","Verknüpfen Sie eine autorisierte Revision mit beobachteten CI-Prüfungen.","Vincule uma revisão autorizada às verificações de CI observadas."],
     ["githubConnection","GitHub connection","GitHub 连接","GitHub 連線","GitHub 接続","GitHub 연결","Conexión de GitHub","Connexion GitHub","GitHub-Verbindung","Conexão GitHub"],
     ["githubInspect","Inspect a revision","检查仓库版本","檢查儲存庫版本","リビジョンを確認","리비전 검사","Inspeccionar revisión","Examiner une révision","Revision prüfen","Inspecionar revisão"],
@@ -99,11 +99,11 @@
     ["ssInProgress","In progress","进行中","進行中","実行中","진행 중","En curso","En cours","In Bearbeitung","Em andamento"],
     ["ssCancelled","Cancelled","已取消","已取消","キャンセル済み","취소됨","Cancelado","Annulé","Abgebrochen","Cancelado"],
     ["ssSkipped","Skipped","已跳过","已略過","スキップ済み","건너뜀","Omitido","Ignoré","Übersprungen","Ignorado"],
-    ["githubDiscover","Discover account & repositories","发现账户与仓库","探索帳戶與儲存庫","アカウントとリポジトリを取得","계정 및 저장소 찾기","Descubrir cuenta y repositorios","Découvrir compte et dépôts","Konto und Repositorys ermitteln","Descobrir conta e repositórios"],
+    ["githubDiscover","Import from GitHub","从 GitHub 导入仓库","從 GitHub 匯入儲存庫","GitHub から取り込む","GitHub에서 가져오기","Importar desde GitHub","Importer depuis GitHub","Von GitHub importieren","Importar do GitHub"],
     ["githubAccount","Connected account","连接账户","連線帳戶","接続アカウント","연결된 계정","Cuenta conectada","Compte connecté","Verbundenes Konto","Conta conectada"],
     ["githubRepoDiscovery","Accessible repositories","可访问仓库","可存取儲存庫","アクセス可能なリポジトリ","접근 가능한 저장소","Repositorios accesibles","Dépôts accessibles","Zugängliche Repositorys","Repositórios acessíveis"],
     ["githubNoRepositories","No accessible repositories were observed.","未观测到可访问仓库。","未觀測到可存取儲存庫。","アクセス可能なリポジトリが観測されませんでした。","접근 가능한 저장소가 관측되지 않았습니다.","No se observaron repositorios accesibles.","Aucun dépôt accessible observé.","Keine zugänglichen Repositorys beobachtet.","Nenhum repositório acessível foi observado."],
-    ["githubRegisteredRepos","Registered repositories","已登记仓库","已登錄儲存庫","登録済みリポジトリ","등록된 저장소","Repositorios registrados","Dépôts enregistrés","Registrierte Repositorys","Repositórios registrados"],
+    ["githubRegisteredRepos","Imported repositories","已导入仓库","已匯入儲存庫","取り込んだリポジトリ","가져온 저장소","Repositorios importados","Dépôts importés","Importierte Repositorys","Repositórios importados"],
     ["githubRegistered","Registered","已登记","已登錄","登録済み","등록됨","Registrado","Enregistré","Registriert","Registrado"],
     ["githubRegister","Register locally","登记到本地","登錄至本機","ローカル登録","로컬 등록","Registrar localmente","Enregistrer localement","Lokal registrieren","Registrar localmente"],
     ["githubSelect","Select","选择","選擇","選択","선택","Seleccionar","Sélectionner","Auswählen","Selecionar"],
@@ -111,7 +111,7 @@
     ["githubSourceSync","Source preparation","源码准备","原始碼準備","ソース準備","소스 준비","Preparación de código","Préparation du code","Quellvorbereitung","Preparação de código"],
     ["githubSourceAllowed","Preparation permitted","允许准备","允許準備","準備許可済み","준비 허용","Preparación permitida","Préparation autorisée","Vorbereitung erlaubt","Preparação permitida"],
     ["githubSourceBlocked","Preparation unavailable","无法准备","無法準備","準備不可","준비 불가","Preparación no disponible","Préparation indisponible","Vorbereitung nicht verfügbar","Preparação indisponível"],
-    ["githubRegisterSuccess","Repository registered locally.","仓库已登记到本地。","儲存庫已登錄至本機。","リポジトリをローカル登録しました。","저장소를 로컬에 등록했습니다.","Repositorio registrado localmente.","Dépôt enregistré localement.","Repository lokal registriert.","Repositório registrado localmente."],
+    ["githubRegisterSuccess","Repository imported and selected.","仓库已导入，已选中该仓库。","儲存庫已匯入並選中。","リポジトリを取り込み選択しました。","저장소를 가져오고 선택했습니다.","Repositorio importado y seleccionado.","Dépôt importé et sélectionné.","Repository importiert und ausgewählt.","Repositório importado e selecionado."],
     ["githubLoadBranches","Load branches","加载分支","載入分支","ブランチを取得","브랜치 불러오기","Cargar ramas","Charger les branches","Branches laden","Carregar branches"],
     ["githubLoadPulls","Load pull requests","加载拉取请求","載入提取要求","プルリクエストを取得","풀 리퀘스트 불러오기","Cargar pull requests","Charger les pull requests","Pull Requests laden","Carregar pull requests"],
     ["githubBaseBranch","Base branch","基准分支","基準分支","ベースブランチ","베이스 브랜치","Rama base","Branche de base","Basisbranch","Branch base"],
@@ -252,6 +252,9 @@
   let verification=null;
   let githubAccount=null;
   let discoveredRepos=null;
+  let pickerLoading=false;
+  let pickerError="";
+  let mutatingRepository="";
   let repositoryPage=0;
   let repoContext="";
   let branchCollection=null;
@@ -380,7 +383,7 @@
   }
   async function refreshGithub() {
     githubConnection=await api("/github/status");
-    if(!$("github-repository").value&&githubConnection.repository)$("github-repository").value=githubConnection.repository;
+    if(!$("github-repository").value)$("github-repository").value=githubConnection.repository||registeredNames()[0]||"";
     if(!$("source-linked-repository").value&&githubConnection.repository)$("source-linked-repository").value=githubConnection.repository;
     if(!repoContext)repoContext=$("github-repository").value.trim();
     renderGithubConnection();renderSourceConnection();renderDiscovery();
@@ -408,6 +411,8 @@
     }));
     const match=registeredNames().find(name=>name.toLowerCase()===chosen.toLowerCase());
     select.value=match||"";
+    $("github-selected-name").textContent=match||"—";
+    $("github-selection-help").textContent=tr(match?"operatorGithubNext":"githubRepoRequired");
   }
   function clearRepoContext() {
     branchCollection=null;pullCollection=null;resolvedPull=null;githubSnapshot=null;
@@ -454,59 +459,132 @@
   }
   function renderDiscovery() {
     const panel=$("github-discovery-panel");
-    panel.hidden=!githubAccount&&!discoveredRepos;
-    if(panel.hidden)return;
+    const working=pickerLoading||Boolean(mutatingRepository);
+    panel.setAttribute("aria-busy",String(working));
+    $("github-picker-loading").hidden=!working;
+    $("github-picker-loading").textContent=tr(mutatingRepository?"busy":"operatorGithubLoading");
+    $("github-picker-error").hidden=!pickerError;
+    $("github-picker-error").textContent=pickerError;
+    $("github-picker-refresh").disabled=working;
+    $("github-picker-close").disabled=Boolean(mutatingRepository);
+    const content=$("github-picker-content");
+    content.hidden=!githubAccount&&!discoveredRepos;
+    if(content.hidden)return;
+
     const identity=githubAccount,account=identity?.account;
-    const badge=$("github-account-status");badge.className="tag "+(identity?.status==="known"?"pass":"unknown");badge.textContent=tr(identity?.status==="known"?"sourceAvailable":"unknown");
-    $("github-account-data").replaceChildren(propertyList([
-      [tr("githubAccount"),account?safeGithubLink(account.html_url,account.login):identity?.mode??null],
-      [tr("githubConnector"),identity?.mode],
-      [tr("id"),account?.id??identity?.installation?.id],
-      [tr("state"),localMessage(identity?.reason||"")]
-    ],true));
-    const allRepos=array(discoveredRepos?.repositories),query=$("github-repo-filter").value.trim().toLowerCase();
+    const authenticated=identity?.status==="known";
+    const badge=$("github-account-status");
+    badge.className="tag "+(authenticated?"pass":"unknown");
+    badge.textContent=tr(authenticated?"sourceAvailable":"unknown");
+    $("github-account-data").replaceChildren(
+      node("span",tr("githubAccount"),"help"),
+      account?safeGithubLink(account.html_url,account.login):node("strong",identity?.mode||"—")
+    );
+    $("github-picker-login").hidden=authenticated;
+
+    const allRepos=array(discoveredRepos?.repositories);
+    const query=$("github-repo-filter").value.trim().toLowerCase();
     const repos=allRepos.filter(item=>!query||item.full_name?.toLowerCase().includes(query));
     $("github-discovery-scope").textContent=collectionScope(discoveredRepos,allRepos.length)+(query?" · "+formatNumber(repos.length):"");
-    const state=$("github-discovery-state");state.className="tag "+(discoveredRepos?.complete===true?"pass":"unknown");state.textContent=tr(discoveredRepos?.complete===true?"sourceComplete":"sourceIncomplete");
+    const state=$("github-discovery-state");
+    state.className="tag "+(discoveredRepos?.complete===true?"pass":"unknown");
+    state.textContent=tr(discoveredRepos?.complete===true?"sourceComplete":"sourceIncomplete");
     const count=Math.max(1,Math.ceil(repos.length/repositoryPageSize));
     repositoryPage=Math.max(0,Math.min(count-1,repositoryPage));
     const selected=repos.slice(repositoryPage*repositoryPageSize,(repositoryPage+1)*repositoryPageSize);
-    headingRow($("github-repositories-head"),[tr("githubRepository"),tr("githubVisibility"),tr("githubPermissions"),tr("githubSourceSync"),tr("state"),""]);
     $("github-repositories-body").replaceChildren(...selected.map(item=>{
-      const actions=node("div",null,"inline-actions"),registered=item.registered===true||registeredRepo(item.full_name||"");
-      if(registered) {
-        actions.append(button(tr("githubSelect"),()=>chooseRepository(item.full_name)));
-        actions.append(button(tr("githubDisconnect"),()=>disconnectDiscovered(item),"button quiet small"));
+      const row=node("article",null,"github-picker-repository");
+      const info=node("div",null,"github-picker-repo-info");
+      const name=safeGithubLink(item.html_url,item.full_name);
+      const badges=node("div",null,"github-picker-badges");
+      const registered=item.registered===true||registeredRepo(item.full_name||"");
+      const visibility=typeof item.private==="boolean"?tr(item.private?"githubPrivate":"githubPublic"):item.visibility;
+      if(visibility)badges.append(node("span",visibility,"tag neutral"));
+      if(registered)badges.append(node("span",tr("githubRegistered"),"tag pass"));
+      const details=node("details",null,"github-picker-permissions");
+      details.append(node("summary",tr("githubPermissions")),permissionsCell(item));
+      if(registered&&typeof item.source_sync_allowed==="boolean") {
+        details.append(node("span",tr(item.source_sync_allowed?"githubSourceAllowed":"githubSourceBlocked"),"tag "+(item.source_sync_allowed?"pass":"unknown")));
       }
-      else actions.append(button(tr("githubRegister"),()=>registerDiscovered(item),"button secondary small"));
-      const permission=typeof item.source_sync_allowed==="boolean"?node("span",tr(item.source_sync_allowed?"githubSourceAllowed":"githubSourceBlocked"),"tag "+(item.source_sync_allowed?"pass":"unknown")):statusBadge("unknown");
-      return tableRow([safeGithubLink(item.html_url,item.full_name),typeof item.private==="boolean"?tr(item.private?"githubPrivate":"githubPublic"):item.visibility,permissionsCell(item),permission,registered?node("span",tr("githubRegistered"),"tag pass"):"—",actions]);
+      info.append(name,badges,details);
+      const actions=node("div",null,"github-picker-repo-actions");
+      const select=button(tr(registered?"githubSelect":"operatorGithubUse"),()=>registered?selectFromPicker(item.full_name):registerDiscovered(item),"button primary small");
+      select.disabled=working||!authenticated;
+      if(mutatingRepository===item.full_name.toLowerCase())select.dataset.busy="true";
+      actions.append(select);
+      if(registered&&item.full_name.toLowerCase()!==String(githubConnection?.repository||"").toLowerCase()) {
+        const disconnect=button(tr("githubDisconnect"),()=>disconnectDiscovered(item),"button quiet small");
+        disconnect.disabled=working;
+        actions.append(disconnect);
+      }
+      row.append(info,actions);
+      return row;
     }));
     $("github-repositories-page").textContent=formatNumber(repositoryPage+1)+" / "+formatNumber(count);
-    $("github-repositories-prev").disabled=repositoryPage===0;$("github-repositories-next").disabled=repositoryPage>=count-1;
+    $("github-repositories-prev").disabled=working||repositoryPage===0;
+    $("github-repositories-next").disabled=working||repositoryPage>=count-1;
     $("github-repositories-empty").hidden=repos.length>0;
+    $("github-repo-filter").disabled=working;
   }
   async function discoverGithub() {
     const results=await Promise.all([api("/github/account"),api("/github/repositories")]);
     githubAccount=results[0];discoveredRepos=results[1];repositoryPage=0;
     renderDiscovery();updateGithubControls();
   }
-  async function registerDiscovered(item) {
-    clearError();
+  async function openRepositoryPicker() {
+    if(!$("github-discovery-panel").open)$("github-discovery-panel").showModal();
+    if(pickerLoading||mutatingRepository)return;
+    pickerError="";pickerLoading=true;githubAccount=null;discoveredRepos=null;
+    $("github-repo-filter").value="";
+    renderDiscovery();
     try {
-      await api("/github/repositories","POST",{repo:item.full_name});
-      await refreshGithub();await discoverGithub();chooseRepository(item.full_name);toast(tr("githubRegisterSuccess"));
-    }catch(error){reportError(error);}
+      await discoverGithub();
+    } catch(error) {
+      pickerError=localMessage(error.message);
+    } finally {
+      pickerLoading=false;
+      renderDiscovery();
+      if($("github-discovery-panel").open&&githubAccount)$("github-repo-filter").focus();
+    }
+  }
+  function selectFromPicker(name) {
+    chooseRepository(name);
+    $("github-discovery-panel").close();
+    $("github-registered-repo").focus();
+  }
+  async function registerDiscovered(item) {
+    if(mutatingRepository||pickerLoading)return;
+    const finish=beginOperation();
+    mutatingRepository=item.full_name.toLowerCase();pickerError="";
+    renderDiscovery();
+    try {
+      const registration=await api("/github/repositories","POST",{repo:item.full_name});
+      item.registered=registration.registered===true;
+      item.source_sync_allowed=registration.source_sync_allowed;
+      await refreshGithub();
+      selectFromPicker(item.full_name);
+      toast(tr("githubRegisterSuccess"));
+    } catch(error) {
+      pickerError=localMessage(error.message);
+    } finally {
+      finish();mutatingRepository="";renderDiscovery();
+    }
   }
   async function disconnectDiscovered(item) {
-    if(!window.confirm(tr("githubDisconnectConfirm")))return;
-    clearError();
+    if(mutatingRepository||pickerLoading||!window.confirm(tr("githubDisconnectConfirm")))return;
+    const finish=beginOperation();
+    mutatingRepository=item.full_name.toLowerCase();pickerError="";
+    renderDiscovery();
     try {
       const slug=item.full_name.split("/").map(encodeURIComponent).join("/");
       await api("/github/repositories/"+slug,"DELETE");
       await refreshGithub();await discoverGithub();
       if(repoValue().toLowerCase()===item.full_name.toLowerCase()&&!registeredRepo())chooseRepository(registeredNames()[0]||"");
-    }catch(error){reportError(error);}
+    } catch(error) {
+      pickerError=localMessage(error.message);
+    } finally {
+      finish();mutatingRepository="";renderDiscovery();
+    }
   }
   function populateSelect(id,items,value,label) {
     const select=$(id),current=select.value;
@@ -599,7 +677,27 @@
     const title=node("div",null,"result-title");
     title.append(statusBadge(snapshot.verdict),node("h3",repo?.full_name||snapshot.requested_repo||tr("githubEvidence")));
     host.replaceChildren(title);
-    if(snapshot.reason)host.append(node("p",localMessage(snapshot.reason),"notice subtle"));
+    const explanation=snapshot.verdict==="fail"?"operatorGithubFail":snapshot.verdict==="pass"?"operatorGithubPass":"operatorGithubUnknown";
+    host.append(node("p",tr(explanation),"notice "+(snapshot.verdict==="pass"?"subtle":"warn")));
+    const negativeConclusions=new Set(["failure","cancelled","timed_out","action_required","startup_failure","stale"]);
+    const issues=node("section",null,"github-operator-issues");
+    for(const [key,collection] of [["githubActions",snapshot.actions],["githubChecks",snapshot.checks]]) {
+      const negatives=array(collection?.runs).filter(run=>run.status==="completed"&&negativeConclusions.has(run.conclusion));
+      if(!negatives.length)continue;
+      const section=node("div",null,"github-operator-issue-group");
+      section.append(node("h4",tr(key)+" ("+formatNumber(negatives.length)+")"));
+      for(const run of negatives.slice(0,4)) {
+        const row=node("div",null,"github-operator-issue");
+        row.append(safeGithubLink(run.html_url,run.name),statusBadge(run.conclusion));
+        section.append(row);
+      }
+      issues.append(section);
+    }
+    if(issues.childNodes.length) {
+      issues.prepend(node("h3",tr("operatorGithubIssues")));
+      host.append(issues);
+    }
+    if(snapshot.reason)host.append(node("p",localMessage(snapshot.reason),"help"));
     host.append(propertyList([
       [tr("githubRepository"),repo?.full_name?safeGithubLink(repo.html_url,repo.full_name):null],
       [tr("githubDefaultBranch"),repo?.default_branch],
@@ -1173,7 +1271,7 @@
     ])if(!existing.has(path))body.append(tableRow([method,path,tr(label)]));
   }
   function localizeNewViews() {
-    document.querySelectorAll('#view-github [data-i18n],#view-source [data-i18n],[data-i18n="githubWorkspace"],[data-i18n="sourceAssurance"]').forEach(el=>{el.textContent=tr(el.dataset.i18n);});
+    document.querySelectorAll('#view-github [data-i18n],#view-source [data-i18n],#github-discovery-panel [data-i18n],[data-i18n="githubDiscover"],[data-i18n="githubWorkspace"],[data-i18n="sourceAssurance"]').forEach(el=>{el.textContent=tr(el.dataset.i18n);});
     if(currentView==="github")$("breadcrumb").textContent=tr("githubWorkspace");
     if(currentView==="source")$("breadcrumb").textContent=tr("sourceAssurance");
     renderGithubConnection();renderGithubResult();renderDiscovery();renderBranches();renderPulls();renderReview();renderReviewHistory();
@@ -1187,13 +1285,15 @@
     if(view==="source"){$("breadcrumb").textContent=tr("sourceAssurance");refreshSource().catch(reportError);}
   }
   $("github-refresh").addEventListener("click",()=>busy("github-refresh",refreshGithub).finally(updateGithubControls));
-  $("github-discover").addEventListener("click",()=>busy("github-discover",discoverGithub));
-  $("github-registered-repo").addEventListener("change",()=>chooseRepository($("github-registered-repo").value));
-  $("github-repository").addEventListener("change",()=>chooseRepository(repoValue()));
-  $("github-repository").addEventListener("input",()=>{
-    if(repoValue().toLowerCase()!==repoContext.toLowerCase())chooseRepository(repoValue());
-    else updateGithubControls();
+  $("github-discover").addEventListener("click",openRepositoryPicker);
+  $("github-import-home").addEventListener("click",()=>{navTo("github");openRepositoryPicker();});
+  $("github-picker-refresh").addEventListener("click",openRepositoryPicker);
+  $("github-picker-close").addEventListener("click",()=>$("github-discovery-panel").close());
+  $("github-discovery-panel").addEventListener("cancel",event=>{if(mutatingRepository)event.preventDefault();});
+  $("github-discovery-panel").addEventListener("close",()=>{
+    if(currentView==="github"&&!document.activeElement.closest("#view-github"))$("github-discover").focus();
   });
+  $("github-registered-repo").addEventListener("change",()=>chooseRepository($("github-registered-repo").value));
   $("github-load-branches").addEventListener("click",()=>busy("github-load-branches",loadBranches).finally(updateGithubControls));
   $("github-load-pulls").addEventListener("click",()=>busy("github-load-pulls",loadPullRequests).finally(updateGithubControls));
   $("github-base-branch").addEventListener("change",selectBranches);
@@ -1224,7 +1324,11 @@
   document.querySelectorAll("[data-scroll-target]").forEach(element=>element.addEventListener("click",()=>{
     let target=$(element.dataset.scrollTarget);
     if(target?.hidden&&element.dataset.scrollTarget==="github-ci-panel")target=$("github-inspect-panel");
-    if(target&&!target.hidden)target.scrollIntoView({block:"start",behavior:"smooth"});
+    if(target&&!target.hidden) {
+      const details=target.closest("#github-advanced");
+      if(details)details.open=true;
+      target.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    }
   }));
   $("source-refresh").addEventListener("click",()=>busy("source-refresh",refreshSource));
   $("source-mode").addEventListener("change",renderSourceConnection);

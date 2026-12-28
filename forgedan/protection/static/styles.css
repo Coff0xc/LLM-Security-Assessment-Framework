@@ -749,6 +749,108 @@ dialog[open]::backdrop { animation:backdrop-arrival 160ms ease-out both }
   .button { min-height:40px }
   .topbar .button { min-height:34px }
 }
+/* Operator workflows: everyday actions first, specialist controls on demand. */
+.operator-navigation { margin-block-end:12px; gap:4px }
+.operator-navigation .nav-link { min-height:42px }
+.nav-advanced { border-block-start:1px solid var(--stroke-soft); padding-block-start:9px; margin-block-end:20px }
+.nav-advanced>summary { cursor:pointer; color:var(--muted); padding:9px 10px; font-size:12px; font-weight:625; border-radius:var(--radius) }
+.nav-advanced>summary:hover,.nav-advanced[open]>summary { background:var(--hover); color:var(--evidence) }
+.advanced-nav-links { padding-block-start:5px; padding-inline-start:4px; margin-block-end:0 }
+.operator-hero { grid-template-columns:minmax(0,1fr); margin-block-end:22px }
+.operator-hero .overview-intro { min-height:225px; padding:27px 30px; background-size:auto 136%; background-image:linear-gradient(90deg,#1b1e1e 0%,#1b1e1e 45%,rgba(27,30,30,.89) 56%,rgba(27,30,30,.15) 83%),url('/static/forge-steel.jpg') }
+.operator-hero .overview-intro h1 { max-width:660px; font-size:clamp(31px,3.1vw,43px) }
+.operator-hero .overview-intro p:not(.eyebrow) { max-width:min(630px,78%); font-size:15px }
+.operator-start { margin-block-end:21px }
+.operator-start h2 { font-size:20px; margin-block-end:13px }
+.operator-actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px }
+.operator-action { display:flex; flex-direction:column; align-items:flex-start; min-width:0; gap:8px; padding:16px; text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--stroke); border-radius:var(--radius); transition:border-color var(--motion-fast),background var(--motion-fast),transform var(--motion-fast) }
+.operator-action:hover,.operator-action:focus-within { border-color:var(--evidence-stroke); background:#212d29; transform:translateY(-2px) }
+.operator-action h3 { font-size:16px; font-weight:680; line-height:1.35; margin:2px 0 0; overflow-wrap:anywhere }
+.operator-action p { margin:0; color:var(--muted); flex:1; line-height:1.5; font-size:13px }
+.operator-action-icon { width:30px; height:30px; flex:0 0 30px; background:var(--evidence-surface); border:1px solid var(--evidence-stroke); border-radius:4px; color:var(--evidence) }
+.operator-action-link { display:inline-flex; gap:7px; align-items:center; margin-block-start:4px; color:var(--evidence); font-weight:640; text-decoration:none; font-size:12px }
+.operator-action-link>span:last-child { transition:transform var(--motion-fast) }
+.operator-action:hover .operator-action-link>span:last-child { transform:translateX(3px) }
+.operator-task-actions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-block-start:auto }
+.operator-task-actions .button { padding:4px 8px }
+.operator-overview-columns { align-items:start; grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr) }
+.operator-overview-columns .workspace-stats { border:1px solid var(--stroke); border-radius:var(--radius) }
+.operator-disclosure { padding:0; overflow:hidden }
+.operator-disclosure>summary { cursor:pointer; padding:14px 17px; color:var(--muted); font-weight:650; font-size:14px }
+.operator-disclosure>summary:hover,.operator-disclosure[open]>summary { color:var(--evidence); background:var(--hover) }
+.operator-disclosure>.panel,.operator-disclosure>.github-workflow-nav { margin:10px 13px; }
+.operator-disclosure>.scope-panel,.operator-disclosure>.tools-panel { border:0; margin:0 }
+.operator-guidance { margin:-8px 0 14px; color:var(--muted); font-size:13px; padding:9px 12px; border-inline-start:2px solid var(--evidence-stroke); background:var(--evidence-surface) }
+.operator-content-settings { margin-block-end:17px }
+.github-import-entry { border-block-start:2px solid var(--accent); margin-block-end:17px }
+.github-import-entry .connection-heading { align-items:center; gap:13px }
+.github-import-entry .connection-heading h2 { margin-block-end:5px }
+.github-import-entry .connection-heading p { margin:0; color:var(--muted); font-size:13px }
+.github-selected-status { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-block:15px 10px; padding:10px 12px; border:1px solid var(--evidence-stroke); border-radius:var(--radius); background:var(--evidence-surface) }
+.github-selected-status>span:first-child { font-size:12px; color:var(--muted) }
+#github-selected-name { color:var(--evidence); flex:1; overflow-wrap:anywhere; min-width:80px; font-size:13px }
+.github-layout #github-inspect-panel .panel-heading h2 { font-size:18px }
+.github-operator-issues { border:1px solid #6d493e; border-radius:var(--radius); background:#231e1b; padding:11px 13px; margin-block:10px 13px }
+.github-operator-issues h3 { margin:0 0 10px; color:var(--warn); font-size:14px }
+.github-operator-issue-group { margin-block:8px }
+.github-operator-issue-group h4 { color:var(--muted); margin:5px 0; font-size:12px; font-weight:650 }
+.github-operator-issue { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-block-start:1px solid var(--stroke-soft) }
+.github-operator-issue a { min-width:0; overflow-wrap:anywhere; text-decoration:underline }
+.github-advanced { margin-block-start:17px }
+.github-advanced .github-workflow-nav { position:static }
+.github-picker { width:min(calc(100% - 28px),820px); max-height:calc(100dvh - 32px); padding:19px; background:var(--surface); border-color:var(--evidence-stroke); border-radius:8px; }
+.github-picker-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:15px; border-block-end:1px solid var(--stroke); padding-block-end:13px }
+.github-picker-heading h2 { font-size:22px; color:var(--ink); margin-block-end:4px }
+.github-picker-heading p { font-size:13px; margin:0; color:var(--muted) }
+.github-picker-heading .inline-actions { flex-shrink:0 }
+.github-picker-loading { color:var(--evidence); padding:9px 0; display:flex; align-items:center; gap:9px; font-weight:600 }
+.github-picker-loading::before { content:""; width:14px; height:14px; border:2px solid currentColor; border-inline-end-color:transparent; border-radius:50%; animation:spin 850ms linear infinite }
+.github-picker-account { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 0; border-block-end:1px solid var(--stroke-soft) }
+#github-account-data { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0 }
+#github-account-data a { color:var(--evidence); font-weight:650; overflow-wrap:anywhere }
+.github-picker-filter { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; margin-block:13px }
+.github-picker-filter label { margin:0 }
+.github-picker-filter .help { margin:0 0 4px }
+.github-picker-list { display:grid; gap:8px; max-height:min(48dvh,430px); overflow-y:auto; padding-inline-end:5px; overscroll-behavior:contain; scrollbar-gutter:stable }
+.github-picker-repository { display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; padding:10px 12px; background:var(--field); border:1px solid var(--stroke); border-radius:4px; transition:border-color var(--motion-fast),background var(--motion-fast) }
+.github-picker-repository:hover { background:#1b2b26; border-color:var(--evidence-stroke) }
+.github-picker-repo-info { display:grid; gap:5px; min-width:0 }
+.github-picker-repo-info>a { color:var(--ink); font-weight:650; overflow-wrap:anywhere; text-decoration:none }
+.github-picker-repo-info>a:hover { color:var(--evidence); text-decoration:underline }
+.github-picker-badges { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+.github-picker-permissions { font-size:11px; color:var(--muted) }
+.github-picker-permissions summary { cursor:pointer }
+.github-picker-permissions .github-permissions { margin-block:5px }
+.github-picker-repo-actions { display:flex; flex-direction:column; align-items:stretch; gap:5px; flex:0 1 auto; min-width:100px }
+.github-picker-repo-actions .button { white-space:normal; min-height:34px; }
+.github-picker-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-block-start:13px }
+@media(min-width:1280px) { .task-layout .task-editor,.task-layout .task-evidence,.task-layout .task-results { height:calc(100dvh - 264px); min-height:485px } }
+@media(max-width:1279px) { .operator-actions { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:980px) {
+  .sidebar .nav-advanced { grid-column:1/-1; margin:0; padding-block-start:6px }
+  .sidebar .advanced-nav-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; padding:0; margin:0 }
+  .operator-overview-columns { grid-template-columns:minmax(0,1fr) }
+  .operator-hero .overview-intro { background-size:auto 100% }
+}
+@media(max-width:760px) {
+  .sidebar .advanced-nav-links { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .operator-hero .overview-intro { padding:22px 17px; min-height:205px; background-image:linear-gradient(90deg,#1b1e1e 0%,rgba(27,30,30,.96) 54%,rgba(27,30,30,.63) 100%),url('/static/forge-steel.jpg') }
+  .operator-hero .overview-intro h1 { font-size:29px; line-height:1.2 }
+  .operator-hero .overview-intro p:not(.eyebrow) { max-width:100%; font-size:13px }
+  .operator-start h2 { font-size:18px }
+  .operator-actions { grid-template-columns:minmax(0,1fr); gap:8px }
+  .operator-action { padding:12px 13px; gap:6px }
+  .operator-action h3 { font-size:15px }
+  .github-picker { padding:13px }
+  .github-picker-heading { flex-wrap:wrap; gap:9px }
+  .github-picker-heading h2 { font-size:19px }
+  .github-picker-filter { grid-template-columns:minmax(0,1fr) }
+  .github-picker-filter>div { display:flex; align-items:center; gap:8px }
+  .github-picker-list { max-height:39dvh }
+  .github-picker-repository { padding:9px; gap:7px }
+  .github-picker-repo-actions { min-width:85px; max-width:42% }
+  .github-import-entry .connection-heading>.button { width:100% }
+}
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important }
   .workbench-progress>span { width:100%; transform:none }

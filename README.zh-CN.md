@@ -10,7 +10,9 @@
 
 FORGEDAN 是一款可在本地部署的 AI 安全工作台，面向开发者、安全研究员和应用团队。它帮助用户检查 AI 接收或生成的信息，依据证据评估 AI 辅助任务，控制长期记忆的使用，并在部署前验证防护质量。
 
-![FORGEDAN 工作台概览](docs/screenshots/foundry-quench/overview-zh.png)
+![FORGEDAN 工作台概览](docs/screenshots/operator-workflows/operator-home-zh.png)
+
+首页按操作目标组织功能。可以一键体验隐私检测或任务审查样例，也可以粘贴文本、检查交付文件、管理经过授权的本地记忆，或从已登录的 GitHub 账户导入仓库。专门的研究和配置功能集中在高级工具中。
 
 ## 解决什么问题
 
@@ -31,9 +33,11 @@ FORGEDAN 是一款可在本地部署的 AI 安全工作台，面向开发者、�
 
 | 任务安全审查 | 内容安全预检 |
 | --- | --- |
-| [![任务审查](docs/screenshots/foundry-quench/task-zh.png)](docs/screenshots/foundry-quench/task-zh.png) | [![内容预检](docs/screenshots/foundry-quench/content.png)](docs/screenshots/foundry-quench/content.png) |
+| [![任务审查](docs/screenshots/operator-workflows/operator-task-demo.png)](docs/screenshots/operator-workflows/operator-task-demo.png) | [![内容预检](docs/screenshots/operator-workflows/operator-privacy-demo.png)](docs/screenshots/operator-workflows/operator-privacy-demo.png) |
 
-[真实交互动效录制](docs/screenshots/foundry-quench/interaction-preview.gif) · [全部 14 个视图与响应式验证](docs/screenshots/foundry-quench/README.md)。
+检查自己的仓库时，选择「从 GitHub 导入仓库」，按名称筛选已授权账户可访问的仓库，点击「导入并使用」，即可检查默认分支。失败的工作流和检查项可直接跳转到 GitHub 对应记录。服务通过部署方在服务主机配置的 GitHub 账户建立授权。
+
+[操作流程截图及验证](docs/screenshots/operator-workflows/README.md) · [锻造与淬火视觉设计验证及动效录制](docs/screenshots/foundry-quench/README.md)。
 
 以下为既往版本的功能展示截图，来自当时实际运行的工作台，使用合成样例和公开仓库的真实证据。相关测试保留于[原截图验证记录](docs/screenshots/workbench-verification.md)。
 

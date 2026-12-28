@@ -1,5 +1,21 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 面向操作人员的工作流程 · 2026-12-29
+
+新版首页提供真实的一键隐私检测和任务审查样例，日常功能直接进入，专业配置通过高级工具展开。GitHub 支持从已授权账号筛选仓库、显式导入、选中仓库并检查实际默认分支，失败的工作流及提交检查记录可直接打开原始 GitHub 页面。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| 浏览器操作 | 桌面 7 组检查及移动端 1 组组合检查通过，包括真实隐私及任务样例、空白数据库仓库导入、实际 CI 结论、刷新后保留记录、键盘导航及九语言切换 |
+| 布局 | 14 个视图 × 6 种 Chromium 模拟视口，共 84 个组合，无横向溢出或 JavaScript 异常 |
+| 策略 | 单独的真实请求核验确认隐私样例使用当前服务策略 |
+| 软件测试 | 614 项 Python、15 项 TypeScript（含实际 HTTP 和已授权公共仓库联动）、47 项研究测试通过 |
+| 独立安装 | 候选 wheel 的 7 个界面资源与源码逐字节一致；OpenAPI 63 个路径 |
+
+独立安装包 SHA-256 为 `ea46c9c598e8c49412451376cef113f950e16bdba99881cae9d38581a3138b98`。证据见[操作流程截图及验证](screenshots/operator-workflows/README.md)。原始浏览器、布局与安装验证记录保留于 `dist/frontend-craft-v3/operator-verification/`。仓库清单仅用于已授权的本地界面，公开截图只展示本项目公共仓库。模型判定、独立数据及质量门禁保持原有要求。
+
+English summary. The operator home provides one-click local privacy and task reviews. Authenticated repository discovery, explicit import, persistence, and default-branch CI evidence were verified through a fresh workspace using the public project repository. All 84 view and viewport checks, 614 Python tests, 15 TypeScript tests and 47 research tests passed. The installed wheel serves seven interface assets byte-for-byte and the OpenAPI document describes 63 paths. The current service policy and release quality thresholds still apply.
+
 ## 工作台视觉与交互升级 · 2026-12-28
 
 | 验证项目 | 实际结果 |

@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Introduced operator-focused navigation, one-click local privacy and task demonstrations, text-first inspection and optional advanced settings.
+- Exposed authenticated GitHub repository search, explicit import and selection in a dedicated chooser, with direct default-branch review and links to observed negative CI conclusions.
+- Explained returned content and repository decisions in operational terms across all nine supported languages.
 - Redesigned all 14 protection workbench views with a FORGEDAN forged-steel and copper visual identity, cyan evidence highlights, responsive navigation and a three-column task review layout.
 - Added live task evidence navigation, prioritized findings, actual request progress, button busy states, stale-result feedback, status effects and reduced-motion support across all nine interface locales.
 - Packaged the original brand artwork with the workbench and documented the running interface with a responsive screenshot gallery and real interaction recording.

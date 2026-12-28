@@ -338,7 +338,10 @@ function go(view, focus = true) {
   document.querySelectorAll(".nav-link").forEach(el => {
     const active = el.dataset.view === view;
     el.classList.toggle("active", active);
-    if (active) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+    if (active) {
+      el.setAttribute("aria-current", "page");
+      if (el.closest("#nav-advanced")) $("nav-advanced").open = true;
+    } else el.removeAttribute("aria-current");
   });
   $("breadcrumb").textContent = tr(view);
   if (view === "vault") refreshVault().catch(reportError);
@@ -670,6 +673,19 @@ function renderReview(host, result, retained = false) {
   if (result.metrics) host.append(detailsBlock(tr("details"),result.metrics));
   host.append(detailsBlock(tr("rawResult"),result));
 }
+async function runTaskReview(retain) {
+  const path = retain ? "/tasks/evaluate" : "/tasks/evaluate?retain=false";
+  const submittedRevision = taskEditRevision;
+  taskResult=await api(path,"POST",taskPayload());
+  reviewedRevision = submittedRevision;
+  renderReview($("task-result-data"),taskResult);
+  drawTaskFreshness();
+  await refreshHistory();
+  if (window.matchMedia("(min-width:1280px)").matches) {
+    $("task-result-data").scrollTop=0;
+    window.scrollTo(0,0);
+  } else $("task-result").scrollIntoView({block:"start"});
+}
 async function loadDemo() {
   const demo = await api("/demo");
   loadTask(demo);
@@ -717,9 +733,14 @@ function semanticModelFromFields(prefix, validate=true) {
 }
 function renderInspection(host, result, kind) {
   const title = node("div",null,"result-title");
-  title.append(tag(result.decision),tag(result.status));
+  const status=tag(result.status);
+  if(kind==="content"&&result.status==="fail")status.textContent=tr("operatorOriginalRisk");
+  title.append(tag(result.decision),status);
   host.replaceChildren(title);
   if (kind === "content") {
+    const guidance = result.decision === "allow" ? ["operatorDecisionAllow", "subtle"] :
+      result.decision === "redact" ? ["operatorDecisionRedact", "subtle"] : ["operatorDecisionStop", "warn"];
+    host.append(node("p", tr(guidance[0]), "notice " + guidance[1]));
     if (result.release_text !== null && result.release_text !== undefined) {
       host.append(node("h3",tr("releaseText")),node("div",result.release_text,"content-preview"),button(tr("copyText"),()=>copy(result.release_text)));
     } else {
@@ -772,6 +793,9 @@ function renderInspection(host, result, kind) {
     const box = node("div",null,"notice subtle"); box.append(node("strong",tr("limitations")),ul); host.append(box);
   }
   host.append(detailsBlock(tr("rawResult"),result));
+}
+function fillContentExample() {
+  $("content-input").value = tr("operatorSampleText");
 }
 async function inspectContent() {
   contentResult=null;
@@ -1179,25 +1203,25 @@ function attach() {
   $("access-form").addEventListener("submit",event=>{event.preventDefault();bearer=$("access-token").value.trim();$("access-token").value="";csrf="";$("access-dialog").close();connectService();});
   window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
   document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>navTo(el.dataset.go)));
-  $("demo-overview").addEventListener("click",()=>busy("demo-overview",loadDemo));
+  $("demo-overview").addEventListener("click",()=>busy("demo-overview",async()=>{
+    await loadDemo();
+    await busy("evaluate",()=>runTaskReview(false));
+  }));
+  $("privacy-demo-overview").addEventListener("click",()=> {
+    $("content-source").value = "user";
+    $("content-mode").value = "service";
+    $("content-input-mode").value = "text";
+    $("chunk-final-row").hidden = true;
+    fillContentExample();
+    navTo("content");
+    busy("content-submit",inspectContent);
+  });
   $("demo-task").addEventListener("click",()=>busy("demo-task",loadDemo));
   $("apply-policy").addEventListener("click",()=>{$("task-policy").value=pretty(defaultTaskPolicy());markTaskEdited();toast(tr("loaded"));});
   $("json-export").addEventListener("click",()=>{try{$("task-json").value=pretty(taskPayload());toast(tr("loaded"));}catch(e){reportError(e);}});
   $("json-import").addEventListener("click",()=>{try{loadTask(parseJson($("task-json").value));toast(tr("loaded"));}catch(e){reportError(e);}});
-  $("evaluate").addEventListener("click",()=>busy("evaluate",async()=>{
-    const path = $("retain-review").checked ? "/tasks/evaluate" : "/tasks/evaluate?retain=false";
-    const submittedRevision = taskEditRevision;
-    taskResult=await api(path,"POST",taskPayload());
-    reviewedRevision = submittedRevision;
-    renderReview($("task-result-data"),taskResult);
-    drawTaskFreshness();
-    await refreshHistory();
-    if (window.matchMedia("(min-width:1280px)").matches) {
-      $("task-result-data").scrollTop=0;
-      window.scrollTo(0,0);
-    } else $("task-result").scrollIntoView({block:"start"});
-  }));
-  $("content-example").addEventListener("click",()=>{$("content-input").value="Synthetic test: customer alice@example.test; reference +1 202-555-0147.";toast(tr("demoLoaded"));});
+  $("evaluate").addEventListener("click",()=>busy("evaluate",()=>runTaskReview($("retain-review").checked)));
+  $("content-example").addEventListener("click",()=>{fillContentExample();toast(tr("demoLoaded"));});
   $("content-input-mode").addEventListener("change",()=>{$("chunk-final-row").hidden=$("content-input-mode").value!=="chunks";});
   $("content-submit").addEventListener("click",()=>busy("content-submit",inspectContent));
   $("artifact-file").addEventListener("change",refreshFileLabel);

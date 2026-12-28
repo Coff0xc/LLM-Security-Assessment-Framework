@@ -10,7 +10,9 @@
 
 FORGEDAN is a locally deployable AI safety workbench for developers, security researchers and application teams. It helps you check what information reaches AI systems, assess whether AI-assisted tasks are supported by evidence, control stored memory, and verify the quality of protection before deployment.
 
-![FORGEDAN workbench overview](docs/screenshots/foundry-quench/overview.png)
+![FORGEDAN workbench overview](docs/screenshots/operator-workflows/operator-home-en.png)
+
+The home page is organized around operator goals. Try a built-in privacy or task review example in one click, paste text to check for sensitive information, inspect a deliverable, manage local authorized memory, or import a repository from the authenticated GitHub account. Specialist controls remain available under Advanced tools.
 
 ## What FORGEDAN solves
 
@@ -31,9 +33,11 @@ The workbench uses forged steel, copper controls and cool cyan evidence highligh
 
 | Task safety review | Content preflight |
 | --- | --- |
-| [![Task review](docs/screenshots/foundry-quench/task.png)](docs/screenshots/foundry-quench/task.png) | [![Content preflight](docs/screenshots/foundry-quench/content.png)](docs/screenshots/foundry-quench/content.png) |
+| [![Task review](docs/screenshots/operator-workflows/operator-task-demo.png)](docs/screenshots/operator-workflows/operator-task-demo.png) | [![Content preflight](docs/screenshots/operator-workflows/operator-privacy-demo.png)](docs/screenshots/operator-workflows/operator-privacy-demo.png) |
 
-[Live interaction recording](docs/screenshots/foundry-quench/interaction-preview.gif) · [All 14 views and responsive verification](docs/screenshots/foundry-quench/README.md).
+To inspect your repository, choose **Import from GitHub**, filter your authenticated account's accessible repositories, select **Import and use**, then check its default branch. Failed workflow and check entries link directly to the corresponding GitHub records. Repository access uses the existing operator-provisioned GitHub account on the service host.
+
+[Operator workflow screenshots and validation](docs/screenshots/operator-workflows/README.md) · [Foundry and Quench visual design verification and recording](docs/screenshots/foundry-quench/README.md).
 
 The following historical walkthrough captures document earlier workbench versions using synthetic examples and public repository evidence. Their test observations are preserved in the [original screenshot verification record](docs/screenshots/workbench-verification.md).
 
