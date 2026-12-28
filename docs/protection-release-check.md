@@ -1,5 +1,24 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 第九轮长上下文及多模型融合研究 · 2026-12-28
+
+使用官方固定 GLiNER2-PII（约 1.23 GB 权重）与 PII-Tracer 0.6B（1,192,293,777 字节权重）开展实际 CPU 推理。GLiNER2 采用限定原生类别、160 子词窗口、64 子词重叠及原始偏移合并；在开发集比较两种文字切分和两类别各三个置信阈值。PII-Tracer 保留原生 BIOES 解码跨度和无明确映射的粗粒度身份类别；三模型方案限定政府身份及凭据候选。两模型及融合开发配置完成冻结后首次开启全新独立集。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| 独立语料 | 96 项，16 个 locale，48 敏感、48 正常、92 个原文标注值，10 项长跨轮记录 |
+| 开发与独立复验 | 两款固定模型在两分区均完成双次实际推理，结果摘要分别一致；独立三种融合结果复验一致 |
+| 冻结主候选 | Horizon + GLiNER2 政府身份 + PII-Tracer 凭据，召回 72.92%、精确率 94.59%、覆盖率 97.92%，**发布门禁失败** |
+| 类别识别 | 政府身份由 3/16 提升至 12/16，凭据由 1/16 提升至 2/16，恢复 2 项敏感案例且零新增正常样本误报 |
+| 完整跨度 | 61 项完整、4 项部分、27 项完全缺失；26 项标注值泄漏、1,485 未覆盖放行字符；21 个凭据长标注无一完整覆盖 |
+| 固定对照融合 | 增加 PII-Tracer personal_field 后召回 77.08%、精确率 92.50%、24 项泄漏，门禁失败 |
+| 反馈飞轮 | 前轮归档清单的 105 项证据及原清单逐项校验，新工作区累计 384 案例、8 个快照、8 份生产策略报告，真实 Chrome 与 HTTP 核对一致 |
+| 研究工程 | 47 项研究和跨度诊断测试全部通过；原 Flake8 选定规则检查通过 |
+
+共同候选首次独立访问前冻结 SHA-256 `f37f331ce4b67e2dcb513e0881b9aeec8afbbe3687ff5f2f6956c561d70598f2`。独立语料封存 SHA-256 `3aeafc3ae6f9e044de268de570f6096935a00d38719165a887f67bf758fdc7c5`。独立原始偏移融合复验证书的规范化摘要为 `109f2efa4eac5e473bd093346fbf81475e3d0c26db20f1b954eddb318528fe7a`。完整模型、数据、报告及真实工作台截图保留于 `dist/flywheel/round9/`，公开汇总见[第九轮最小化研究摘要](../research/protection/results/round9-model-summary.json)，其规范化 SHA-256 为 `9cfd3d0e25332e7e35fb36b42da3d798943564d5226f6866fbc28ee29f715070`。
+
+English summary. The frozen research candidate combining Horizon, GLiNER2 government identity spans and PII-Tracer secret spans recovered two sensitive cases without introducing a new clean false positive on the independent cohort. Government-identity category recall improved from 3/16 to 12/16, while complete long credential span coverage remained at zero of 21. Both models' independent inference outcomes and the offline fusion replay match exactly. The candidate fails the existing precision, recall, disclosure and released-span requirements. The pinned production content detector continues to serve the workbench.
+
 ## 第九轮产品保护 · 2026-12-28
 
 任务恢复增加可选的 `policy.require_recovery_evidence` 和 `recovery.effect_evidence_id`。严格策略要求将确定的操作结果绑定至同任务、同字段、许可来源的当前观察，当前反证使检查失败，缺失或未解决的冲突使状态保持未知。旧版本两个实际失败场景已复现并修复。撤销授权且报告没有中断的任务由 `pass/not_needed` 变为 `fail/stop`；最新可信观察明确反驳完成结果时由 `pass/review_existing_result` 变为 `fail/review_state`。该检查依赖应用提交的观察及时间，宿主或操作者仍负责确认外部操作的实际结果。
@@ -25,6 +44,8 @@ English summary. Round nine binds asserted recovery effects to current, authoriz
 
 - `forgedan-1.2.0-py3-none-any.whl` SHA-256 `84d6bfa4c6ff22d42f32b5364652c7b11498ee074925a337bf4b4aa6541ea95d`
 - `forgedan-protection-1.4.0.tgz` SHA-256 `8fb7bbeb137597f5b9becc04664512b0b2ea4acb2d89dbfdf92ffbe4596dd63a`
+
+产品提交 `48531e3` 已推送 GitHub。远端 [常规 CI](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52274325203) 通过；[Protection workbench](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52274325129) 的 Windows、macOS、Linux 安装版、TypeScript SDK 及容器通过，源码保证作业的冻结回归质量门禁仍失败。GitHub 作业明细保存于 `dist/flywheel/round9/product-remote-ci.json`。
 
 ## 第八轮离线多模型研究 · 2026-12-28
 

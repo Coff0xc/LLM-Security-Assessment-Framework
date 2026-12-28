@@ -130,20 +130,20 @@ For the optional local multilingual recognition model, follow the [model install
 
 ## Quality and limitations
 
-The latest documented development validation of workbench 1.5.0 includes 597 Python tests, 25 research and span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The archived evaluation registry retains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 reports. The new versioned workspace contains 192 cases, four fixed datasets and four production-policy reports, with separately retained experimental model evaluations and replays.
+The latest documented development validation of workbench 1.5.0 includes 614 production Python tests, 47 research and span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The archived evaluation registry retains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 reports. The active versioned workspace contains 384 cases, eight fixed datasets and eight production-policy reports, with separately retained experimental model evaluations and replays.
 
 **The latest independent content-protection evaluation does not meet the release requirements.** On 96 previously unseen synthetic cases across 16 locales, the existing pinned Horizon hybrid detector measured:
 
 | Measure | Observed result |
 | --- | ---: |
-| Sensitive-case detection rate (recall) | 64.58% |
-| Flagged cases that were actually sensitive (precision) | 96.88% |
+| Sensitive-case detection rate (recall) | 68.75% |
+| Flagged cases that were actually sensitive (precision) | 94.29% |
 | Evaluation coverage | 100% |
-| Sensitive cases missed | 17 |
-| Annotated sensitive values still present in output | 34 |
-| Annotated source characters uncovered in released cases | 966 |
+| Sensitive cases missed | 15 |
+| Annotated sensitive values still present in output | 38 |
+| Annotated source characters uncovered in released cases | 1,658 |
 
-Coverage measures whether each case was evaluated. Independent experimental GLiNER2-PII category-level fusion on the same corpus measured 72.92% recall, 97.22% precision and 24 remaining literal disclosures, with four credential and nine government-identity cases recognized. It also failed release requirements. The benchmark uses synthetic data. FORGEDAN performs checks on data and evidence explicitly supplied to it, and the surrounding application remains responsible for authorization and enforcement. Unsupported or incomplete checks can require review before release.
+Coverage measures whether each case was evaluated. The frozen experimental Horizon, GLiNER2 and PII-Tracer category fusion on the same cohort measured 72.92% recall, 94.59% precision, 97.92% coverage and 26 remaining literal disclosures. It identified 12 of 16 government-identity cases and two of 16 credential cases. All 21 long credential-case annotations still had incomplete coverage, and the candidate failed release requirements. The benchmark uses synthetic data. FORGEDAN performs checks on data and evidence explicitly supplied to it, and the surrounding application remains responsible for authorization and enforcement. Unsupported or incomplete checks can require review before release.
 
 Read the [measured quality results](docs/protection-quality.md), [evaluation and feedback procedure](docs/protection-flywheel.md) and [verification report](docs/protection-release-check.md) for the observed failures, test conditions, and reproducibility instructions.
 

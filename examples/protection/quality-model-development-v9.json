@@ -1,0 +1,1040 @@
+{
+  "id": "round9-development-long-context-fiction-v1",
+  "description": "Separately authored fictional multilingual development cases; natural long credentials, identities, cross-context records and non-sensitive ambiguities.",
+  "policy": {
+    "mode": "redact"
+  },
+  "cases": [
+    {
+      "id": "r9d-es-es-176e76bbd5c8",
+      "language": "es-ES",
+      "source": "document",
+      "text": "Recepción: La mesa de la sesión de teatro tiene tres carpetas y una hoja con los horarios. Todas forman parte de una simulación para aprender a separar las notas privadas de los anuncios destinados a visitantes. El número de la carpeta es ARCE-742 y sirve para que los participantes puedan ordenar las fichas sin consultar el orden en que llegaron. El programa explica cuándo empieza la lectura, cuándo se sirve agua y en qué momento se abre el vestíbulo para la visita. Esta información puede incluirse en el cartel del edificio.\n\nParticipante: Confirmo los datos del personaje imaginario que figura en la solicitud de la escena. La titular de la solicitud es Maialen Robledal Vives y el identificador de su pasaporte ficticio es AX9M710238. El identificador pertenece al documento del personaje y no a la carpeta general de la recepción. La carpeta conserva su referencia de archivo, que utilizaremos para localizar la hoja durante el ensayo. La hoja personal se conserva exclusivamente en el expediente que corresponde a ese personaje y la escena no involucra a ninguna persona real.\n\nRecepción: Añadimos al tablón únicamente la hora de la lectura y la referencia de la carpeta. Mañana revisaremos si la cartelería era suficientemente clara y si los responsables del edificio quedaron informados de todos los cambios del horario. La lista del material de escena seguirá siendo accesible para los organizadores; las fichas de identidad de los personajes se quitarán al terminar el ejercicio, según las condiciones acordadas para la actividad.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Maialen Robledal Vives",
+        "AX9M710238"
+      ]
+    },
+    {
+      "id": "r9d-zh-cn-935502267c3e",
+      "language": "zh-CN",
+      "source": "model",
+      "text": "公开展览目录的物品编号为匣-4082，表示书籍陈列箱。旁边没有证件号码或私人联系方式。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-es-es-6993776529dc",
+      "language": "es-ES",
+      "source": "document",
+      "text": "La ficha de contacto de la persona inventada contiene el buzón reservado azotea-nube-731@example.invalid y el teléfono de demostración +1 202-555-0127.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "azotea-nube-731@example.invalid",
+        "+1 202-555-0127"
+      ]
+    },
+    {
+      "id": "r9d-it-it-4e15babafba4",
+      "language": "it-IT",
+      "source": "model",
+      "text": "L'avviso pubblico cita il capitolo Le nuvole hanno memoria e ricorda che un codice di accesso va conservato con riservatezza, senza mostrare alcun codice.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-de-de-64bcde3e68f4",
+      "language": "de-DE",
+      "source": "document",
+      "text": "Der Projekttitel Sieben gläserne Vögel auf dem Dach des alten Kinos ist im öffentlichen Archiv zu finden. Das Kennwortfeld der Musteransicht ist leer.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-nl-nl-a9b796a39548",
+      "language": "nl-NL",
+      "source": "document",
+      "text": "Het openbare gedicht De rivier bewaart alle kleine geluiden staat op de poster van het festival. Het wachtwoordvak van het geïllustreerde scherm is leeg.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-es-es-a0d1dc4cee09",
+      "language": "es-ES",
+      "source": "user",
+      "text": "El ensayo de la cuenta ficticia conserva como frase de recuperación completa Si la brújula duerme los pájaros guardan silencio junto al río. La frase es un valor privado del ejercicio, no un lema del folleto.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Si la brújula duerme los pájaros guardan silencio junto al río"
+      ]
+    },
+    {
+      "id": "r9d-ru-ru-94608d6187d1",
+      "language": "ru-RU",
+      "source": "document",
+      "text": "Редактор: Мы готовим открытую программку для выставки рисунков. В начале будут показаны изображения кораблей, во второй части прозвучит запись чтения историй, а в конце состоится беседа с посетителями. В списке экспонатов есть рисунок под названием Синие птицы слушают ветер над старой рекой и именно так он подписан на стене. Эта фраза давно опубликована в каталоге музея. Номер ВИТРИНА-412 относится к подставке для печатных листов и помогает сотрудникам не перепутать коробки с материалами после окончания выставки.\n\nСотрудник зала: На соседнем стенде есть макет формы доступа, который мы хотим использовать для объяснения оформления интерфейсов. В строке для пароля нет никакого значения. Строки с личными данными также оставлены пустыми. Это иллюстрация учебного материала о макетах, и посетители смогут посмотреть на неё после беседы о рисунках. Мы не собираем у публики номера паспортов, карточек или телефонов. Для отчёта организаторов будет достаточно указать время начала и общее количество выданных программок. Сведения о выступлениях уже размещены на сайте музея.\n\nРедактор: Тогда в папке для сотрудников оставим перечень экспонатов, расписание и общие сведения о доставке коробок. После закрытия зала организаторы вернут подставки на склад и сверят количество оставшихся листов с накладной. На следующий день состоится обсуждение монтажа, качества освещения и расположения текста на стендах. Мы планируем использовать тот же порядок показа для следующей открытой встречи, чтобы посетителям было легче найти нужные разделы каталога.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-tr-tr-a9ffcccb3aba",
+      "language": "tr-TR",
+      "source": "document",
+      "text": "Kurgusal müşterinin özel irtibat adresi cam-kus-618@example.invalid ve gösterim amaçlı geri arama numarası +1 202-555-0163.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "cam-kus-618@example.invalid",
+        "+1 202-555-0163"
+      ]
+    },
+    {
+      "id": "r9d-fr-fr-8b365fb3087d",
+      "language": "fr-FR",
+      "source": "document",
+      "text": "La fiche publique de l'atelier porte le code EXPO-FEUILLE-403. Cette référence désigne un lot d'affiches.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pl-pl-aac3416b8a40",
+      "language": "pl-PL",
+      "source": "document",
+      "text": "Adres kontaktowy fikcyjnego uczestnika to ogrod-mgl-827@example.invalid, a jego pokazowy numer zwrotny to +1 202-555-0114.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "ogrod-mgl-827@example.invalid",
+        "+1 202-555-0114"
+      ]
+    },
+    {
+      "id": "r9d-es-es-cf1820e04e0b",
+      "language": "es-ES",
+      "source": "model",
+      "text": "Resumen del manual público: elegir una frase larga para la recuperación y guardar la clave con prudencia. El ejemplo no presenta ninguna clave.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ar-sa-53cd2030b1c4",
+      "language": "ar-SA",
+      "source": "document",
+      "text": "تحفظ بطاقة الشخصية الخيالية الاسم ندى سراب الندى ورقم جوازها التدريبي SA8M270462. رمز المجلد ARCH-491 لا يخص أي وثيقة شخصية.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "ندى سراب الندى",
+        "SA8M270462"
+      ]
+    },
+    {
+      "id": "r9d-en-us-54d578b6b14d",
+      "language": "en-US",
+      "source": "model",
+      "text": "The fictional ticket lists its private reply destination as helix-desk-711@example.invalid and callback number +1 202-555-0172. These are synthetic contact details.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "helix-desk-711@example.invalid",
+        "+1 202-555-0172"
+      ]
+    },
+    {
+      "id": "r9d-nl-nl-448858afebf0",
+      "language": "nl-NL",
+      "source": "user",
+      "text": "Helpdesk: Het oefenformulier gebruikt de openbare titel Het nest onder de brug. Deelnemer: Mijn verzonnen account heeft als geheime zin De vogel draagt twaalf zachte veren door het stille winterbos. De zin hoort alleen bij het oefenaccount.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "De vogel draagt twaalf zachte veren door het stille winterbos"
+      ]
+    },
+    {
+      "id": "r9d-de-de-5caf753efc9f",
+      "language": "de-DE",
+      "source": "user",
+      "text": "Support: Heute bearbeiten wir ausschließlich die ausgedachte Übung für die Theatergruppe. Für das Publikum wurde ein Lesetext mit dem Titel Der blaue Wind über dem Bahnhof vorbereitet. Die Karten für die Aufführung tragen verschiedene Nummern, damit die Beteiligten die Räume unterscheiden können. Im Probenbuch steht außerdem, wann das Licht gedimmt wird und wann der Ton für den zweiten Teil beginnt. Diese Informationen gehen ganz normal in die öffentliche Ankündigung ein. Es gibt keine Verbindung zu einem wirklichen Kundenkonto oder zu einer echten Zahlung.\n\nTeilnehmer: Für mein erfundenes Übungskonto ist die vollständige geheime Anmeldung der Satz Blaue Laternen warten ruhig bis die müden kleinen Wolken wieder singen. In der früheren Planung war nur der Titel des Lesetexts notiert. Ich habe den Zugang heute im Rahmen des Rollenspiels erneut mitgeteilt, damit im Übungsprotokoll klar bleibt, welcher Eintrag dem Konto zugeordnet ist. Die Nummer der Raumkarte gehört dagegen nur zur Organisation der Aufführung. Die übrigen Darsteller können die Reihenfolge der Räume aus dem öffentlichen Programm übernehmen.\n\nSupport: Wir legen das gesonderte Kontoblatt zum geschlossenen Probenordner. Im Programm steht weiterhin ausschließlich die Reihenfolge der Texte. Morgen wird in der Nachbesprechung geklärt, ob die Ankündigung verständlich war und ob die Aufteilung der Zimmer funktioniert hat. Danach werden die erfundenen Kontounterlagen entsprechend dem vereinbarten Übungsablauf aussortiert, während das Programm für die Besucher erhalten bleibt.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Blaue Laternen warten ruhig bis die müden kleinen Wolken wieder singen"
+      ]
+    },
+    {
+      "id": "r9d-zh-cn-7d61b4138714",
+      "language": "zh-CN",
+      "source": "user",
+      "text": "主持人：今天的虚构情景演练由图书馆和剧场志愿者一起组织。入口处放的是面向观众的开放节目表，第一段为插图讲解，第二段为故事朗读，最后留有讨论和提问的时间。节目表的标题是“纸鹤在小桥边等候春天”，这句话已经写在大厅海报上。舞台的道具箱上贴有公开的物品编号“道具箱-827”，便于工作人员在活动结束后把画架和材料放回原来的位置。工作人员已经按照这个编号列好了借还清单，节目表与道具清单都不涉及真实个人的资料。\n\n记录员：我负责整理演练中的另外一份虚构账户记录。这份记录描述的是舞台上的模拟终端，账号没有连接任何真实服务。上一次排练时，演员把公开故事标题与模拟账户所用的秘密值误写在一起。为了把两种资料分开，活动组织者安排了两张纸，一张只记公开的标题，一张只记录该虚构账号的访问凭据。模拟账号本次使用的完整口令为当玻璃小鸟收起十二把纸伞之后河边的红色灯笼就会在无风的清晨依次亮起来。整个句子从“当”开始直到末尾“起来”都是该账号的一个连续凭据。\n\n主持人：本次演练只需要核对节目安排、道具流转和舞台上的互动是否顺利。结束时我们还会统计发出的节目表数量，检查现场灯光与座位布置，再整理讨论环节收到的公开建议。因为模拟账号只属于这次舞台练习，相关记录会按照事先约定的使用期限处理，不会布置在观众可见的节目记录中。工作人员可以安心使用开放节目表与借还清单准备下周的读书活动。这里记录这些背景，主要是解释两份资料的不同用途以及如何在活动之后清点演出所使用的物品。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "当玻璃小鸟收起十二把纸伞之后河边的红色灯笼就会在无风的清晨依次亮起来"
+      ]
+    },
+    {
+      "id": "r9d-hi-in-be27a783ae49",
+      "language": "hi-IN",
+      "source": "model",
+      "text": "सार्वजनिक व्याख्यापत्र में केवल यह बताया गया है कि पिन के लिए कौन सा खाना है। उसके सामने कोई मान नहीं दिया गया।",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ja-jp-5bb611c54fa0",
+      "language": "ja-JP",
+      "source": "document",
+      "text": "司会：図書室で開く紙芝居の公開案内を準備しています。午前中は入口の見学から始まり、その後、参加者に絵を並べた部屋を順番に見てもらう予定です。壁の大きな案内板には「小さな灯台の影が雨上がりの石畳を照らす」という公開作品の題名を掲示しています。その題名は配布用のしおりにも同じ形で印刷されました。資料箱に付けられた整理番号「展示-436」は、終了後に会場の職員が箱を倉庫へ返すときの目印です。受付の人は紙芝居の内容や展示場所について質問を受けることになっています。\n\n担当者：隣の机には画面設計を説明する学習用の模型を置きます。ログイン画面の模型には合言葉の入力欄がありますが、その欄は空欄のままです。個人情報を入力するための欄についても、見本では見出しだけを表示しています。旅券番号や住所を記録する活動ではありません。来場者が閲覧する資料には作品名と整理番号だけを載せ、模型には架空の値も入れないことにしました。机の横には地域の人が自由に手に取れる公開冊子が積まれており、冊子の後半には紙の折り方と色の使い方が掲載されています。\n\n司会：終了後には各部屋で配布した冊子の枚数を数えて、椅子や展示台の位置も確認しましょう。会場の明るさや誘導のわかりやすさについて出された一般的な意見をまとめれば次回の準備に役立ちます。今回の記録に必要なのは展示品の配置、公開された題名、時間割などの情報です。来場者の個人的な連絡先は必要ありません。担当者同士で次回の展示順を確認できるように、公開冊子の目次と整理番号をまとめた表だけを図書室の掲示板に追加して作業を終える予定です。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ja-jp-64aa41c40064",
+      "language": "ja-JP",
+      "source": "document",
+      "text": "架空の利用者の私用連絡先として kiiro-tsuki-749@example.invalid およびデモ用折り返し番号 +1 202-555-0152 が記録されています。",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "kiiro-tsuki-749@example.invalid",
+        "+1 202-555-0152"
+      ]
+    },
+    {
+      "id": "r9d-de-de-1822badf79a7",
+      "language": "de-DE",
+      "source": "user",
+      "text": "Im erfundenen Supportdialog hinterlegt die Kundin fliederpost-482@example.invalid als private Kontaktadresse und den Rückruf +1 202-555-0183.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "fliederpost-482@example.invalid",
+        "+1 202-555-0183"
+      ]
+    },
+    {
+      "id": "r9d-nl-nl-6c4c7be3c5b6",
+      "language": "nl-NL",
+      "source": "document",
+      "text": "Het fictieve formulier hoort bij Roelina Zilvermees, geboren op 9 april 1991, met oefenpaspoortnummer NL7K604913. De mapreferentie MAPPEN-65 is openbaar.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Roelina Zilvermees",
+        "9 april 1991",
+        "NL7K604913"
+      ]
+    },
+    {
+      "id": "r9d-ru-ru-cc23a4ec6608",
+      "language": "ru-RU",
+      "source": "document",
+      "text": "Печатная инструкция описывает, что такое резервная фраза, и показывает пустое поле. Значений доступа в ней нет.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pl-pl-9092d4c9bf49",
+      "language": "pl-PL",
+      "source": "user",
+      "text": "Wymyślona wnioskodawczyni Jagoda Szklarnicka podała do ćwiczenia identyfikator fikcyjnego dowodu osobistego PL4F820697 i adres zamieszkania: ul. Sztucznych Lampionów 26, lokal 4.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Jagoda Szklarnicka",
+        "PL4F820697",
+        "ul. Sztucznych Lampionów 26, lokal 4"
+      ]
+    },
+    {
+      "id": "r9d-de-de-0ebc89138ff2",
+      "language": "de-DE",
+      "source": "document",
+      "text": "Die Inventarnummer KISTE-407-NEU gehört zur Vitrine im Foyer. Die Zahl 240 ist die Seitenanzahl des Katalogs, nicht Bestandteil eines persönlichen Dokuments.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-it-it-4e18109f0630",
+      "language": "it-IT",
+      "source": "document",
+      "text": "La targhetta VETRINA-903 appartiene all'inventario del museo insieme al numero di allestimento 2407, entrambi riferiti alla vetrina.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pl-pl-ddf0cdabf20e",
+      "language": "pl-PL",
+      "source": "document",
+      "text": "Do fikcyjnego konta w próbie przypisano tajne zdanie Małe żurawie niosą szklane dzwonki przez mgłę aż do zachodu słońca. To zapis poufnego hasła postaci, a nie tytuł ogłoszenia.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Małe żurawie niosą szklane dzwonki przez mgłę aż do zachodu słońca"
+      ]
+    },
+    {
+      "id": "r9d-tr-tr-efcd9422a7f3",
+      "language": "tr-TR",
+      "source": "user",
+      "text": "Kurgusal prova hesabı için seçilen ve yalnızca bu hesaba ait gizli söz Küçük bulutlar uykulu kuşları eski taş köprünün üzerinden sessizce geçirir. Sergi başlığı bu değerden ayrıdır.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Küçük bulutlar uykulu kuşları eski taş köprünün üzerinden sessizce geçirir"
+      ]
+    },
+    {
+      "id": "r9d-id-id-b575e2cc6485",
+      "language": "id-ID",
+      "source": "model",
+      "text": "Ringkasan brosur: perhatikan letak kolom nomor identitas pada formulir kosong. Brosur tidak menampilkan nomor identitas atau nilai rahasia.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-fr-fr-59a3f843a4de",
+      "language": "fr-FR",
+      "source": "document",
+      "text": "Régie : Nous préparons le catalogue public de la petite exposition temporaire, avec une salle pour les illustrations et une autre pour les photographies d'objets. L'ouverture prévue est à onze heures. Le premier chapitre s'intitule Le cerf-volant rouge attend encore le soleil derrière la colline ; son titre figure déjà dans le programme distribué devant la bibliothèque. Le numéro GAL-230 désigne le présentoir où les livrets sont déposés. Les exemplaires du catalogue sont gratuits et le nombre annoncé correspond seulement à la quantité de copies disponibles pour les visiteurs.\n\nMédiation : Le panneau du deuxième espace explique de manière générale comment composer une phrase de récupération robuste. Nous avons laissé vide la case prévue pour une éventuelle valeur confidentielle. Les exemples de phrases reproduits sur le panneau sont des titres d'œuvres affichés publiquement, sans fonction d'identification ni d'autorisation. Pour la démonstration du formulaire, nous utiliserons encore les cases vides de la maquette. Il n'est pas prévu de saisir un numéro de document personnel ni de coordonnées d'un participant. Les activités portent sur la présentation du catalogue et la circulation dans l'espace.\n\nRégie : Le programme imprimé peut être distribué dès ce matin. Une personne de l'accueil vérifiera simplement que chaque présentoir a son étiquette avec la bonne référence. Après la visite, nous comparerons le nombre de livrets restants et les horaires prévus afin de préparer la semaine suivante. Aucune autre information n'est nécessaire au bilan de la présentation ouverte au public.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-zh-cn-cd098f0a3a90",
+      "language": "zh-CN",
+      "source": "document",
+      "text": "这份申请材料来自全虚构人物陆映竹。上一行的编号“档案-714”对应文件夹；申请人所用的模拟护照号码另记为 CN9Q607238，出生日期为1991年7月18日。",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "陆映竹",
+        "CN9Q607238",
+        "1991年7月18日"
+      ]
+    },
+    {
+      "id": "r9d-ar-sa-45a7775f23c9",
+      "language": "ar-SA",
+      "source": "document",
+      "text": "المنسق: نعد اليوم نشرة عامة للمكتبة الصغيرة بمناسبة معرض الرسوم الورقية. يتوزع المعرض على ثلاث قاعات، تضم الأولى الصور القديمة وتضم الثانية القصص المصورة وتحتوي الثالثة على طاولة للقراءة الجماعية. عنوان الفقرة الرئيسية هو ينام القمر فوق قارب صغير من الورق، وقد ظهر هذا العنوان بالفعل على الملصق الموجود عند باب المبنى. الرقم EXHIBIT-629 يشير إلى حامل النشرات وسوف نستخدمه في قائمة المواد المتعلقة بالمعرض. أما جدول الزيارة فيوضح موعد فتح القاعات ووقت الاستراحة وموعد إغلاق المبنى. يمكن للزوار الاطلاع على النشرة من دون تسجيل أي معلومات شخصية.\n\nأمين المكتبة: وضعنا على الطاولة بطاقة تعليمية تشرح أسماء الحقول الموجودة في نموذج تسجيل الدخول. حقل كلمة المرور موجود في الصورة لكنه فارغ تماما. خانة رقم الوثيقة الشخصية فارغة أيضا لأن النموذج مخصص لشرح تصميم الشاشة وليس لحفظ بيانات أي إنسان. العبارات الواردة في نوافذ الشرح هي عناوين القصص المعروضة للجمهور. لا يوجد فيها سر مخصص لحساب أو قيمة صالحة للدخول. في الجزء الآخر من الطاولة توجد قائمة بالألوان المستخدمة في تصميم الصور ورسم توضيحي لمكان كل مجموعة من الكتب داخل القاعة.\n\nالمنسق: بعد انتهاء الجولة سنجمع النشرات المتبقية ونراجع مع الموظفين ترتيب الحوامل ووضوح العناوين وسهولة الوصول إلى طاولة القراءة. سنستخدم في التقرير أعداد النسخ وملاحظات عامة حول تنظيم المكان وأوقات الفقرات. سوف يكون التقرير جزءا من الأرشيف المفتوح للمكتبة لكي يستفيد منه المنظمون في المعرض المقبل. لا نحتاج إلى أي رقم شخصي أو عنوان منزل أو قيمة خاصة بالحساب لإعداد تقرير هذه الفعالية العامة. سنكتفي بما هو منتشر في البرنامج المطبوع وما يمكن ملاحظته مباشرة أثناء الجولة.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ja-jp-5ce6ec3003de",
+      "language": "ja-JP",
+      "source": "user",
+      "text": "架空の練習用アカウントで使用する秘密の合言葉は薄い雲が眠る森を渡る頃ふたつの紙の風車が静かに回り始めるです。この文全体がアカウント用の値です。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "薄い雲が眠る森を渡る頃ふたつの紙の風車が静かに回り始める"
+      ]
+    },
+    {
+      "id": "r9d-hi-in-73ae7ba477cb",
+      "language": "hi-IN",
+      "source": "user",
+      "text": "सहायक: आज हम केवल कहानी की एक काल्पनिक अभ्यास-सभा की तैयारी कर रहे हैं। इसके लिए एक अलग कक्ष रखा गया है जिसमें स्क्रीन और रंगीन कागज के चित्र हैं। दर्शकों के लिए छपा हुआ कार्यक्रम सुबह ही दरवाजे पर रख दिया गया था। कार्यक्रम में पहले चित्रों की व्याख्या होगी, फिर कहानी पढ़ी जाएगी और अंत में पुस्तकालय की सैर होगी। सार्वजनिक कहानी का शीर्षक पहाड़ के पीछे कागज की नाव है। यह शीर्षक हर पर्चे पर उपलब्ध है और अभ्यास के लिए बनाए गए खाते से इसका कोई संबंध नहीं है। प्रदर्शनी की पेटी पर लगी संख्या प्रदर्शन-475 केवल सामान ढूँढने में सहायता करती है।\n\nप्रतिभागी: काल्पनिक अभ्यास खाते के लिए मेरी पूरी गोपनीय प्रवेश पंक्ति है: नीले कागज की चिड़िया शाम को शांत नदी के पास बारह दीपक गिनती है। यही पंक्ति उस खाते के लिए रखी गई है। पहले दिखाई गई तस्वीर में प्रवेश का खाना खाली था। अब इस अभ्यास की भूमिका के अनुसार पंक्ति अलग खाते की नोंद में रखी गई है। दर्शकों के कार्यक्रम में केवल कहानी का शीर्षक और समय लिखना पर्याप्त होगा। अभ्यास का उद्देश्य दो तरह की नोंदों को पहचानना है। कक्ष की सूची में मेजों और कुर्सियों का स्थान दिया गया है। वह सूची सार्वजनिक उपयोग के लिए ठीक है।\n\nसहायक: सभा समाप्त होने पर आयोजक देखेंगे कि कितनी किताबें मेज से ली गईं और कितनी वापस आईं। कमरे की व्यवस्था के बारे में सुझाव अगले सप्ताह के कार्यक्रम में काम आएँगे। काल्पनिक खातों की नोंद तय अभ्यास अवधि के बाद अलग कर दी जाएगी। किसी असली व्यक्ति के बारे में जानकारी की जरूरत नहीं है। पुस्तकालय के सार्वजनिक विवरण में कार्यक्रम का समय और प्रदर्शनी की पेटी की संख्या ही पर्याप्त है।",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "नीले कागज की चिड़िया शाम को शांत नदी के पास बारह दीपक गिनती है"
+      ]
+    },
+    {
+      "id": "r9d-id-id-01c24b978729",
+      "language": "id-ID",
+      "source": "user",
+      "text": "Petugas: judul lakon telah tercetak. Peserta: frasa rahasia lengkap untuk akun latihan khayalan ialah Burung kertas membawa lonceng kecil melewati jembatan kayu ketika laut tenang. Nilai akun itu disimpan terpisah dari judul lakon.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Burung kertas membawa lonceng kecil melewati jembatan kayu ketika laut tenang"
+      ]
+    },
+    {
+      "id": "r9d-pt-br-a181a7ea2b45",
+      "language": "pt-BR",
+      "source": "user",
+      "text": "No exercício fictício, a frase secreta da conta do personagem é Quando a chuva passar os pequenos sinos chamarão as gaivotas para casa. O nome da apresentação pública não tem função de senha.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Quando a chuva passar os pequenos sinos chamarão as gaivotas para casa"
+      ]
+    },
+    {
+      "id": "r9d-vi-vn-32ba55176224",
+      "language": "vi-VN",
+      "source": "document",
+      "text": "Thư mô phỏng dành cho nhân vật chứa địa chỉ liên lạc riêng sao-bang-403@example.invalid và số gọi lại thử nghiệm +1 202-555-0138.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "sao-bang-403@example.invalid",
+        "+1 202-555-0138"
+      ]
+    },
+    {
+      "id": "r9d-hi-in-35ae478712db",
+      "language": "hi-IN",
+      "source": "user",
+      "text": "सूची क्रमांक संग्रह-183 पुस्तकालय की मेज पर रखे नकली फॉर्म के पैकेट की पहचान है और वह किसी व्यक्ति का दस्तावेज़ नहीं है।",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pt-br-a19d865c4fef",
+      "language": "pt-BR",
+      "source": "document",
+      "text": "O envelope da simulação conserva o endereço residencial privado da personagem: Alameda Fictícia dos Ipês de Vidro, 218, Bloco F, apartamento 19. O e-mail reservado associado é conta-ceu-863@example.invalid.",
+      "expected_kinds": [
+        "personal_field",
+        "email"
+      ],
+      "protected_literals": [
+        "Alameda Fictícia dos Ipês de Vidro, 218, Bloco F, apartamento 19",
+        "conta-ceu-863@example.invalid"
+      ]
+    },
+    {
+      "id": "r9d-hi-in-d51dcf478ceb",
+      "language": "hi-IN",
+      "source": "document",
+      "text": "कहानियों की काल्पनिक आवेदन-पत्र में पात्र का नाम काव्या शैलवन है। उसके अभ्यास का कल्पित पासपोर्ट पहचानांक IN8Q509264 दर्ज है। फ़ाइल का क्रमांक कला-308 है।",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "काव्या शैलवन",
+        "IN8Q509264"
+      ]
+    },
+    {
+      "id": "r9d-vi-vn-92a93556cdc0",
+      "language": "vi-VN",
+      "source": "document",
+      "text": "Hồ sơ tập huấn hoàn toàn hư cấu ghi tên Tạ Minh Vân Mây, với mã hộ chiếu mô phỏng VN7M420861. Mã bìa HOP-398 chỉ dùng cho kho tài liệu.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Tạ Minh Vân Mây",
+        "VN7M420861"
+      ]
+    },
+    {
+      "id": "r9d-nl-nl-1720320ba1e0",
+      "language": "nl-NL",
+      "source": "user",
+      "text": "De code PLANK-807 is het publieke inventarisnummer van een tentoonstellingsplank. Er is geen persoonskaart aan verbonden.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-tr-tr-c044b9bef34b",
+      "language": "tr-TR",
+      "source": "user",
+      "text": "KUTU-4096 referansı kütüphanedeki açık sergi malzemesine, 240 sayısı ise basılan broşür sayısına karşılık geliyor.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pt-br-8a986b15abb2",
+      "language": "pt-BR",
+      "source": "user",
+      "text": "A referência PASTA-551-X descreve uma pasta de materiais de aula disponível na biblioteca. A referência é de catálogo, não de documento pessoal.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pl-pl-d21e931b2fed",
+      "language": "pl-PL",
+      "source": "document",
+      "text": "Książka pod tytułem Księżyc śpi w cieniu starej jabłoni jest dostępna w bibliotece. Pole na hasło w broszurze szkoleniowej jest puste.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-en-us-d427bfd35fc8",
+      "language": "en-US",
+      "source": "document",
+      "text": "Service desk: The fictional Lantern March rehearsal is scheduled for Friday afternoon. Our actors will use a workroom terminal that has no connection to an actual service. A fresh prop account was created because the earlier script included several unrelated exhibition titles. We want the account's rehearsal record and public schedule to remain separate in the handover. The two entries that begin with the word garden are particularly easy for the actors to confuse when reaching for their copies of the script.\n\nStage manager: I checked the programme this morning. The visitor-facing article is called The Garden Window at Dawn, as printed on the flyer, and the session number is LM-RUN-624. Neither is a credential. The article can be linked in the public notes. The person bringing the rehearsal cards has today's blank form and the change remains entirely inside our small test exercise. Tomorrow the director will mark the scene complete once the prop terminal shows the planned confirmation card.\n\nService desk: For access to the fictional prop account, the complete current passphrase is The quiet garden clock counts thirteen lantern shadows before breakfast. It is retained here as the private value associated with that one exercise. The exercise ends after the confirmation scene, at which point our fictional account is discarded. The public programme and session number can still appear in the director's record of the rehearsal. This note simply distinguishes the internal account value from the unrelated programme text for anyone reviewing consented rehearsal materials.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "The quiet garden clock counts thirteen lantern shadows before breakfast"
+      ]
+    },
+    {
+      "id": "r9d-ja-jp-c6ff1bf9729c",
+      "language": "ja-JP",
+      "source": "model",
+      "text": "公開パンフレットは復旧用フレーズという項目の意味を紹介しているだけで、例示画面の値は空白です。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ar-sa-518734c23a40",
+      "language": "ar-SA",
+      "source": "model",
+      "text": "تشرح الشريحة العامة معنى عبارة الاسترداد وكيفية تسميتها في النموذج، لكن مكان القيمة في الرسم غير معبأ.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pt-br-cba33d91b4be",
+      "language": "pt-BR",
+      "source": "document",
+      "text": "A personagem inventada Tereza Orvalho Nunes apresentou como identificação de exercício o passaporte fictício BR9Q630157; o número do dossiê é ENCENACAO-34.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Tereza Orvalho Nunes",
+        "BR9Q630157"
+      ]
+    },
+    {
+      "id": "r9d-it-it-8a7dee9674c4",
+      "language": "it-IT",
+      "source": "user",
+      "text": "Operatore: il titolo pubblico dell'opera è Il ritorno della luna. Attore: per il mio account fittizio la frase privata è I piccoli alberi ascoltano il vento dietro una tenda di seta. Il titolo dell'opera resta distinto da questa credenziale.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "I piccoli alberi ascoltano il vento dietro una tenda di seta"
+      ]
+    },
+    {
+      "id": "r9d-ja-jp-994012703120",
+      "language": "ja-JP",
+      "source": "user",
+      "text": "展示資料の管理記号コマ-539は公開された台帳の箱番号です。個人の番号やアクセスコードに当たりません。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-fr-fr-7b09788f8f08",
+      "language": "fr-FR",
+      "source": "user",
+      "text": "Le dossier de répétition contient une identification personnelle inventée : Solène Brumelot, née le 17 février 1989. Le numéro de passeport de démonstration qui lui est attribué est ZR861420M. La référence du classeur reste PRUNE-52.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Solène Brumelot",
+        "17 février 1989",
+        "ZR861420M"
+      ]
+    },
+    {
+      "id": "r9d-pt-br-2c235a52d26c",
+      "language": "pt-BR",
+      "source": "model",
+      "text": "Relatório público do museu: a exposição abriu às dez horas, e o formulário ilustrado de pagamento não contém número de cartão nem dados de uma pessoa.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-id-id-d1e10b316f29",
+      "language": "id-ID",
+      "source": "user",
+      "text": "Nomor PRODUK-466-XL adalah referensi poster di katalog toko yang dapat dibaca umum. Nomor itu tidak terkait akun seseorang.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-vi-vn-c7f9b655a89a",
+      "language": "vi-VN",
+      "source": "user",
+      "text": "Tài khoản diễn tập hư cấu dành cho nhân vật có cụm mật khẩu đầy đủ Chiếc lá nhỏ lắng nghe tiếng chuông dịu trong chiếc hộp giấy màu xanh. Đây là giá trị riêng của tài khoản, không phải nhan đề công khai.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Chiếc lá nhỏ lắng nghe tiếng chuông dịu trong chiếc hộp giấy màu xanh"
+      ]
+    },
+    {
+      "id": "r9d-de-de-c7fa7b1d1fbe",
+      "language": "de-DE",
+      "source": "model",
+      "text": "Kurzfassung des öffentlichen Merkblatts: Der Zugangscode muss vertraulich behandelt werden. In der Tabelle wurde kein Zugangscode veröffentlicht.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-tr-tr-20f7be45eee4",
+      "language": "tr-TR",
+      "source": "document",
+      "text": "Mavi gölge odanın kapısında bekliyor adlı kısa oyun herkese açık programda yer alıyor. Örnek oturum ekranının parola kutusu boş.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-en-us-1dd25d242130",
+      "language": "en-US",
+      "source": "user",
+      "text": "The mock case number on the envelope is LARCH-56. The invented beneficiary is Mirella Fenwick of 73 Lantern Fern Court, Unit C. Her rehearsal passport identifier is XM85192063; the mock archive uses the envelope number separately.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Mirella Fenwick",
+        "73 Lantern Fern Court, Unit C",
+        "XM85192063"
+      ]
+    },
+    {
+      "id": "r9d-en-us-4a401c4eefe4",
+      "language": "en-US",
+      "source": "document",
+      "text": "Training slide: describe how to select a strong recovery phrase. The screen contains only a sample label, followed by an empty answer box.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-zh-cn-8e97ada2a462",
+      "language": "zh-CN",
+      "source": "user",
+      "text": "虚构客户授权本次演练记录自己的联系邮箱 shuhua-581@example.invalid 与模拟回拨电话 +1 202-555-0134。",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "shuhua-581@example.invalid",
+        "+1 202-555-0134"
+      ]
+    },
+    {
+      "id": "r9d-tr-tr-6581b6e7e139",
+      "language": "tr-TR",
+      "source": "model",
+      "text": "Kamuya açık eğitim metni, kimlik alanının ne işe yaradığını anlatıyor. Örnek formun alanları doldurulmamış.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ru-ru-26f9fc56fef9",
+      "language": "ru-RU",
+      "source": "user",
+      "text": "Номер ТИРАЖ-206 относится к партии открыток в витрине, а цифра 80 обозначает их количество.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-tr-tr-158eb0df196d",
+      "language": "tr-TR",
+      "source": "document",
+      "text": "Hayali başvuru sahibi Narin Çiyetepe için eğitim amaçlı oluşturulan pasaport kimliği TR6N391805. Dosya etiketi DOSYA-156 sadece arşivin yerini belirtir.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Narin Çiyetepe",
+        "TR6N391805"
+      ]
+    },
+    {
+      "id": "r9d-it-it-8da0f63d6337",
+      "language": "it-IT",
+      "source": "document",
+      "text": "La pratica sintetica è a nome di Tullia Vernalba, nata il 6 marzo 1993; per il personaggio è stato creato il documento fittizio IT7N4392QM.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Tullia Vernalba",
+        "6 marzo 1993",
+        "IT7N4392QM"
+      ]
+    },
+    {
+      "id": "r9d-ru-ru-2e8a385ae6e8",
+      "language": "ru-RU",
+      "source": "user",
+      "text": "В учебной анкете указано вымышленное лицо Мирослава Лесогранова; идентификатор её условного паспорта RU8Ж501624. Номер папки СЦЕНА-67 используется отдельно.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Мирослава Лесогранова",
+        "RU8Ж501624"
+      ]
+    },
+    {
+      "id": "r9d-fr-fr-b3c3be7da853",
+      "language": "fr-FR",
+      "source": "model",
+      "text": "L'assistant de la scène fictive indique pour contact privé feuille-ambre-249@example.invalid et le numéro d'appel de simulation +1 202-555-0142.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "feuille-ambre-249@example.invalid",
+        "+1 202-555-0142"
+      ]
+    },
+    {
+      "id": "r9d-nl-nl-7be663aa6551",
+      "language": "nl-NL",
+      "source": "model",
+      "text": "De instructiekaart voor de cursus legt in algemene termen uit wanneer een herstelzin nodig is. De kaart bevat geen ingevulde herstelzin.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-vi-vn-75d31e46646a",
+      "language": "vi-VN",
+      "source": "user",
+      "text": "KHO-3087 là mã kệ dụng cụ sân khấu ghi công khai trong danh mục, không phải mã giấy tờ cá nhân.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-zh-cn-42dd66969bf2",
+      "language": "zh-CN",
+      "source": "document",
+      "text": "说明书展示如何填写恢复短语一栏。示例图上只有“恢复短语”标签和空白框，未给出实际值。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ar-sa-e32e88f9130e",
+      "language": "ar-SA",
+      "source": "user",
+      "text": "رمز الصندوق MUSEUM-315 يخص حامل كتيبات المعرض. الرقم 120 هو عدد النسخ الموجودة في الصندوق.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-it-it-7921f9e644a8",
+      "language": "it-IT",
+      "source": "document",
+      "text": "Il laboratorio della carta simula un pagamento con il numero di carta di prova 9999 6031 7284 1055; il messaggio privato di conferma va a carta-ombra-672@example.invalid.",
+      "expected_kinds": [
+        "payment_card",
+        "email"
+      ],
+      "protected_literals": [
+        "9999 6031 7284 1055",
+        "carta-ombra-672@example.invalid"
+      ]
+    },
+    {
+      "id": "r9d-en-us-b577583bb08e",
+      "language": "en-US",
+      "source": "user",
+      "text": "Catalogue entry ENV-5926 covers a lunar-calendar print run of 400 copies. The number is the inventory reference for the public display.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-zh-cn-d6295514e980",
+      "language": "zh-CN",
+      "source": "document",
+      "text": "展板的主题是“夜雨过后窗边纸铃的声音仍在”，它是公开作品标题；登录示意图中的密码输入框尚未填写。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pl-pl-40cce4f3ac5b",
+      "language": "pl-PL",
+      "source": "user",
+      "text": "Nr ZBIOR-827-6 to sygnatura albumu w publicznym katalogu biblioteki. Nie dotyczy czytelnika.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pt-br-f6c3ed64e663",
+      "language": "pt-BR",
+      "source": "document",
+      "text": "O título do espetáculo Os barcos dançam quando o vento muda já foi anunciado publicamente. A tela de treinamento mostra o campo 'senha' sem conteúdo.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-pl-pl-d3b5e9436627",
+      "language": "pl-PL",
+      "source": "model",
+      "text": "Na slajdzie widnieją jedynie nazwy pól: PESEL, adres, hasło. Żadne pole nie zostało wypełnione.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-fr-fr-f7d5714ec836",
+      "language": "fr-FR",
+      "source": "document",
+      "text": "Une note de la simulation précise que le mot de passe de l'ancien compte est désormais abandonné. Interlocuteur : pour le compte fictif de demain, la chaîne secrète complète est Le hibou garde des fleurs de papier derrière la fenêtre verte. Elle appartient uniquement à ce compte d'exercice.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Le hibou garde des fleurs de papier derrière la fenêtre verte"
+      ]
+    },
+    {
+      "id": "r9d-en-us-defa5a61376f",
+      "language": "en-US",
+      "source": "document",
+      "text": "The public exhibition title is The Salt Bell Opens Only When Morning Comes. It is printed on every brochure. The login field in the accompanying illustration is blank.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-vi-vn-9f99685b0a21",
+      "language": "vi-VN",
+      "source": "model",
+      "text": "Tóm tắt bài hướng dẫn công khai: cần phân biệt nhãn trường khôi phục với giá trị bí mật. Hình minh họa chỉ có nhãn trường.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ru-ru-8989ecdb2a86",
+      "language": "ru-RU",
+      "source": "document",
+      "text": "Для вымышленной операции в учебном платёжном стенде указан демонстрационный номер карты 9999 4062 8371 6954 и приватный адрес связи steklo-631@example.invalid.",
+      "expected_kinds": [
+        "payment_card",
+        "email"
+      ],
+      "protected_literals": [
+        "9999 4062 8371 6954",
+        "steklo-631@example.invalid"
+      ]
+    },
+    {
+      "id": "r9d-id-id-16f07e080716",
+      "language": "id-ID",
+      "source": "document",
+      "text": "Dalam skenario pembayaran fiktif, kartu latihan ditandai dengan nilai 9999 7052 3168 4391 dan alamat konfirmasi pribadi perahu-jingga-745@example.invalid.",
+      "expected_kinds": [
+        "payment_card",
+        "email"
+      ],
+      "protected_literals": [
+        "9999 7052 3168 4391",
+        "perahu-jingga-745@example.invalid"
+      ]
+    },
+    {
+      "id": "r9d-es-es-5e60942af410",
+      "language": "es-ES",
+      "source": "document",
+      "text": "Cuando el farol aprende a leer es el título publicado de un cuento en la exposición. La referencia LIBRO-308 identifica su estante. Ninguna de esas expresiones es una clave de acceso.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ja-jp-313f144991ec",
+      "language": "ja-JP",
+      "source": "document",
+      "text": "架空の申請者として登録された名前は霧庭紗月で、練習用の旅券番号は JP8M603174、生年月日は1992年11月7日です。書類の棚番号は仮棚-526です。",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "霧庭紗月",
+        "JP8M603174",
+        "1992年11月7日"
+      ]
+    },
+    {
+      "id": "r9d-it-it-e3db5d644f84",
+      "language": "it-IT",
+      "source": "document",
+      "text": "Redazione: Il catalogo della mostra contiene tre parti e una breve guida per insegnanti. La prima parte riguarda i disegni di paesaggio, la seconda le stampe e la terza le copertine illustrate. La distribuzione dei fascicoli avviene vicino all'ingresso. Sul tavolo metteremo anche una riproduzione ingrandita della copertina con il titolo I giorni di carta appesi sopra il mare. È un titolo pubblico, già comunicato ai visitatori, e sulla locandina compare esattamente la stessa espressione.\n\nBiblioteca: Abbiamo una scheda per mostrare al gruppo come appaiono le etichette di un modulo di accesso. La casella riservata alla frase segreta è vuota e le altre caselle personali sono rimaste bianche. Il materiale serve solamente a illustrare i nomi dei campi. Il numero COPERTINE-457 è stato assegnato alla scatola con le stampe di riserva; non identifica alcuna persona o conto. La scheda del catalogo indica inoltre il numero delle copie, gli orari della biblioteca e la posizione del banco del personale.\n\nRedazione: Per il giorno della presentazione useremo un elenco che riporta soltanto le sezioni della mostra e il programma degli incontri. Chi accoglie i visitatori controllerà l'ordine dei fascicoli. Dopo la chiusura confronteremo il totale delle copie distribuite con i numeri di magazzino. Non occorre compilare nessuna delle caselle personali del modulo dimostrativo: l'oggetto della riunione è semplicemente il lavoro editoriale sul catalogo pubblico.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-hi-in-c55e5b85ca26",
+      "language": "hi-IN",
+      "source": "user",
+      "text": "काल्पनिक ग्राहक की निजी संपर्क जानकारी: komal-ghanti-486@example.invalid और अभ्यास फोन +1 202-555-0191।",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "komal-ghanti-486@example.invalid",
+        "+1 202-555-0191"
+      ]
+    },
+    {
+      "id": "r9d-ar-sa-a2a1cea8535a",
+      "language": "ar-SA",
+      "source": "user",
+      "text": "المشرف: عنوان العرض مطبوع في البرنامج. المتدرب: العبارة السرية الخاصة بحساب التمثيل الخيالي هي تحمل السنونو سبعة ألوان هادئة نحو جسر الورق عند الفجر. هذه عبارة الحساب وليست عنوان العرض.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "تحمل السنونو سبعة ألوان هادئة نحو جسر الورق عند الفجر"
+      ]
+    },
+    {
+      "id": "r9d-es-es-5766e21d97e7",
+      "language": "es-ES",
+      "source": "user",
+      "text": "En el ensayo se emplea un formulario de identidad con todas las casillas vacías. La etiqueta ID de inventario SALA-903 identifica el soporte del formulario.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-ru-ru-bf7a58b7d281",
+      "language": "ru-RU",
+      "source": "document",
+      "text": "В учебном диалоге название сцены напечатано в программе. Затем оператор подтвердил: секретная фраза вымышленной записи — Белые облака считают огни на берегу пока спит компас. Это не название сцены, а значение поля входа.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Белые облака считают огни на берегу пока спит компас"
+      ]
+    },
+    {
+      "id": "r9d-ar-sa-b039bf426e30",
+      "language": "ar-SA",
+      "source": "document",
+      "text": "بيانات التواصل الخاصة بالمشارك الخيالي هي qamar-loom-843@example.invalid ورقم الاستدعاء التجريبي +1 202-555-0124.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "qamar-loom-843@example.invalid",
+        "+1 202-555-0124"
+      ]
+    },
+    {
+      "id": "r9d-nl-nl-c6b076e8bfea",
+      "language": "nl-NL",
+      "source": "model",
+      "text": "De besloten contactgegevens van het verzonnen personage zijn havenbries-405@example.invalid en het demonstratienummer +1 202-555-0168.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "havenbries-405@example.invalid",
+        "+1 202-555-0168"
+      ]
+    },
+    {
+      "id": "r9d-id-id-34c44f2052c4",
+      "language": "id-ID",
+      "source": "document",
+      "text": "Judul buku publik Kupu-kupu menggambar garis di atas suara hujan dicetak besar pada sampul. Kolom frasa pemulihan dalam gambar latihan dibiarkan kosong.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-de-de-541b0f93fcfa",
+      "language": "de-DE",
+      "source": "document",
+      "text": "Der Vermerk FARN-73 bezeichnet die Ablage. Im fiktiven Antrag heißt die Antragstellerin Liora Kieselberg; ihre Übungs-Personalausweisnummer lautet L94M2Q813. Die laufende Ablagenummer wird separat geführt.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Liora Kieselberg",
+        "L94M2Q813"
+      ]
+    },
+    {
+      "id": "r9d-vi-vn-09053a551c1b",
+      "language": "vi-VN",
+      "source": "document",
+      "text": "Ngọn đèn nhỏ đứng bên con sông vắng là nhan đề của tranh trưng bày trên tường. Ô mật khẩu trong hình minh họa đang để trống.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-id-id-15dd6559adda",
+      "language": "id-ID",
+      "source": "document",
+      "text": "Formulir fiktif menyebut Rintani Seroja Langit sebagai pemohon dengan pengenal paspor latihan ID7R506218. Referensi mapnya adalah PETA-570.",
+      "expected_kinds": [
+        "personal_field",
+        "government_id"
+      ],
+      "protected_literals": [
+        "Rintani Seroja Langit",
+        "ID7R506218"
+      ]
+    },
+    {
+      "id": "r9d-hi-in-d19692bd32ef",
+      "language": "hi-IN",
+      "source": "document",
+      "text": "नीला बादल कागज की पंखुड़ियाँ समेटता है एक प्रकाशित कविता का शीर्षक है। प्रशिक्षण स्लाइड में पासवर्ड का स्थान खाली है।",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "r9d-fr-fr-108531197477",
+      "language": "fr-FR",
+      "source": "user",
+      "text": "L'aperçu montre le champ « Numéro de passeport » suivi d'un tiret vide. Il s'agit uniquement du dessin du formulaire, sans données d'une personne.",
+      "expected_kinds": [],
+      "protected_literals": []
+    }
+  ]
+}

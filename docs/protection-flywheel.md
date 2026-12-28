@@ -172,3 +172,19 @@ All paths below use `/api/v1`. Request and response schemas, required fields and
 ## 中文操作说明
 
 工作台反馈区提供录入独立标注、人工审核、冻结样本、评估、版本对比和撤销流程。先用开发集修复漏判与误报，再冻结实现，使用新的独立留出集进行验收。已用于调优的留出集应作为下一轮回归样本。真实授权样本需要独立加密密钥、明确保存许可和最长 90 天的有效期。发布时依据实际的召回率、精确率、覆盖率和标注值泄露结果，保留不通过的验证和剩余问题。
+
+## Round nine evaluation workspace / 第九轮评估工作区
+
+The round-eight inventory was verified before starting the next workspace. The archive `dist/flywheel/archive-1.5-round8/flywheel-round8.zip` contains the 105 individually verified evidence files and the original manifest. Every archive member was independently checked after packaging. Archive SHA-256 is `13b819379a42c2fa3be337df5993b5b2022cb5b69381afae1a15fe65c423cc3d`. The original round-eight workspace and the earlier through-round-seven archive remain intact. The new `dist/flywheel/round9/registry-feedback.sqlite3` was created with SQLite backup of the integrity-checked previous registry, bringing forward 192 synthetic cases, four snapshots and four retained production reports. New samples must pass both prior-archive fingerprint screening and the current registry's duplicate check.
+
+第九轮开始前核对上一轮的全部 105 项证据，连同原清单归档至 `dist/flywheel/archive-1.5-round8/flywheel-round8.zip`，逐项复验归档成员。归档 SHA-256 为 `13b819379a42c2fa3be337df5993b5b2022cb5b69381afae1a15fe65c423cc3d`。第八轮原工作区及此前截至第七轮的归档均完整保留。使用 SQLite 备份创建 `dist/flywheel/round9/registry-feedback.sqlite3`，继承 192 项历史合成案例、4 个冻结快照和 4 份实际部署报告。新增样本须通过历史归档文本指纹筛查和当前注册库重复检查。
+
+Separate authorship and frozen partitions support this round's focus on long natural-language credentials, identity information, and context coverage. The development and independent sets each contain 96 fictional cases across 16 locales, with 48 sensitive and 48 clean cases per set. The development set contains 87 exact literal annotations, the independent set 92. Each includes ten long multi-turn records. Their independently authored synthetic labels and their exact normalized duplicate checks do not constitute a representative real-world benchmark.
+
+本轮独立创作并封存开发集和留出集，重点覆盖长自然语言凭据、身份信息和上下文识别。每套包含 96 项合成案例，16 个 locale，各含 48 项敏感与 48 项正常样本。开发集包含 87 项原文字面标注，独立集 92 项，各含 10 项长跨轮记录。两套案例均完成精确原文和规范化重复检查，合成标签仍需要更广泛的真实环境评估。
+
+After the frozen independent evaluation, the active register contains 384 approved cases, eight immutable snapshots, and eight retained production-policy reports. All four new evaluations of the existing rules and pinned Horizon policy reproduced successfully. SQLite integrity checking passed, the earlier registry fingerprint comparison found zero matches for the new corpus, and the new 96 independent cases record their first holdout exposure. In total, the active holdout partition has 192 exposed cases. The joint research freeze and its verified development evidence are linked by the recorded pre-access SHA-256 `f37f331ce4b67e2dcb513e0881b9aeec8afbbe3687ff5f2f6956c561d70598f2`.
+
+共同配置冻结后完成独立评估，当前注册库共 384 项已批准案例、8 个不可变快照、8 份生产策略报告。新增的规则与固定 Horizon 策略四份报告均复验通过，SQLite 完整性检查通过，历史规范化重复为零。新增 96 项独立案例记录首次留出暴露，当前留出分区累计暴露 192 项。首次访问前记录的共同研究冻结 SHA-256 为 `f37f331ce4b67e2dcb513e0881b9aeec8afbbe3687ff5f2f6956c561d70598f2`。
+
+The actual local Chrome workbench and HTTP feedback status endpoint agreed on all eight snapshot/report counts and the two 192-case partition totals, including 192 exposed holdout records. The simplified-Chinese screen and browser check are retained as `round9-feedback-ui.png` and `round9-feedback-ui.json` in the local workspace. 实际 Chrome 工作台与 HTTP 反馈状态接口核对一致，中文留出集界面及浏览器验证记录已保存于上述本地文件，无 JavaScript 异常。
