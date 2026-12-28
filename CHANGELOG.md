@@ -5,6 +5,10 @@ All notable changes to FORGEDAN will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Architecture proposal — FORGEDAN 2.0
+
+- Published the bilingual modular-monolith platform design, official competitive and engineering research, and a synthetic SQLite feasibility experiment for scoped events, atomic job persistence, worker leases, recovery and exact CI evidence linkage. Production 2.0 implementation remains a staged plan.
+
 ## [Unreleased] — Protection workbench 1.5
 
 ### Changed

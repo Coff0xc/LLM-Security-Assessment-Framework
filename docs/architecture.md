@@ -4,6 +4,8 @@
 
 FORGEDAN Protection Workbench 1.5 brings AI interaction protection, task evidence review and software release quality into one locally deployable workspace. It makes explicit decisions at the boundaries where applications share information, use memory, make claims, recover interrupted tasks and deliver results.
 
+See the separately proposed [FORGEDAN 2.0 architecture](architecture-2.0.md) for the staged event, orchestration, inference and evidence platform. This document describes the implemented workbench.
+
 ## 1. System architecture
 
 ```mermaid

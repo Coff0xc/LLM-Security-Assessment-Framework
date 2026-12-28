@@ -2,7 +2,7 @@
 
 **保护敏感信息，验证 AI 辅助任务的真实结果。**
 
-[English](README.md) · [产品架构](docs/architecture.zh-CN.md) · [使用文档](#使用文档)
+[English](README.md) · [产品架构](docs/architecture.zh-CN.md) · [2.0 架构设计](docs/architecture-2.0.zh-CN.md) · [使用文档](#使用文档)
 
 [![开源协议](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/workflows/ci.yml/badge.svg)](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/workflows/ci.yml)

@@ -2,7 +2,7 @@
 
 **Protect sensitive data and verify AI-assisted work.**
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Documentation](#documentation)
+[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [2.0 Architecture Design](docs/architecture-2.0.md) · [Documentation](#documentation)
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/workflows/ci.yml/badge.svg)](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/workflows/ci.yml)

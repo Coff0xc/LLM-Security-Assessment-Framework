@@ -1,0 +1,151 @@
+{
+  "experiment": "forgedan-2.0-sqlite-platform-feasibility",
+  "production_implementation": false,
+  "synthetic_only": true,
+  "executed_at": "2026-12-28T19:46:03.568516+00:00",
+  "python": "3.12.10",
+  "sqlite": "3.49.1",
+  "cases": [
+    {
+      "id": "project_source_isolation",
+      "status": "pass",
+      "observations": {
+        "cross_scope_foreign_key_rejections": 4,
+        "source_binding_rejection": true,
+        "scoped_reads_isolated": true,
+        "distinct_source_events": 3,
+        "row_counts": {
+          "events": 3,
+          "jobs": 3,
+          "conflicts": 0,
+          "results": 0
+        }
+      },
+      "elapsed_ms": 79.641
+    },
+    {
+      "id": "event_digest_idempotency_conflict",
+      "status": "pass",
+      "observations": {
+        "outcomes": [
+          "accepted",
+          "duplicate",
+          "conflict"
+        ],
+        "original_digest_retained": true,
+        "row_counts": {
+          "events": 1,
+          "jobs": 1,
+          "conflicts": 1,
+          "results": 0
+        }
+      },
+      "elapsed_ms": 64.331
+    },
+    {
+      "id": "event_job_atomic_rollback",
+      "status": "pass",
+      "observations": {
+        "faults": [
+          {
+            "fault": "after_event",
+            "rolled_back": true,
+            "events": 0,
+            "jobs": 0,
+            "conflicts": 0,
+            "results": 0
+          },
+          {
+            "fault": "after_job",
+            "rolled_back": true,
+            "events": 0,
+            "jobs": 0,
+            "conflicts": 0,
+            "results": 0
+          }
+        ],
+        "retry": {
+          "events": 1,
+          "jobs": 1,
+          "conflicts": 0,
+          "results": 0
+        }
+      },
+      "elapsed_ms": 48.186
+    },
+    {
+      "id": "concurrent_worker_claim",
+      "status": "pass",
+      "observations": {
+        "worker_processes": 2,
+        "valid_leases": 1,
+        "observed_attempt": 1,
+        "committed_results": 1,
+        "final_state": "completed"
+      },
+      "elapsed_ms": 264.293
+    },
+    {
+      "id": "restart_lease_epoch_fencing",
+      "status": "pass",
+      "observations": {
+        "lease_epochs": [
+          1,
+          2
+        ],
+        "attempts": [
+          1,
+          2
+        ],
+        "old_result_rejected": true,
+        "duplicate_completion_rejected": true,
+        "worker_process_reopen": true,
+        "committed_results": 1
+      },
+      "elapsed_ms": 640.511
+    },
+    {
+      "id": "revoked_source_rejects_publication",
+      "status": "pass",
+      "observations": {
+        "revoked_active_job_rejected": true,
+        "revoked_queued_job_unclaimable": true,
+        "reauthorization_did_not_revive_old_revision": true,
+        "fresh_authorized_result_count": 1
+      },
+      "elapsed_ms": 104.492
+    },
+    {
+      "id": "ci_exact_sha_attempt_binding",
+      "status": "pass",
+      "observations": {
+        "actual_verdicts": {
+          "exact_success": "supported",
+          "exact_failure": "failed",
+          "wrong_sha": "insufficient",
+          "wrong_attempt": "insufficient",
+          "wrong_run": "insufficient",
+          "incomplete_scope": "insufficient",
+          "pending": "insufficient",
+          "other_project": "insufficient",
+          "other_source": "insufficient",
+          "other_repository": "insufficient"
+        },
+        "evidence_rows": 6,
+        "cross_scope_fk_rejection": true
+      },
+      "elapsed_ms": 54.237
+    }
+  ],
+  "limitations": [
+    "Synthetic metadata only; no external calls or arbitrary job execution.",
+    "Composite foreign keys enforce relational scope, not row-level SELECT authorization; reads use explicitly scoped queries.",
+    "Worker subprocesses and real concurrent connections are exercised, with a controlled logical clock for lease expiry.",
+    "Rollback and process reopen are exercised; this is not a physical power-loss, load, or production security test.",
+    "Source revocation and exact CI identity checks are fixture-only; no GitHub service, credential, model or production database is accessed."
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0
+  }
+}
