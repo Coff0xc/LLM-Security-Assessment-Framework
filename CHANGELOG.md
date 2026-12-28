@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Python SDK saves initial service policy revision zero and verifies the normalized returned policy and required semantic coverage.
 - Task recovery now requires field-and-scope-specific readback from every declared relevant memory store for revoked, expired or session-inapplicable memory. The existing UI, API and SDK expose coverage counts and unknown status where evidence is incomplete.
 - Expanded contextual identity-number, authentication-code and private-field recognition and improved sensitive span boundaries in the shared content collector.
+- Explicit model verification rehashes pinned assets even when a filesystem reports unchanged metadata; serving retains its verified-byte loading and cached state checks. The corrected backend requires a newly calculated runtime pin.
 
 ## Protection workbench 1.4
 

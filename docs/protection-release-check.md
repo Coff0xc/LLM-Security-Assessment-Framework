@@ -1,5 +1,19 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 第七轮模型完整性修复 · 2026-12-28
+
+第二批开发提交 `d7e22ef` 的远端常规 CI、Linux/macOS 安装包、SDK 和 Docker 检查通过。Windows 安装版暴露一个模型验证缓存问题，同尺寸文件改写时其文件签名可能保持相同。显式验证现重新计算模型资产完整 SHA-256，并有同文件签名及变化文件状态的确定性回归测试。旧候选的实际失败记录仍见 [Protection 工作流](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52223685753/job/161495258396)。
+
+修复使本机后端指纹由 `546913516d0ee9f9990f0c2c21aca79b1bf9a6bad9e00c82afe0c7e84fa29bef` 更新为 `5f13f70b5c72dc48ec68dbe5a9829cace3145079be6efba07ac7cc0cb08b627d`。模型文件 SHA-256 及内容识别器保持原样。在原注册表备份中创建四套新指纹的混合快照，复评 192、128、72、60 项样本，案例判定、类别和泄漏计数全部一致，报告复验匹配。在新指纹下，60 项独立数据集的跨度结果亦完全匹配修复前评测。发布质量门禁继续失败。
+
+最终注册表共 998 项获批准样本、17 个冻结快照、66 份报告，数据库完整性检查通过。新归档 `dist/flywheel/round7-integrity-fix/` 的数据库 SHA-256 为 `ecbe2ee9094a526a8885b672d682df03b8bc7b0d1c7fe06d821ebbd2e7f4220a`，包含更新后候选的冻结源码、模型指纹及完整评测复验结果。原第七轮归档保持原始策略和报告。
+
+完整语义检测针对性测试 22 项通过，既有 CI 范围的 582 项 Python 测试（含实际模型）及 7 项跨度检查全部通过。此前第七轮的 15 项 TypeScript 测试、九语言 UI 验证和 SDK 分发包继续适用，SDK 文件未改动。
+
+修复后的 `dist/flywheel/round7-integrity-fix/forgedan-1.2.0-py3-none-any.whl` 已在独立目录安装，全部 35 个冻结工作台文件及 63 个 API 路径核对通过。真实本地 ONNX 检查使用新指纹返回脱敏结果，使用旧指纹返回 hold。新 wheel SHA-256 为 `0a581c20de7af9e0270ce0389b7a006d94e8c6621b37418a151528ea365cd5fb`。该安装包取代第七轮的本地候选安装包，工作台版本仍为 1.5.0。
+
+English summary. A remote Windows installed-wheel check revealed that an explicit model verification could reuse stale integrity metadata. It now rehashes the full bundle. The model bytes and detection implementation remain the same, four newly pinned hybrid snapshots reproduce their prior outcomes, and the previous reports remain valid for their original backend policy. The independent quality gate remains failed.
+
 ## 1.5 后续开发 · 第七轮 · 2026-12-28
 
 本轮继续修复自然语言凭据、完整敏感跨度和公共地点误报，使用相同的固定语义模型。现有 API 与九语言界面保持兼容。

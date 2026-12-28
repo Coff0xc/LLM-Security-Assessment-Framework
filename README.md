@@ -130,7 +130,7 @@ For the optional local multilingual recognition model, follow the [model install
 
 ## Quality and limitations
 
-The latest documented development validation of workbench 1.5.0 includes 581 Python tests, seven span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The local evaluation registry contains 998 approved synthetic cases, 13 fixed evaluation datasets and 62 retained evaluation reports.
+The latest documented development validation of workbench 1.5.0 includes 582 Python tests, seven span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The local evaluation registry contains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 retained evaluation reports, including separate snapshots for a corrected model integrity backend pin.
 
 **The latest independent content-protection evaluation does not meet the release requirements.** On 60 previously unseen synthetic cases across 15 locales, mixed rule and model detection measured:
 

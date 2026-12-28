@@ -24,12 +24,15 @@ def tiny_bundle(tmp_path, monkeypatch):
     semantic._verified.cache_clear()
 
 
-def test_verify_pins_exact_bundle_and_detects_changed_bytes(tiny_bundle):
+def test_verify_pins_exact_bundle_and_detects_changed_bytes(tiny_bundle, monkeypatch):
     root = str(tiny_bundle.parent)
     assert semantic.verify_model(root) == semantic.MODEL_SHA256
     with pytest.raises(ValueError, match="Unsupported semantic model fingerprint"):
         semantic.verify_model(root, "0" * 64)
-    # Equal-size mutations cannot survive the state and integrity checks.
+    # A filesystem can expose an identical signature for a same-size rewrite.
+    # An explicit verification must still read the current bytes.
+    location = semantic._location(root)
+    monkeypatch.setattr(semantic, "_location", lambda _: location)
     tiny_bundle.write_bytes(b"x" * tiny_bundle.stat().st_size)
     with pytest.raises(RuntimeError, match="integrity check failed"):
         semantic.verify_model(root)
@@ -50,6 +53,18 @@ def test_backend_fingerprint_includes_runtime(tiny_bundle, monkeypatch):
     assert first == semantic.backend_fingerprint(root)
     runtime[1].__version__ = "updated"
     assert semantic.backend_fingerprint(root) != first
+
+
+def test_backend_fingerprint_rechecks_changed_file_state(tiny_bundle, monkeypatch):
+    runtime = [SimpleNamespace(__version__=str(i)) for i in range(3)]
+    monkeypatch.setattr(semantic, "_runtime", lambda: runtime)
+    root = str(tiny_bundle.parent)
+    semantic.backend_fingerprint(root)
+    stat = tiny_bundle.stat()
+    tiny_bundle.write_bytes(b"x" * stat.st_size)
+    os.utime(tiny_bundle, ns=(stat.st_atime_ns, stat.st_mtime_ns + 2_000_000_000))
+    with pytest.raises(RuntimeError, match="integrity check failed"):
+        semantic.backend_fingerprint(root)
 
 
 def test_offsets_preserve_unicode_and_reject_incomplete_coverage():

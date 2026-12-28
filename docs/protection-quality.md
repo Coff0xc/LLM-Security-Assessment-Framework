@@ -156,3 +156,9 @@ The hybrid candidate had 19 true positives, 11 false negatives and one clean fal
 All previous and new reports remain retained. Round seven evidence is in `dist/flywheel/round7-dev/`, including `candidate-freeze.json`, `cycle-summary.json`, `regressions-summary.json`, `independent-holdout-seal.json` and the registry backup. The independent corpus is sealed under SHA-256 `d4192f92f9f58bef70036b7e834df156974e10b0c6234055e121ef7c41f58409` and remains separate from the published regressions.
 
 第七轮对第六轮已曝光的 v7 回归集完善了自然语言凭据赋值、私人住址检测和公共地点误报判定。混合召回、精确率均达 100%，字面值泄漏为零；完整跨度检查仍发现 4 项部分覆盖、37 个未覆盖的放行字符。规则召回率为 88.89%，仍有 12 项字面值泄漏。既有 v2–v6 回归水平保持不变。随后在 15 种语言、60 项全新独立合成样本上，混合召回率为 63.33%、精确率为 95.00%，较同一数据基线减少一个总体误报，但另有一个新增误报。仍有 11 个敏感案例漏判、16 项字面值泄漏、417 个未覆盖的标注字符；凭据类 0/10、政府身份信息 3/6、个人信息 13/15。配对和完整跨度门禁均未通过，需进一步评估不同语义模型及新的上下文识别方法。
+
+### Model integrity correction
+
+The round-seven remote Windows installed-wheel test exposed that a same-size modification can have an unchanged file signature. Explicit model verification now hashes the complete bundle again. The runtime backend pin changed, while the checkpoint and content detector bytes remained identical. Four hybrid corpora (192, 128, 72 and 60 cases) were re-frozen on a copy of the registry using the new pin. Every case outcome, category result and literal disclosure count matched its original evaluation, and the reports replayed. A separate replay of the latest 60-case corpus also matched every span count, including 417 uncovered characters. This checks outcome equivalence across different policies; the original same-policy paired assessments remain archived and the release gate remains failed.
+
+远端 Windows 安装版测试发现同尺寸文件快速修改后可能具有相同文件签名。本轮补丁让显式模型验证重新核对全部资产字节。新后端指纹对应四个混合快照重新评测、复验匹配，所有案例判定、类别、泄漏计数和最新 60 项独立集的跨度数据均与修复前一致。历史报告仍使用原策略及模型后端归档。该修复不改变识别结果或发布结论。

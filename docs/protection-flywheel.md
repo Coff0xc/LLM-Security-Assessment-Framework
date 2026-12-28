@@ -40,6 +40,7 @@ Workbench 1.5 extended the actual registry through two additional cycles. Each u
 | 1.5 round five | 866 | 9 | 34 |
 | Subsequent round six | 938 | 11 | 47 |
 | Subsequent round seven | 998 | 13 | 62 |
+| Model integrity correction | 998 | 17 | 66 |
 
 The round-five registry has 426 development cases and 440 holdout cases, including previously exposed regression material. All 440 holdout exposures are recorded and all 866 cases are approved. No duplicate conflicts occurred during either addition. Nine final candidate registry reports and both archived baselines imported in round five were independently replayed and matched. The copied SQLite database passed integrity checking; the original workspace and round-four backup retained their evidence. Reports retain failed gates and prior implementation and evaluator fingerprints.
 
@@ -54,6 +55,10 @@ Round six continued from a SQLite backup of round five. It re-evaluated all nine
 Round seven backed up the sixth-round registry, repeated all eleven frozen snapshots and admitted 60 separately sealed synthetic holdout cases. It retained all prior reports and added eleven candidate evaluations, two further candidate evaluations and two imported baseline reports on the new rules and hybrid snapshots. All thirteen new candidate reports matched their replays, and the copied SQLite database passed integrity checking. The newest held-out corpus failed both the paired and span release gates. Evidence is retained in `dist/flywheel/round7-dev/`, including the cycle and regression summaries, SHA-256 seals, original reports and replay results. The registry is now at 998 of its 1,000 case limit, so the next independent collection needs a new versioned workspace that preserves this archive.
 
 第七轮从第六轮备份复评 11 个历史快照，新增 60 项独立合成样本和两个固定策略快照。最终有 998 个已批准样本、13 个快照、62 份报告。本轮 13 份候选报告复验匹配，数据库完整性检查通过，最新独立门禁仍失败。当前评估库已接近 1,000 项容量上限，下一轮须保留本期归档并使用新的版本化评估库。
+
+The subsequent model integrity correction reused the existing approved identities to freeze four hybrid snapshots under the corrected backend pin. It evaluated and replayed each one against the same labels. All case counts, observed categories, decisions and leakage counts matched the preceding evaluations, with a distinct policy digest. The previous registry and its paired reports remain archived separately. The new backup has 998 cases, 17 snapshots and 66 retained reports and passed its integrity check. Evidence is in `dist/flywheel/round7-integrity-fix/`.
+
+模型完整性修复后，复用已批准的样本标识创建四个新后端指纹对应的混合评估快照，各项案例判定、类别及泄漏计数与修复前完全一致，复验匹配。新旧策略摘要不同，历史配对报告及原注册表继续归档。当前备份共 998 个样本、17 个快照及 66 份报告，数据库完整性检查通过。
 
 ![Local seeded development registry](protection-feedback-seeded.png)
 

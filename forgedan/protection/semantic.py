@@ -150,12 +150,20 @@ def _verified(root, signature):
         raise RuntimeError("Semantic model files changed during verification.")
 
 
-def verify_model(model_dir: str, expected_sha256: str = MODEL_SHA256) -> str:
-    """Verify the known checkpoint and return its stable bundle fingerprint."""
+def _verify_checkpoint(model_dir, expected_sha256, *, recheck=False):
     _check_expected(expected_sha256)
     root, signature = _location(model_dir)
     with _LOCK:
+        if recheck:
+            # File metadata alone can miss a same-size rewrite, particularly
+            # when the filesystem exposes coarse modification timestamps.
+            _verified.cache_clear()
         _verified(root, signature)
+
+
+def verify_model(model_dir: str, expected_sha256: str = MODEL_SHA256) -> str:
+    """Recheck checkpoint bytes and return the stable bundle fingerprint."""
+    _verify_checkpoint(model_dir, expected_sha256, recheck=True)
     return MODEL_SHA256
 
 
@@ -174,7 +182,7 @@ def _runtime():
 
 def backend_fingerprint(model_dir: str, model_sha256: str = MODEL_SHA256) -> str:
     """Bind the verified checkpoint to this backend and its inference runtime."""
-    verify_model(model_dir, model_sha256)
+    _verify_checkpoint(model_dir, model_sha256)
     np, ort, tokenizers = _runtime()
     try:
         backend = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()

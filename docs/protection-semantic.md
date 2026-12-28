@@ -80,7 +80,11 @@ docker compose -f deploy/protection/compose.yml -f deploy/protection/compose.sem
 docker compose -f deploy/protection/compose.yml -f deploy/protection/compose.semantic.yml exec forgedan python -m forgedan.protection.semantic /model
 ```
 
-The runtime checks file hashes before first use and checks file state on subsequent requests. The inference session receives verified model bytes. Operators should make the model directory read-only for the serving account and recreate the runtime process after updating its deployment assets. The backend performs CPU inference with no network calls and keeps original text in process memory while it computes offsets. It produces only bounded spans for the common FORGEDAN detector to consume.
+The explicit `verify_model` operation rehashes the full bundle every time, including when filesystem metadata appears unchanged. Serving requests check file hashes before first use and file state on subsequent requests. The inference session receives verified model bytes. Operators should make the model directory read-only for the serving account and recreate the runtime process after updating its deployment assets. The backend performs CPU inference with no network calls and keeps original text in process memory while it computes offsets. It produces only bounded spans for the common FORGEDAN detector to consume.
+
+The 1.5.0 development integrity correction changes the backend source fingerprint. Provisioned model bytes and their model SHA-256 remain identical. Generate the new backend pin in the target runtime and save it in the relevant policy or profile. Existing frozen reports remain tied to their original policy and backend, and locally retained archived packages can replay them. Use a newly frozen policy for the corrected backend.
+
+本次完整性修复使显式模型验证每次重新核对文件全部字节，推理请求仍使用已验证模型及文件状态检查。后端源代码指纹随之改变，模型资产及其 SHA-256 保持一致。部署时重新生成后端指纹并保存到相关配置，历史冻结报告保留原模型策略和原归档实现。
 
 ## Scope and measured behavior
 
