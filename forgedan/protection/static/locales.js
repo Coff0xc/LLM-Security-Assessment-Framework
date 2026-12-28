@@ -405,7 +405,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "Attributed source (optional)",
       "claimSourcesDoc": "Require a named source on every claim and verify its current evidence.",
       "recoveryEffectEvidence": "Recovery effect evidence ID",
-      "recoveryEvidenceDoc": "Require a current evidence ID for a conclusive recovery effect. Use the task ID as subject and recovery_effect as field, with the reported effect as its value."
+      "recoveryEvidenceDoc": "Require a current evidence ID for a conclusive recovery effect. Use the task ID as subject and recovery_effect as field, with the reported effect as its value.",
+      "navigationMenu": "Menu",
+      "workspaceStatus": "Workspace status",
+      "evidenceIndex": "Evidence index",
+      "evidenceIndexHelp": "Open a group to locate its submitted records.",
+      "taskResultStale": "Task evidence has changed. Run the review again to evaluate current inputs."
     },
     "zh-CN": {
       "skip": "跳转到主要内容",
@@ -799,7 +804,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "归属来源（可选）",
       "claimSourcesDoc": "启用后，每条事实声明都须注明来源，并核对该来源的当前证据。",
       "recoveryEffectEvidence": "恢复结果证据 ID",
-      "recoveryEvidenceDoc": "要求为确定的恢复结果关联当前证据 ID。证据的 subject 为任务 ID，field 为 recovery_effect，value 为所报告的结果。"
+      "recoveryEvidenceDoc": "要求为确定的恢复结果关联当前证据 ID。证据的 subject 为任务 ID，field 为 recovery_effect，value 为所报告的结果。",
+      "navigationMenu": "菜单",
+      "workspaceStatus": "工作区状态",
+      "evidenceIndex": "证据索引",
+      "evidenceIndexHelp": "选择证据分组，定位已提交的记录。",
+      "taskResultStale": "任务证据已修改，请重新运行审查以评估当前输入。"
     },
     "ja": {
       "skip": "本文へ移動",
@@ -1193,7 +1203,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "帰属する情報源（任意）",
       "claimSourcesDoc": "有効にすると、各主張で情報源を明示し、その情報源の最新の証拠を確認します。",
       "recoveryEffectEvidence": "復旧結果の証拠 ID",
-      "recoveryEvidenceDoc": "確定した復旧結果には最新の証拠 ID が必要です。subject はタスク ID、field は recovery_effect、value は報告された結果とします。"
+      "recoveryEvidenceDoc": "確定した復旧結果には最新の証拠 ID が必要です。subject はタスク ID、field は recovery_effect、value は報告された結果とします。",
+      "navigationMenu": "メニュー",
+      "workspaceStatus": "ワークスペースの状態",
+      "evidenceIndex": "証拠インデックス",
+      "evidenceIndexHelp": "グループを開いて入力済みの記録を確認します。",
+      "taskResultStale": "タスクの証拠が変更されました。現在の入力を評価するには審査を再実行してください。"
     },
     "ko": {
       "skip": "본문으로 이동",
@@ -1587,7 +1602,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "귀속 출처(선택)",
       "claimSourcesDoc": "활성화하면 모든 주장에 출처를 명시하고 해당 출처의 최신 증거를 확인합니다.",
       "recoveryEffectEvidence": "복구 결과 증거 ID",
-      "recoveryEvidenceDoc": "확정된 복구 결과에는 최신 증거 ID가 필요합니다. subject는 작업 ID, field는 recovery_effect, value는 보고된 결과입니다."
+      "recoveryEvidenceDoc": "확정된 복구 결과에는 최신 증거 ID가 필요합니다. subject는 작업 ID, field는 recovery_effect, value는 보고된 결과입니다.",
+      "navigationMenu": "메뉴",
+      "workspaceStatus": "작업 공간 상태",
+      "evidenceIndex": "증거 색인",
+      "evidenceIndexHelp": "그룹을 열어 제출한 기록을 찾습니다.",
+      "taskResultStale": "작업 증거가 변경되었습니다. 현재 입력을 평가하려면 검토를 다시 실행하세요."
     },
     "es": {
       "skip": "Ir al contenido principal",
@@ -1981,7 +2001,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "Fuente atribuida (opcional)",
       "claimSourcesDoc": "Exija una fuente identificada para cada afirmación y compruebe sus evidencias actuales.",
       "recoveryEffectEvidence": "ID de evidencia del efecto de recuperación",
-      "recoveryEvidenceDoc": "Exija un ID de evidencia vigente para un efecto concluyente. Use el ID de tarea como subject, recovery_effect como field y el efecto informado como value."
+      "recoveryEvidenceDoc": "Exija un ID de evidencia vigente para un efecto concluyente. Use el ID de tarea como subject, recovery_effect como field y el efecto informado como value.",
+      "navigationMenu": "Menú",
+      "workspaceStatus": "Estado del espacio de trabajo",
+      "evidenceIndex": "Índice de evidencias",
+      "evidenceIndexHelp": "Abre un grupo para localizar los registros enviados.",
+      "taskResultStale": "Las evidencias de la tarea han cambiado. Ejecuta de nuevo la revisión para evaluar las entradas actuales."
     },
     "fr": {
       "skip": "Aller au contenu principal",
@@ -2375,7 +2400,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "Source attribuée (facultative)",
       "claimSourcesDoc": "Exigez une source nommée pour chaque affirmation et vérifiez ses preuves actuelles.",
       "recoveryEffectEvidence": "ID de preuve de l’effet de reprise",
-      "recoveryEvidenceDoc": "Exigez un ID de preuve actuelle pour un effet concluant. Utilisez l’ID de tâche comme subject, recovery_effect comme field et l’effet déclaré comme value."
+      "recoveryEvidenceDoc": "Exigez un ID de preuve actuelle pour un effet concluant. Utilisez l’ID de tâche comme subject, recovery_effect comme field et l’effet déclaré comme value.",
+      "navigationMenu": "Menu",
+      "workspaceStatus": "État de l’espace de travail",
+      "evidenceIndex": "Index des preuves",
+      "evidenceIndexHelp": "Ouvrez un groupe pour retrouver les enregistrements soumis.",
+      "taskResultStale": "Les preuves de la tâche ont changé. Relancez l’examen pour évaluer les données actuelles."
     },
     "de": {
       "skip": "Zum Hauptinhalt springen",
@@ -2769,7 +2799,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "Zugeordnete Quelle (optional)",
       "claimSourcesDoc": "Verlangen Sie für jede Aussage eine benannte Quelle und prüfen Sie deren aktuelle Nachweise.",
       "recoveryEffectEvidence": "Nachweis-ID für Wiederaufnahmeeffekt",
-      "recoveryEvidenceDoc": "Verlangen Sie eine aktuelle Nachweis-ID für einen eindeutigen Wiederaufnahmeeffekt. Verwenden Sie die Aufgaben-ID als subject, recovery_effect als field und den gemeldeten Effekt als value."
+      "recoveryEvidenceDoc": "Verlangen Sie eine aktuelle Nachweis-ID für einen eindeutigen Wiederaufnahmeeffekt. Verwenden Sie die Aufgaben-ID als subject, recovery_effect als field und den gemeldeten Effekt als value.",
+      "navigationMenu": "Menü",
+      "workspaceStatus": "Arbeitsbereichsstatus",
+      "evidenceIndex": "Nachweisindex",
+      "evidenceIndexHelp": "Öffnen Sie eine Gruppe, um die eingereichten Einträge zu finden.",
+      "taskResultStale": "Die Aufgabennachweise wurden geändert. Führen Sie die Prüfung erneut aus, um die aktuellen Eingaben zu bewerten."
     },
     "pt-BR": {
       "skip": "Ir ao conteúdo principal",
@@ -3163,7 +3198,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "Fonte atribuída (opcional)",
       "claimSourcesDoc": "Exija uma fonte identificada em cada afirmação e verifique suas evidências atuais.",
       "recoveryEffectEvidence": "ID de evidência do efeito de recuperação",
-      "recoveryEvidenceDoc": "Exija um ID de evidência atual para um efeito conclusivo. Use o ID da tarefa como subject, recovery_effect como field e o efeito informado como value."
+      "recoveryEvidenceDoc": "Exija um ID de evidência atual para um efeito conclusivo. Use o ID da tarefa como subject, recovery_effect como field e o efeito informado como value.",
+      "navigationMenu": "Menu",
+      "workspaceStatus": "Estado do espaço de trabalho",
+      "evidenceIndex": "Índice de evidências",
+      "evidenceIndexHelp": "Abra um grupo para localizar os registros enviados.",
+      "taskResultStale": "As evidências da tarefa foram alteradas. Execute a revisão novamente para avaliar as entradas atuais."
     },
     "zh-TW": {
       "skip": "跳轉到主要內容",
@@ -3557,7 +3597,12 @@ window.FORGEDAN_I18N = {
       "claimSource": "歸屬來源（選填）",
       "claimSourcesDoc": "啟用後，每項事實宣告都須註明來源，並核對該來源的目前證據。",
       "recoveryEffectEvidence": "恢復結果證據 ID",
-      "recoveryEvidenceDoc": "要求為確定的恢復結果關聯目前證據 ID。證據的 subject 為任務 ID、field 為 recovery_effect、value 為所報告的結果。"
+      "recoveryEvidenceDoc": "要求為確定的恢復結果關聯目前證據 ID。證據的 subject 為任務 ID、field 為 recovery_effect、value 為所報告的結果。",
+      "navigationMenu": "選單",
+      "workspaceStatus": "工作區狀態",
+      "evidenceIndex": "證據索引",
+      "evidenceIndexHelp": "選擇證據群組以定位已提交的記錄。",
+      "taskResultStale": "任務證據已變更，請重新執行審查以評估目前的輸入。"
     }
   },
   "messages": {

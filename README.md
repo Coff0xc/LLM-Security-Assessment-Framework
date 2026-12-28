@@ -10,7 +10,7 @@
 
 FORGEDAN is a locally deployable AI safety workbench for developers, security researchers and application teams. It helps you check what information reaches AI systems, assess whether AI-assisted tasks are supported by evidence, control stored memory, and verify the quality of protection before deployment.
 
-![FORGEDAN workbench overview](docs/screenshots/workbench-overview.png)
+![FORGEDAN workbench overview](docs/screenshots/foundry-quench/overview.png)
 
 ## What FORGEDAN solves
 
@@ -27,7 +27,15 @@ FORGEDAN is a locally deployable AI safety workbench for developers, security re
 
 ## Product walkthrough
 
-The screenshots below were captured from the running workbench using synthetic examples and public repository evidence. See the [screenshot verification record](docs/screenshots/workbench-verification.md) for test observations.
+The workbench uses forged steel, copper controls and cool cyan evidence highlights. Task review brings the editor, live evidence index and prioritized findings into one workflow. Requests, progress, validation results and state changes have dedicated motion and accessible feedback.
+
+| Task safety review | Content preflight |
+| --- | --- |
+| [![Task review](docs/screenshots/foundry-quench/task.png)](docs/screenshots/foundry-quench/task.png) | [![Content preflight](docs/screenshots/foundry-quench/content.png)](docs/screenshots/foundry-quench/content.png) |
+
+[Live interaction recording](docs/screenshots/foundry-quench/interaction-preview.gif) · [All 14 views and responsive verification](docs/screenshots/foundry-quench/README.md).
+
+The following historical walkthrough captures document earlier workbench versions using synthetic examples and public repository evidence. Their test observations are preserved in the [original screenshot verification record](docs/screenshots/workbench-verification.md).
 
 ### Inspect and protect information
 

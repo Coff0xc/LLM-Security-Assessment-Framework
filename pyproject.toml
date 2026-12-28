@@ -83,7 +83,7 @@ forgedan-protect = "forgedan.protection.__main__:main"
 include = ["forgedan*"]
 
 [tool.setuptools.package-data]
-"forgedan.protection" = ["static/*.html", "static/*.css", "static/*.js"]
+"forgedan.protection" = ["static/*.html", "static/*.css", "static/*.js", "static/forge-steel.jpg"]
 
 [tool.setuptools.data-files]
 "share/forgedan/schemas" = ["schemas/*.json"]

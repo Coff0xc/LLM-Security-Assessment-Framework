@@ -652,6 +652,7 @@
     const state=$("github-review-state");
     const value=reviewJobState||reviewResult?.report?.status;
     state.className="tag "+(["completed","observed"].includes(value)?"pass":["failed","mismatch"].includes(value)?"fail":"unknown");
+    state.dataset.jobStatus = value || "";
     const statuses={queued:"ssPending",running:"ssInProgress",completed:"ssCompleted",failed:"ssFailure"};
     state.textContent=value?tr(statuses[value]||statusNames[value]||value):"—";
   }

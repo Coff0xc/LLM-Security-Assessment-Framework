@@ -10,7 +10,7 @@
 
 FORGEDAN 是一款可在本地部署的 AI 安全工作台，面向开发者、安全研究员和应用团队。它帮助用户检查 AI 接收或生成的信息，依据证据评估 AI 辅助任务，控制长期记忆的使用，并在部署前验证防护质量。
 
-![FORGEDAN 工作台概览](docs/screenshots/workbench-overview-zh.png)
+![FORGEDAN 工作台概览](docs/screenshots/foundry-quench/overview-zh.png)
 
 ## 解决什么问题
 
@@ -27,7 +27,15 @@ FORGEDAN 是一款可在本地部署的 AI 安全工作台，面向开发者、�
 
 ## 产品功能展示
 
-以下截图来自实际运行的工作台，使用合成样例和公开仓库的真实证据。测试情况见[截图验证记录](docs/screenshots/workbench-verification.md)。
+工作台采用锻钢黑、铜橙色操作控件和冷青色证据提示。任务审查将编辑器、实时证据索引及按风险优先展示的结果整合在同一个流程中。请求处理、进度、判定及状态变化均提供专门的动效及无障碍反馈。
+
+| 任务安全审查 | 内容安全预检 |
+| --- | --- |
+| [![任务审查](docs/screenshots/foundry-quench/task-zh.png)](docs/screenshots/foundry-quench/task-zh.png) | [![内容预检](docs/screenshots/foundry-quench/content.png)](docs/screenshots/foundry-quench/content.png) |
+
+[真实交互动效录制](docs/screenshots/foundry-quench/interaction-preview.gif) · [全部 14 个视图与响应式验证](docs/screenshots/foundry-quench/README.md)。
+
+以下为既往版本的功能展示截图，来自当时实际运行的工作台，使用合成样例和公开仓库的真实证据。相关测试保留于[原截图验证记录](docs/screenshots/workbench-verification.md)。
 
 ### 检查与保护信息
 

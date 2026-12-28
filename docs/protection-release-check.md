@@ -1,5 +1,20 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 工作台视觉与交互升级 · 2026-12-28
+
+| 验证项目 | 实际结果 |
+|---|---|
+| 浏览器布局 | 14 个视图 × 6 种视口，共 84 次检查，另有 60 张下方内容截图；无横向页面溢出或 JavaScript 异常 |
+| 真实交互 | 桌面、平板和移动视口各通过 5 组检查，含证据跳转、真实请求进度、判定分布、结果过期及重新评估 |
+| 无障碍与语言 | 九种语言切换、减少动效选项、键盘 Escape 与焦点恢复 |
+| 软件测试 | 614 项 Python、15 项 TypeScript、47 项研究测试通过；界面 JavaScript 语法检查通过 |
+| 隔离安装 | wheel 独立安装提供 7 个与源码逐字节一致的界面资源，OpenAPI 包含 63 个路径 |
+
+工作台安装包 SHA-256 为 `121e893bb52eca6950dd33520458e9f207ff885e2a406550a290a4c365562b5f`（本地候选 wheel，软件包版本 1.2.0）。截图、真实交互录制和检查范围见[新版工作台验证记录](screenshots/foundry-quench/README.md)。浏览器原始记录与安装校验保留于 `dist/frontend-craft-v3/implementation/`。本轮未变更防护判定、独立数据或发布质量门禁。
+
+English summary. The redesigned workbench passed all 84 view and viewport checks, 15 interaction groups and the nine-locale and reduced-motion checks. All 614 Python, 15 TypeScript and 47 research tests passed. The isolated wheel serves the updated interface assets byte-for-byte and exposes the 63 OpenAPI paths. The existing protection decision logic, independent datasets and quality thresholds are unchanged.
+
+
 ## 第九轮长上下文及多模型融合研究 · 2026-12-28
 
 使用官方固定 GLiNER2-PII（约 1.23 GB 权重）与 PII-Tracer 0.6B（1,192,293,777 字节权重）开展实际 CPU 推理。GLiNER2 采用限定原生类别、160 子词窗口、64 子词重叠及原始偏移合并；在开发集比较两种文字切分和两类别各三个置信阈值。PII-Tracer 保留原生 BIOES 解码跨度和无明确映射的粗粒度身份类别；三模型方案限定政府身份及凭据候选。两模型及融合开发配置完成冻结后首次开启全新独立集。

@@ -16,8 +16,8 @@
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
   <aside class="sidebar">
-    <a class="brand" href="#overview"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span><div><strong>FORGEDAN</strong><small>WORKBENCH</small></div></a>
-    <nav aria-label="Workspace" data-i18n-aria="workspace">
+    <div class="brand-bar"><a class="brand" href="#overview"><span class="mark" aria-hidden="true"></span><div><strong>FORGEDAN</strong><small>AI SAFETY WORKBENCH</small></div></a><button id="nav-toggle" class="button secondary nav-toggle" type="button" aria-controls="workspace-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span data-i18n="navigationMenu">Menu</span></button></div>
+    <nav id="workspace-nav" aria-label="Workspace" data-i18n-aria="workspace">
       <div class="nav-group">
         <span class="nav-title" data-i18n="workspace">Workspace</span>
         <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon nav-overview" aria-hidden="true"></span><span data-i18n="overview">Overview</span></a>
@@ -53,23 +53,21 @@
     <header class="topbar">
       <div class="crumb"><span data-i18n="workbench">Workbench</span><span class="slash">/</span><strong id="breadcrumb">Overview</strong></div>
       <div class="top-actions"><div class="service-state"><span id="service-dot" class="dot pending"></span><span id="service-text" data-i18n="connecting">Checking service</span></div><select id="language" aria-label="Language" title="Language"><option value="en">English</option></select><button id="access-open" class="button secondary" type="button" data-i18n="access">Access credentials</button></div>
+      <div id="workbench-progress" class="workbench-progress" role="progressbar" aria-label="Working" data-i18n-aria="busy" hidden><span></span></div>
     </header>
     <main id="main" tabindex="-1">
       <div id="global-error" class="notice error" role="alert" hidden></div>
       <section class="view" id="view-overview" aria-labelledby="overview-title">
-        <div class="page-head"><div><h1 id="overview-title" data-i18n="overviewTitle">Safety workbench</h1><p data-i18n="overviewDescription">Review safety evidence from input and interaction through execution and delivery.</p></div><div class="inline-actions"><button class="button secondary" id="demo-overview" type="button" data-i18n="tryDemo">Try local demo</button><button type="button" class="button primary" data-go="task" data-i18n="newReview">New task review</button></div></div>
-        <div class="stats-grid">
+        <div class="overview-hero">
+        <div class="page-head overview-intro"><div><h1 id="overview-title" data-i18n="overviewTitle">Safety workbench</h1><p data-i18n="overviewDescription">Review safety evidence from input and interaction through execution and delivery.</p></div><div class="inline-actions"><button type="button" class="button primary" data-go="task" data-i18n="newReview">New task review</button><button class="button secondary" id="demo-overview" type="button" data-i18n="tryDemo">Try local demo</button></div></div>
+        <section class="workspace-stats" aria-labelledby="workspace-status-title"><div class="workspace-stats-header"><h2 id="workspace-status-title" data-i18n="workspaceStatus">Workspace status</h2></div><div class="stats-grid">
           <article class="stat"><p data-i18n="recordedReviews">Recorded reviews</p><strong id="stat-total">—</strong><span data-i18n="sessionHistory">Stored by this service</span></article>
           <article class="stat"><p data-i18n="withFindings">Failed reviews</p><strong class="bad-text" id="stat-fail">—</strong><span data-i18n="reviewNeeded">Require review</span></article>
           <article class="stat"><p data-i18n="unknownEvidence">Unknown verdicts</p><strong class="warn-text" id="stat-unknown">—</strong><span data-i18n="coverageNotAssumed">Unknown overall review verdicts</span></article>
           <article class="stat"><p data-i18n="policyRevision">Policy revision</p><strong id="stat-policy">—</strong><span data-i18n="activePolicy">Current service policy</span></article>
-        </div>
+        </div></section></div>
         <div class="overview-columns">
           <div class="overview-primary">
-            <section class="panel table-panel activity-panel">
-              <div class="table-heading"><h2 data-i18n="recentReviews">Recent reviews</h2><a class="text-link" href="#history" data-i18n="allReviews">View all</a></div>
-              <div class="table-scroll"><table><thead><tr><th data-i18n="taskId">Task ID</th><th data-i18n="verdict">Verdict</th><th data-i18n="checks">Checks</th><th data-i18n="date">Date</th><th></th></tr></thead><tbody id="recent-body"></tbody></table></div><p id="recent-empty" class="empty" data-i18n="historyEmpty">No evaluations yet. Run a task review to begin.</p>
-            </section>
             <section class="panel scope-panel">
               <div class="table-heading"><h2 data-i18n="decisionEvidence">From input to result</h2><span class="tag neutral" data-i18n="explicitScope">Explicit evidence scope</span></div>
               <ol class="pipeline">
@@ -79,6 +77,10 @@
               </ol>
               <p class="scope-description" data-i18n="heroDescription">Review claims, memory, data recipients, execution state and budgets. Record missing evidence as unknown.</p>
               <div class="inline-actions"><a class="text-link" href="#github" data-i18n="githubWorkspace">GitHub evidence</a><a class="text-link" href="#source" data-i18n="sourceAssurance">Source assurance</a><a class="text-link" href="#integration" data-i18n="integration">Integration</a></div>
+            </section>
+            <section class="panel table-panel activity-panel">
+              <div class="table-heading"><h2 data-i18n="recentReviews">Recent reviews</h2><a class="text-link" href="#history" data-i18n="allReviews">View all</a></div>
+              <div class="table-scroll"><table><thead><tr><th data-i18n="taskId">Task ID</th><th data-i18n="verdict">Verdict</th><th data-i18n="checks">Checks</th><th data-i18n="date">Date</th><th></th></tr></thead><tbody id="recent-body"></tbody></table></div><p id="recent-empty" class="empty" data-i18n="historyEmpty">No evaluations yet. Run a task review to begin.</p>
             </section>
           </div>
           <section class="panel tools-panel">
@@ -117,7 +119,8 @@
               <div class="editor-footer"><label class="check-label"><input id="retain-review" type="checkbox" checked><span data-i18n="retainReview">Retain a minimized evaluation receipt for later comparison</span></label>
               <button class="button primary block" id="evaluate" type="button" data-i18n="evaluate">Run task review</button></div>
           </div>
-          <div class="panel result-panel task-results" id="task-result"><div class="panel-heading"><div><h2 data-i18n="reviewResult">Review result</h2><p data-i18n="reviewResultSub">Review verdicts and evidence gaps by safety area</p></div></div><div class="result-scroll" id="task-result-data" aria-live="polite"><div class="empty-state"><span class="empty-symbol">◎</span><strong data-i18n="awaitingReview">Awaiting review</strong><p data-i18n="awaitingReviewSub">Complete the task evidence or load an example to see results and recovery guidance.</p></div></div></div>
+          <aside class="panel task-evidence" aria-labelledby="task-evidence-title"><div class="panel-heading"><div><h2 id="task-evidence-title" data-i18n="evidenceIndex">Evidence index</h2><p data-i18n="evidenceIndexHelp">Open a group to locate its submitted records.</p></div></div><div class="evidence-scroll" id="task-evidence-index"></div></aside>
+          <div class="panel result-panel task-results" id="task-result"><div class="panel-heading"><div><h2 data-i18n="reviewResult">Review result</h2><p data-i18n="reviewResultSub">Review verdicts and evidence gaps by safety area</p></div></div><p class="notice warn task-result-stale" id="task-result-stale" role="status" data-i18n="taskResultStale" hidden>Task evidence has changed. Run the review again to evaluate current inputs.</p><div class="result-scroll" id="task-result-data" aria-live="polite"><div class="empty-state"><span class="empty-symbol">◎</span><strong data-i18n="awaitingReview">Awaiting review</strong><p data-i18n="awaitingReviewSub">Complete the task evidence or load an example to see results and recovery guidance.</p></div></div></div>
         </div>
       </section>
       <section class="view" id="view-content" aria-labelledby="content-title" hidden>

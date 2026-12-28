@@ -309,8 +309,8 @@
   }
   function rerender(){renderOverview();renderCases();renderEditor();renderSnapshots();renderRuns();renderReport();renderComparison();renderControls();}
   async function perform(action){
-    if(working)return;const token=generation;working=true;clearError();view.setAttribute("aria-busy","true");renderControls();
-    try{await action();}catch(error){reportError(error);}finally{working=false;view.removeAttribute("aria-busy");renderCases();renderControls();if(token!==generation&&hasView()&&!document.hidden)queueMicrotask(()=>perform(refresh));}
+    if(working)return;const token=generation,finish=beginOperation();working=true;clearError();view.setAttribute("aria-busy","true");renderControls();
+    try{await action();}catch(error){reportError(error);}finally{finish();working=false;view.removeAttribute("aria-busy");renderCases();renderControls();if(token!==generation&&hasView()&&!document.hidden)queueMicrotask(()=>perform(refresh));}
   }
   async function refresh(){
     const token=generation;const results=await Promise.all([api("/feedback/status"),api(paged("/feedback/cases",casePage,partitionQuery())),api(paged("/feedback/snapshots",snapshotPage,partitionQuery()))]);

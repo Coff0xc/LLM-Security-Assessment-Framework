@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Protection workbench 1.5
 
+### Changed
+
+- Redesigned all 14 protection workbench views with a FORGEDAN forged-steel and copper visual identity, cyan evidence highlights, responsive navigation and a three-column task review layout.
+- Added live task evidence navigation, prioritized findings, actual request progress, button busy states, stale-result feedback, status effects and reduced-motion support across all nine interface locales.
+- Packaged the original brand artwork with the workbench and documented the running interface with a responsive screenshot gallery and real interaction recording.
+
 ### Added
 
 - Optional task recovery effect evidence binding with current authorized observations, a strict task policy, nine-locale workbench controls and compatible Python/TypeScript and OpenAPI contracts.

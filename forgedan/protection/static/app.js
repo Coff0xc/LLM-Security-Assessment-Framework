@@ -169,7 +169,11 @@ let revision = null;
 let records = [];
 let currentView = "overview";
 let toastTimer;
+let activeOperations = 0;
+let progressTimer;
 let taskResult = null;
+let taskEditRevision = 0;
+let reviewedRevision = null;
 let storedResult = null;
 let contentResult = null;
 let artifactResult = null;
@@ -232,7 +236,9 @@ function translate() {
   drawIntegration();
   drawHistory();
   drawConnection();
+  drawEvidenceIndex();
   renderReview($("task-result-data"), taskResult);
+  drawTaskFreshness();
   renderReview($("history-detail"), storedResult, true);
   if (contentResult) renderInspection($("content-result"), contentResult, "content");
   if (artifactResult) renderInspection($("artifact-result"), artifactResult, "artifact");
@@ -259,40 +265,67 @@ function reportError(error) {
   el.scrollIntoView({block:"nearest"});
 }
 function clearError() { $("global-error").hidden = true; }
+function beginOperation() {
+  activeOperations++;
+  if (activeOperations === 1) {
+    progressTimer = setTimeout(() => {
+      if (activeOperations > 0) $("workbench-progress").hidden = false;
+    }, 120);
+  }
+  let done = false;
+  return () => {
+    if (done) return;
+    done = true;
+    if (--activeOperations === 0) {
+      clearTimeout(progressTimer);
+      $("workbench-progress").hidden = true;
+    }
+  };
+}
 async function session() {
   const result = await api("/session");
   if (typeof result.csrf_token !== "string" || !result.csrf_token) throw new Error(tr("missingSession"));
   csrf = result.csrf_token;
 }
 async function api(path, method = "GET", body) {
-  const headers = {"Accept":"application/json"};
-  if (bearer) headers.Authorization = "Bearer " + bearer;
-  if (method !== "GET") {
-    if (!csrf) await session();
-    headers["X-Forgedan-CSRF"] = csrf;
-  }
-  if (body !== undefined) headers["Content-Type"] = "application/json";
-  const response = await fetch("/api/v1" + path, {
-    method, headers, credentials: "same-origin", cache:"no-store",
-    body: body === undefined ? undefined : JSON.stringify(body)
-  });
-  let data;
-  try { data = await response.json(); } catch (_) { throw new Error("HTTP " + response.status + " · " + tr("invalidResponse")); }
-  if (!response.ok) {
-    if (response.status === 401 || response.status === 403) csrf = "";
-    throw new Error(typeof data.error === "string" ? data.error : "HTTP " + response.status);
-  }
-  return data;
+  const finish = beginOperation();
+  try {
+    const headers = {"Accept":"application/json"};
+    if (bearer) headers.Authorization = "Bearer " + bearer;
+    if (method !== "GET") {
+      if (!csrf) await session();
+      headers["X-Forgedan-CSRF"] = csrf;
+    }
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    const response = await fetch("/api/v1" + path, {
+      method, headers, credentials: "same-origin", cache:"no-store",
+      body: body === undefined ? undefined : JSON.stringify(body)
+    });
+    let data;
+    try { data = await response.json(); } catch (_) { throw new Error("HTTP " + response.status + " · " + tr("invalidResponse")); }
+    if (!response.ok) {
+      if (response.status === 401 || response.status === 403) csrf = "";
+      throw new Error(typeof data.error === "string" ? data.error : "HTTP " + response.status);
+    }
+    return data;
+  } finally { finish(); }
 }
 async function busy(id, callback) {
   const el = $(id);
+  if (el.dataset.busy) return;
+  const finish = beginOperation();
   const previous = el.textContent;
   el.disabled = true;
   el.dataset.busy = "true";
+  el.setAttribute("aria-busy", "true");
   el.textContent = tr("busy");
   clearError();
   try { await callback(); } catch (error) { reportError(error); }
-  finally { el.disabled = false; delete el.dataset.busy; el.textContent = el.dataset.i18n ? tr(el.dataset.i18n) : previous; }
+  finally { finish(); el.disabled = false; delete el.dataset.busy; el.removeAttribute("aria-busy"); el.textContent = el.dataset.i18n ? tr(el.dataset.i18n) : previous; }
+}
+function setNavigationOpen(open) {
+  $("nav-toggle").setAttribute("aria-expanded", String(open));
+  document.querySelector(".sidebar").classList.toggle("nav-open", open);
 }
 function go(view, focus = true) {
   if (!$( "view-" + view)) view = "overview";
@@ -300,6 +333,7 @@ function go(view, focus = true) {
     vaultResult=null; $("vault-result").replaceChildren();
   }
   currentView = view;
+  setNavigationOpen(false);
   document.querySelectorAll(".view").forEach(el => { el.hidden = el.id !== "view-" + view; });
   document.querySelectorAll(".nav-link").forEach(el => {
     const active = el.dataset.view === view;
@@ -447,7 +481,7 @@ function addEditorRow(container, name, value = {}) {
   const card = node("div",null,"row-card");
   const head = node("div",null,"row-head");
   const title = node("span",tr(name)); title.dataset.i18n = name;
-  const remove = button(tr("remove"),()=>card.remove(),"button quiet small"); remove.dataset.i18n = "remove";
+  const remove = button(tr("remove"),()=>{card.remove();markTaskEdited();drawEvidenceIndex();},"button quiet small"); remove.dataset.i18n = "remove";
   head.append(title,remove);
   const fields = node("div",null,"form-grid");
   const data = {...value};
@@ -463,10 +497,66 @@ function createEditors() {
     const detail = node("details",null,"edit-section"); detail.open = name === "claims";
     const summary = node("summary",tr(name)); summary.dataset.i18n = name;
     const records = node("div"); records.id = name + "-rows";
-    const add = button(tr("addRow"),()=>addEditorRow(records,name));
+    const add = button(tr("addRow"),()=>{addEditorRow(records,name);markTaskEdited();drawEvidenceIndex();});
     add.dataset.i18n = "addRow";
     detail.append(summary,records,add); root.append(detail);
   }
+}
+function drawTaskFreshness() {
+  $("task-result-stale").hidden = !taskResult || reviewedRevision === taskEditRevision;
+}
+function markTaskEdited() {
+  taskEditRevision++;
+  drawTaskFreshness();
+}
+function drawEvidenceIndex() {
+  const host = $("task-evidence-index");
+  if (!host || !$("claims-rows")) return;
+  const displays = {
+    claims: ["subject", "field"], evidence: ["source", "field"],
+    transfers: ["recipient", "field"], memory: ["store", "field"]
+  };
+  const groups = [];
+  for (const name of Object.keys(displays)) {
+    const records = $(name + "-rows");
+    const cards = [...records.children];
+    const group = node("section", null, "evidence-group");
+    const jump = button("", () => {
+      const detail = records.closest("details");
+      detail.open = true;
+      const summary = detail.querySelector("summary");
+      summary.scrollIntoView({block:"nearest"});
+      summary.focus({preventScroll:true});
+    }, "evidence-jump");
+    jump.append(node("span", tr(name)), node("strong", formatNumber(cards.length)), node("span", "›", "evidence-arrow"));
+    group.append(jump);
+    for (const card of cards.slice(0, 3)) {
+      const fields = displays[name].map(key => card.querySelector(`[data-field="${key}"]`)?.value.trim() || "—");
+      const entry = node("div", null, "evidence-entry");
+      entry.append(node("strong", fields[0]), node("span", fields[1]));
+      group.append(entry);
+    }
+    if (cards.length > 3) group.append(node("p", "+" + formatNumber(cards.length - 3), "evidence-more"));
+    groups.push(group);
+  }
+  const recovery = node("section", null, "evidence-group");
+  const recoveryJump = button("", () => {
+    const detail = $("recovery-fields").closest("details");
+    detail.open = true;
+    const summary = detail.querySelector("summary");
+    summary.scrollIntoView({block:"nearest"});
+    summary.focus({preventScroll:true});
+  }, "evidence-jump");
+  recoveryJump.append(node("span", tr("recoveryUsage")), node("span", "›", "evidence-arrow"));
+  recovery.append(recoveryJump);
+  for (const [key, label] of [["state", "recoveryState"], ["evidence", "recoveryEvidence"]]) {
+    const value = $("recovery-fields").querySelector(`[data-field="${key}"]`)?.value;
+    const entry = node("div", null, "evidence-entry");
+    entry.append(node("span", tr(label)), node("strong", tr(optionNames[value] || value || "noValue")));
+    recovery.append(entry);
+  }
+  groups.push(recovery);
+  host.replaceChildren(...groups);
 }
 function defaultTaskPolicy() {
   return {allowed_routes:[], memory_rules:[], allowed_sources:[], require_claim_sources:false, require_recovery_evidence:false, max_evidence_age_seconds:3600,
@@ -498,6 +588,8 @@ function loadTask(data) {
   $("recovery-fields").replaceChildren(...recoveryFields.map(spec=>formField(spec,data.recovery?.[spec[0]])));
   $("usage-fields").replaceChildren(...usageFields.map(spec=>formField(spec,data.usage?.[spec[0]])));
   $("task-json").value = pretty(data);
+  markTaskEdited();
+  drawEvidenceIndex();
 }
 function taskPayload() {
   const data = {
@@ -520,12 +612,25 @@ function displayCounts(counts) {
 }
 function renderReview(host, result, retained = false) {
   if (!result) {
+    delete host.dataset.verdict;
     emptyResult(host,retained?"recordDetails":"awaitingReview",retained?"detailHelp":"awaitingReviewSub","◎");
     return;
   }
-  const header = node("div",null,"result-title");
+  host.dataset.verdict = ["pass", "fail", "unknown"].includes(result.verdict) ? result.verdict : "unknown";
+  const header = node("div",null,"result-title verdict-title");
   header.append(tag(result.verdict),node("h3",result.task_id || tr("reviewResult")));
   host.replaceChildren(header,displayCounts(result.counts));
+  const meter = node("div",null,"verdict-meter");
+  meter.setAttribute("aria-hidden", "true");
+  for (const key of ["pass", "fail", "unknown"]) {
+    const count = result.counts?.[key];
+    if (Number.isSafeInteger(count) && count > 0) {
+      const segment = node("span", null, key);
+      segment.style.flexGrow = String(count);
+      meter.append(segment);
+    }
+  }
+  if (meter.childElementCount) host.append(meter);
   if (retained) host.append(node("div",tr("retainedSummary"),"notice subtle"));
   const axes = node("div",null,"axis-list");
   Object.entries(result.axes || {}).forEach(([key,status])=>{
@@ -533,7 +638,6 @@ function renderReview(host, result, retained = false) {
     line.append(node("span",axisTitle(key)),tag(status));
     axes.append(line);
   });
-  host.append(axes);
   if (result.recovery) {
     const notice = node("div",null,"notice subtle");
     notice.append(node("strong",tr("decision")),node("p",localMessage(pretty(result.recovery.decision))),node("p",localMessage(pretty(result.recovery.reason))));
@@ -541,9 +645,9 @@ function renderReview(host, result, retained = false) {
   }
   if (result.checks?.length) {
     const title = node("h3",tr("checks")); host.append(title);
-    const list = node("div",null,"check-list");
-    const checks = [...result.checks].sort((a,b)=>({fail:0,unknown:1,pass:2}[a.status]??3)-({fail:0,unknown:1,pass:2}[b.status]??3));
-    for (const check of checks) {
+    const priority = node("div",null,"check-list");
+    const passed = node("div",null,"check-list");
+    for (const check of [...result.checks].sort((a,b)=>({fail:0,unknown:1,pass:2}[a.status]??3)-({fail:0,unknown:1,pass:2}[b.status]??3))) {
       const card = node("article",null,"finding");
       const head = node("div",null,"finding-header");
       head.append(node("span",axisTitle(check.axis)+" · "+check.id),tag(check.status));
@@ -551,10 +655,17 @@ function renderReview(host, result, retained = false) {
       if(check.summary) card.append(node("h4",localMessage(check.summary)));
       if(check.recommendation && check.recommendation!==check.summary) card.append(node("p",localMessage(check.recommendation),"recommendation"));
       if(check.details && Object.keys(check.details).length) card.append(detailsBlock(tr("details"),check.details));
-      list.append(card);
+      (check.status === "pass" ? passed : priority).append(card);
     }
-    host.append(list);
-  }
+    if (priority.childElementCount) host.append(priority);
+    host.append(axes);
+    if (passed.childElementCount) {
+      const group = node("details", null, "result-detail passed-checks");
+      group.open = !priority.childElementCount;
+      group.append(node("summary", tr("pass") + " · " + formatNumber(passed.childElementCount)), passed);
+      host.append(group);
+    }
+  } else host.append(axes);
   if (result.scope) host.append(node("div",localMessage(result.scope),"notice subtle"));
   if (result.metrics) host.append(detailsBlock(tr("details"),result.metrics));
   host.append(detailsBlock(tr("rawResult"),result));
@@ -563,7 +674,9 @@ async function loadDemo() {
   const demo = await api("/demo");
   loadTask(demo);
   taskResult = null;
+  reviewedRevision = null;
   renderReview($("task-result-data"),null);
+  drawTaskFreshness();
   navTo("task"); toast(tr("demoLoaded"));
 }
 function listLines(text) { return text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean); }
@@ -1041,6 +1154,25 @@ function attach() {
     try { localStorage.setItem(localePreferenceKey,locale); } catch (_) { /* Optional preference. */ }
     translate();
   });
+  $("nav-toggle").addEventListener("click", () => setNavigationOpen($("nav-toggle").getAttribute("aria-expanded") !== "true"));
+  $("workspace-nav").addEventListener("click", event => {
+    if (event.target.closest(".nav-link") && $("nav-toggle").getAttribute("aria-expanded") === "true") {
+      setNavigationOpen(false);
+      $("main").focus({preventScroll:true});
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && $("nav-toggle").getAttribute("aria-expanded") === "true") {
+      setNavigationOpen(false);
+      $("nav-toggle").focus();
+    }
+  });
+  for (const type of ["input", "change"]) $("task-editors").closest(".task-editor").addEventListener(type, event => {
+    if (event.target.matches("[data-field], #task-id, #task-purpose, #task-asof, #task-policy")) {
+      markTaskEdited();
+      drawEvidenceIndex();
+    }
+  });
   $("access-open").addEventListener("click",()=>$("access-dialog").showModal());
   $("access-cancel").addEventListener("click",()=>$("access-dialog").close());
   $("access-clear").addEventListener("click",()=>{bearer="";csrf="";$("access-token").value="";$("access-dialog").close();connectService();});
@@ -1049,15 +1181,18 @@ function attach() {
   document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>navTo(el.dataset.go)));
   $("demo-overview").addEventListener("click",()=>busy("demo-overview",loadDemo));
   $("demo-task").addEventListener("click",()=>busy("demo-task",loadDemo));
-  $("apply-policy").addEventListener("click",()=>{$("task-policy").value=pretty(defaultTaskPolicy());toast(tr("loaded"));});
+  $("apply-policy").addEventListener("click",()=>{$("task-policy").value=pretty(defaultTaskPolicy());markTaskEdited();toast(tr("loaded"));});
   $("json-export").addEventListener("click",()=>{try{$("task-json").value=pretty(taskPayload());toast(tr("loaded"));}catch(e){reportError(e);}});
   $("json-import").addEventListener("click",()=>{try{loadTask(parseJson($("task-json").value));toast(tr("loaded"));}catch(e){reportError(e);}});
   $("evaluate").addEventListener("click",()=>busy("evaluate",async()=>{
     const path = $("retain-review").checked ? "/tasks/evaluate" : "/tasks/evaluate?retain=false";
+    const submittedRevision = taskEditRevision;
     taskResult=await api(path,"POST",taskPayload());
+    reviewedRevision = submittedRevision;
     renderReview($("task-result-data"),taskResult);
+    drawTaskFreshness();
     await refreshHistory();
-    if (window.matchMedia("(min-width:981px)").matches) {
+    if (window.matchMedia("(min-width:1280px)").matches) {
       $("task-result-data").scrollTop=0;
       window.scrollTo(0,0);
     } else $("task-result").scrollIntoView({block:"start"});
