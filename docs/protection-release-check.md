@@ -1,5 +1,29 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## FORGEDAN 2.0 首批生产基础 · 2026-12-29
+
+完成统一项目、来源、固定验收条件、事件、会话/轨迹/跨度、声明、证据、作业、评估数据结构与持久化 Worker。现有 1.5 接口及冻结内容防护要求继续适用。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| 公共 GitHub 实际 CI | [CI run 52372823477](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52372823477)，仓库 ID `1121525555`，提交 `8d3e2277d15f1118fe658d1d18c9fbc9ab3d7c46`，执行次数 1，已完成，成功 |
+| 任务验收闭环 | 使用实际 SDK 回环提交 5 条元数据，复投 5 条均幂等识别；独立 Worker 处理 6 个持久作业，精确条件获通过，错误 SHA 条件为证据不足。通过结果关联实际 CI 观察事件 ID，同一上下文仅保留一次验收评估 |
+| 工程回归 | 642 项 Python、23 项 TypeScript（含实际授权 GitHub、真实 HTTP、v2 来源提交）及 47 项研究测试通过；Black 与 Flake8 通过。首批、第二批常规 GitHub CI、Windows/macOS/Linux 安装及容器 smoke 全部通过 |
+| 浏览器工作台 | 15 项真实操作验证，包括授权仓库来源绑定、CI 条件创建、Agent 声明证据不足、同步后验收通过、证据跳转、撤销后旧验收过期、九语言切换；桌面 17 页和移动端 8 页无横向溢出，JavaScript 异常 0；[浏览器验证记录](research/platform2-ui-verification.json) |
+| 独立安装 | 全新 target 使用实际 wheel 加载源码外包资源，平台测试 16/16 通过；两份 OpenAPI 和五项静态资源与源码逐字节一致，安装后的 Worker 对证据不足及 CI 支持的任务给出预期结果 |
+| 发布门禁连续性 | 重构前 [52372823515](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52372823515) 与首批 [52376892850](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52376892850) 的 v2–v7 六组候选报告摘要、跨度报告摘要和门禁检查全部一致 |
+
+| 冻结回归集 | 重构前后门禁 | 实际字面值泄漏 | 未覆盖放行字符 |
+| --- | --- | ---: | ---: |
+| v2–v4 | 通过 | 0 | 0 |
+| v5 | 失败 | 3 | 22 |
+| v6 | 失败 | 10 | 131 |
+| v7 | 失败（召回率 88.89%，要求至少 90%） | 12 | 152 |
+
+公开最小化证据见 [真实 CI 验收记录](research/platform2-ci-verification.json)（仓库 LF 文件 SHA-256 `99dac9a5640ae6c58b98cd6dd7c304fee5a4b0c4dd6a0890b47071d4cb0375c2`）和[六组冻结回归比较](research/platform2-quality-continuity.json)。本地原始 GitHub 报告、复验脚本、首次测试及复验结果保留于 `dist/platform2-verification/`。最终独立安装包 SHA-256 `25fdb50f656c344c67ef7d9cf2a07eb19709023d95f41344f3e58b482595e7b4`，安装证据位于 `dist/platform2-verification/installed-wheel-check/final-lf-readme/`。
+
+English summary. The first platform foundation records task criteria, typed execution metadata and authorized CI observations in a persistent database. In the actual GitHub test the exact successful run supported the task, a mismatched commit produced insufficient evidence, five Agent events were accepted and five retries were deduplicated. Six durable jobs were processed by a separate Worker; identical evaluations were reused. Local engineering verification passed 642 Python, 23 TypeScript and 47 research tests, and actual browser checks covered the new and existing pages. The pre-rebuild and first implementation GitHub Actions artifacts show identical candidate quality-report and span-report digests and checks across all six frozen regression cohorts. V5–V7 retain their observed disclosure and recall failures.
+
 ## 授权仓库 AI 安全分析与自动防护 · 2026-12-29
 
 工作台支持从已授权 GitHub 账户直接导入并分析仓库，按 12 项静态 AI 安全控制输出已观察、需要核实及证据不足状态。报告包含已解析的提交、覆盖范围、定位证据和修复建议。SDK 在宿主实际模型调用前后采用固定策略配置，校验配置 ID、版本、摘要及处置结果；支持显式来源和完整流缓冲，不能交付未经检查的响应。

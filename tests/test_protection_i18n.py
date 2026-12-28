@@ -82,7 +82,7 @@ def test_all_declared_interface_keys_exist():
     parser = _TranslationKeys()
     parser.feed((STATIC_DIR / "index.html").read_text(encoding="utf-8"))
     keys = parser.keys
-    for script in ("app.js", "developer.js", "github.js", "feedback.js"):
+    for script in ("app.js", "developer.js", "github.js", "feedback.js", "platform.js"):
         keys.update(
             re.findall(
                 r'\btr\("([^"]+)"\)', (STATIC_DIR / script).read_text(encoding="utf-8")

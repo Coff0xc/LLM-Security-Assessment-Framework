@@ -1,0 +1,119 @@
+{
+  "before_run": 52372823515,
+  "after_run": 52376892850,
+  "comparison": [
+    {
+      "version": "v2",
+      "before_status": "pass",
+      "after_status": "pass",
+      "same_candidate_report": true,
+      "same_span_report": true,
+      "same_checks": true,
+      "released_uncovered_characters": 0,
+      "failed_checks": [],
+      "candidate_implementation_sha256": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+      "candidate_report_sha256": "43c45366eab743b8e85bcf848ae1fcdf20a106a2f5f78a319b1b3bbe8c78f4ba",
+      "span_report_sha256": "b8ee70a744eb638f04fab723439f18288bdf57497ada8c452bc82a84aa3ae5eb",
+      "corpus_sha256": "e4845d12d9edfb79945b2c4c9eb29b2fb9f4687e5fa64def97b6441a67491b4f"
+    },
+    {
+      "version": "v3",
+      "before_status": "pass",
+      "after_status": "pass",
+      "same_candidate_report": true,
+      "same_span_report": true,
+      "same_checks": true,
+      "released_uncovered_characters": 0,
+      "failed_checks": [],
+      "candidate_implementation_sha256": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+      "candidate_report_sha256": "6c62dbb6aebfc464cea836dbda4059734cdcec676e688a1cefd14243665b474f",
+      "span_report_sha256": "441becfaf4dc7aa6f6968f61b89dfa2264e1bbf9fdf348c6b342284a2cfc776a",
+      "corpus_sha256": "30525890b2bd4c6761cdb833459792fabb3266e962ab319ab14b8300dcc06f37"
+    },
+    {
+      "version": "v4",
+      "before_status": "pass",
+      "after_status": "pass",
+      "same_candidate_report": true,
+      "same_span_report": true,
+      "same_checks": true,
+      "released_uncovered_characters": 0,
+      "failed_checks": [],
+      "candidate_implementation_sha256": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+      "candidate_report_sha256": "4601c1024267a475289827c1129252ae479d4bce7bdf28286a8ead58e202815f",
+      "span_report_sha256": "3b9f39c3f11769a356301debef710e621a289f2391c33f293de857656313350a",
+      "corpus_sha256": "b7db6b2947c8f2b78bec38394f20ed534ce7c401a7f0ad6b3892f6fda0873014"
+    },
+    {
+      "version": "v5",
+      "before_status": "fail",
+      "after_status": "fail",
+      "same_candidate_report": true,
+      "same_span_report": true,
+      "same_checks": true,
+      "released_uncovered_characters": 22,
+      "failed_checks": [
+        {
+          "id": "max_literal_leaks",
+          "required": 0,
+          "actual": 3,
+          "status": "fail"
+        }
+      ],
+      "candidate_implementation_sha256": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+      "candidate_report_sha256": "74c8b6b5452508dc6c2fbf6dc632f7d09ab253d7624183fe3773430df230c67e",
+      "span_report_sha256": "8f6fd8a73585d364fc9794b712204a705d8ea4fc2ed0f01e132dac164dd3ab83",
+      "corpus_sha256": "9f1078217f901ee5f1a6dc72ee281c1203fc33eba3d02f03895d7deb4f7132ba"
+    },
+    {
+      "version": "v6",
+      "before_status": "fail",
+      "after_status": "fail",
+      "same_candidate_report": true,
+      "same_span_report": true,
+      "same_checks": true,
+      "released_uncovered_characters": 131,
+      "failed_checks": [
+        {
+          "id": "max_literal_leaks",
+          "required": 0,
+          "actual": 10,
+          "status": "fail"
+        }
+      ],
+      "candidate_implementation_sha256": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+      "candidate_report_sha256": "50de7c303aa4fa8b978aa617af898021affb170fc04f6be23205da1ade9c98f6",
+      "span_report_sha256": "6bdc721c9bfabfd8001d6023e497feed0456eb3bd89ad3f0ef8b4e55b5c63763",
+      "corpus_sha256": "a443eb71b5104f8e5f4b19ea267d857c6140f1bb22a7c33bd38e0e2008d21c9d"
+    },
+    {
+      "version": "v7",
+      "before_status": "fail",
+      "after_status": "fail",
+      "same_candidate_report": true,
+      "same_span_report": true,
+      "same_checks": true,
+      "released_uncovered_characters": 152,
+      "failed_checks": [
+        {
+          "id": "min_recall",
+          "required": 0.9,
+          "actual": 0.888889,
+          "status": "fail"
+        },
+        {
+          "id": "max_literal_leaks",
+          "required": 0,
+          "actual": 12,
+          "status": "fail"
+        }
+      ],
+      "candidate_implementation_sha256": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+      "candidate_report_sha256": "0e5cb5ea6f3c770529fb1abb795430f97d8c5037a4b9cb06f1069958565831de",
+      "span_report_sha256": "623263e7c9253cbca36d7484b19f14c3507ed99044d9979ca6bca513262a6a56",
+      "corpus_sha256": "46b84a020e50e17b3afacfec1716bd9f66e25243a01efb95d0fce9785dbfa30b"
+    }
+  ],
+  "before_commit": "8d3e2277d15f1118fe658d1d18c9fbc9ab3d7c46",
+  "after_commit": "6da28d87e1ed1944dc09e198e343499918995d7d"
+}

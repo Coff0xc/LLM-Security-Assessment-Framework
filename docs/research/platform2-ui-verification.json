@@ -1,0 +1,147 @@
+{
+  "checks": [
+    "UI creates real project",
+    "UI binds actual GitHub repository",
+    "Agent source creates single-view credential",
+    "one-time source token leaves DOM immediately on any navigation",
+    "UI obtains actual exact CI run and criterion",
+    "UI creates task with real accepted condition",
+    "Agent claim alone remains insufficient",
+    "actual CI sync and independent worker produce verified acceptance",
+    "verdict and criterion precede the collapsed technical job details",
+    "evidence reference opens exact timeline event",
+    "mobile reads real persisted project and task",
+    "explicit source revocation in isolated test project",
+    "stale accepted result no longer appears as current",
+    "nine locales switch new pages",
+    "desktop legacy and new routes without horizontal overflow or JS exceptions"
+  ],
+  "layouts": [
+    {
+      "view": "overview",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "projects",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "acceptance",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "observation",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "task",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "content",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "github",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "integration",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "view": "overview",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "projects",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "acceptance",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "observation",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "task",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "content",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "artifact",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "github",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "source",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "history",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "study",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "feedback",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "gate",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "vault",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "policy",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "profiles",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "view": "integration",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

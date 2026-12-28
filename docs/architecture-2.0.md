@@ -2,7 +2,9 @@
 
 [简体中文](architecture-2.0.zh-CN.md) · [Competitive and engineering research](research/forgedan-2.0.md) · [Implemented 1.5 architecture](architecture.md)
 
-Design status — 2026-12-29, proposed architecture and implementation specification. The 2.0 modules, interfaces, storage and acceptance criteria describe staged development. Real delivered 1.5 behavior is documented in the separate release verification record.
+Design status — 2026-12-29, staged architecture and implementation specification. The first production foundation is implemented and subsequent modules remain staged. Delivered 1.5 behavior is documented in the separate release verification record.
+
+The first production foundation is documented in the [platform operator and integration guide](platform2.md), with the versioned API, SQLite storage, independent Worker and exact GitHub CI acceptance flow.
 
 ## 1. Product direction
 

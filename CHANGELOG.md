@@ -5,6 +5,16 @@ All notable changes to FORGEDAN will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — FORGEDAN 2.0 foundation
+
+- Added persistent projects, authorized sources, structured task criteria, metadata event ingestion, durable evaluation jobs, evidence linkage and independent worker execution.
+- Integrated read-only GitHub workflow run and attempt metadata and signed workflow-run delivery projection.
+- Added source-scoped Python and TypeScript metadata collectors and an operator task acceptance workflow.
+- Added localized project and source management, task acceptance, evidence timeline and accessible execution status across all nine interface locales.
+- Fenced concurrent repository source creation and disconnect, and preserved idempotency when GitHub omits the update timestamp.
+- Verified real GitHub CI evidence, installed-wheel resources, service and Worker separation, SDK execution collection, and unchanged frozen quality reports.
+- Retained existing 1.5 protection interfaces and independent content quality gate.
+
 ## Architecture proposal — FORGEDAN 2.0
 
 - Published the bilingual modular-monolith platform design, official competitive and engineering research, and a synthetic SQLite feasibility experiment for scoped events, atomic job persistence, worker leases, recovery and exact CI evidence linkage. Production 2.0 implementation remains a staged plan.

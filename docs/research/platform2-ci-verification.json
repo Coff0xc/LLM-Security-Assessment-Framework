@@ -1,0 +1,81 @@
+{
+  "source": "actual GitHub REST metadata and local SDK runtime",
+  "repository": "Coff0xc/LLM-Security-Assessment-Framework",
+  "run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "observed_at": "2026-12-28T19:53:15+00:00",
+    "repo": "Coff0xc/LLM-Security-Assessment-Framework",
+    "repository_id": 1121525555,
+    "run_id": 52372823477,
+    "sha": "8d3e2277d15f1118fe658d1d18c9fbc9ab3d7c46",
+    "status": "completed"
+  },
+  "agent_received": {
+    "accepted": 5,
+    "conflict": 0,
+    "duplicate": 0,
+    "rejected": 0
+  },
+  "agent_retry": {
+    "accepted": 0,
+    "conflict": 0,
+    "duplicate": 5,
+    "rejected": 0
+  },
+  "worker": {
+    "jobs_processed": 6
+  },
+  "accepted_evaluations": [
+    {
+      "context_digest": "b1ffade9b73f02cc29adf65e1b6020c39a7d11e2122a2ec116b12acebea95d10",
+      "created_at": "2026-12-28T20:12:41.018265+00:00",
+      "criteria": [
+        {
+          "criterion_id": "verify-ci",
+          "evidence_ids": [
+            "03152ca5601545e48a74efdd0c938510"
+          ],
+          "status": "supported"
+        }
+      ],
+      "current": true,
+      "evaluation_id": "973c4bc36cba4cf5870cf2424ddc845b",
+      "job_id": "0bae10f1082f496a97890b6646115ae2",
+      "project_id": "16b5c9d2a1de4863a6e10ce3ea60a367",
+      "reason": "Every required CI execution has independently observed success.",
+      "stale": false,
+      "task_id": "9c054a37b0f142ea8431b7919fdcb26a",
+      "task_revision": 6,
+      "verdict": "accepted"
+    }
+  ],
+  "mismatched_sha_evaluations": [
+    {
+      "context_digest": "eae3a4c9e32da1568f715084dfbc4e51672e515ce42e59df7232635a3a3c9e9b",
+      "created_at": "2026-12-28T20:12:43.393104+00:00",
+      "criteria": [
+        {
+          "criterion_id": "verify-ci",
+          "evidence_ids": [],
+          "status": "insufficient"
+        }
+      ],
+      "current": true,
+      "evaluation_id": "d85e87d18c2e47bc8a0443e2f7699d2c",
+      "job_id": "c9d0d633d6584b39ae90ee36c1fea6e8",
+      "project_id": "16b5c9d2a1de4863a6e10ce3ea60a367",
+      "reason": "Exact CI execution evidence is missing, incomplete or conflicting.",
+      "stale": false,
+      "task_id": "59f28e84543c4294ad832bd47076d0e5",
+      "task_revision": 2,
+      "verdict": "insufficient"
+    }
+  ],
+  "evidence_ids": [
+    "03152ca5601545e48a74efdd0c938510"
+  ],
+  "claims_count": 1,
+  "artifact_count": 1,
+  "events_count": 6
+}

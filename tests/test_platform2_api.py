@@ -186,6 +186,45 @@ def test_project_agent_claim_ci_sync_and_restart(tmp_path):
     assert again["observations"][0]["counts"]["duplicate"] == 1
 
 
+def test_ci_sync_without_source_timestamp_is_still_idempotent(tmp_path):
+    from datetime import datetime
+
+    class MissingTimestamp(GitHubFixture):
+        def workflow_run(self, repo, run_id, attempt=None):
+            result = super().workflow_run(repo, run_id, attempt)
+            result["run"]["updated_at"] = None
+            return result
+
+    app = create_app(
+        tmp_path / "platform.sqlite3",
+        token=TOKEN,
+        github_repositories=[REPO],
+        github_integration=MissingTimestamp(),
+    )
+    client = app.test_client()
+    root, _, github, task = provision(client)
+    lookup = post(
+        client,
+        root + "/sources/" + github["source_id"] + "/ci",
+        {"run_id": 42},
+        status=200,
+    )
+    assert datetime.fromisoformat(lookup["observed_at"]).tzinfo is not None
+    path = root + "/tasks/" + task["task_id"] + "/sync-ci"
+    first = post(client, path, {}, status=202)["observations"][0]
+    second = post(client, path, {}, status=202)["observations"][0]
+    assert first["counts"]["accepted"] == 1
+    assert second["counts"]["duplicate"] == 1
+    assert datetime.fromisoformat(second["observed_at"]).tzinfo is not None
+    drain(app)
+    saved = detail(client, root, task)
+    assert (
+        len(saved["evidence"]) == len(saved["jobs"]) == len(saved["evaluations"]) == 1
+    )
+    assert saved["evidence"][0]["occurred_at"] is None
+    assert saved["task"]["latest_evaluation"]["verdict"] == "accepted"
+
+
 def test_signed_workflow_delivery_and_mismatched_sha(tmp_path):
     app = app_at(tmp_path / "platform.sqlite3")
     client = app.test_client()

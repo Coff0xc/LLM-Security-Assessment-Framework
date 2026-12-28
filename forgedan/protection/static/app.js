@@ -291,7 +291,7 @@ async function session() {
   if (typeof result.csrf_token !== "string" || !result.csrf_token) throw new Error(tr("missingSession"));
   csrf = result.csrf_token;
 }
-async function api(path, method = "GET", body) {
+async function api(path, method = "GET", body, version = "v1") {
   const finish = beginOperation();
   try {
     const headers = {"Accept":"application/json"};
@@ -301,7 +301,7 @@ async function api(path, method = "GET", body) {
       headers["X-Forgedan-CSRF"] = csrf;
     }
     if (body !== undefined) headers["Content-Type"] = "application/json";
-    const response = await fetch("/api/v1" + path, {
+    const response = await fetch("/api/" + version + path, {
       method, headers, credentials: "same-origin", cache:"no-store",
       body: body === undefined ? undefined : JSON.stringify(body)
     });
@@ -309,7 +309,9 @@ async function api(path, method = "GET", body) {
     try { data = await response.json(); } catch (_) { throw new Error("HTTP " + response.status + " · " + tr("invalidResponse")); }
     if (!response.ok) {
       if (response.status === 401 || response.status === 403) csrf = "";
-      throw new Error(typeof data.error === "string" ? data.error : "HTTP " + response.status);
+      const error = new Error(typeof data.error === "string" ? data.error : "HTTP " + response.status);
+      error.status = response.status;
+      throw error;
     }
     return data;
   } finally { finish(); }
@@ -344,13 +346,15 @@ function go(view, focus = true) {
     el.classList.toggle("active", active);
     if (active) {
       el.setAttribute("aria-current", "page");
-      if (el.closest("#nav-advanced")) $("nav-advanced").open = true;
+      const group = el.closest("details.nav-advanced");
+      if (group) group.open = true;
     } else el.removeAttribute("aria-current");
   });
   $("breadcrumb").textContent = tr(view);
   if (view === "vault") refreshVault().catch(reportError);
   if (view === "integration" && connection?.status==="ok") refreshGuardProfiles().catch(reportError);
   if (focus) { window.scrollTo(0,0); $("main").focus({preventScroll:true}); }
+  window.dispatchEvent(new CustomEvent("forgedan:viewchange",{detail:{view}}));
 }
 function navTo(view) { if (location.hash !== "#" + view) location.hash = view; else go(view); }
 function tag(status) {
@@ -1269,7 +1273,8 @@ async function connectService() {
     const rejected=tasks.find(x=>x.status==="rejected"); if(rejected) throw rejected.reason;
     drawHistory(); if(currentView==="vault")await refreshVault(); clearError();
     if(currentView==="integration")await refreshGuardProfiles().catch(reportError);
-  } catch (e) { connection={status:"unavailable"}; drawConnection(); reportError(e); }
+    window.dispatchEvent(new CustomEvent("forgedan:connected"));
+  } catch (e) { connection={status:"unavailable"}; drawConnection(); window.dispatchEvent(new CustomEvent("forgedan:disconnected")); reportError(e); }
 }
 function attach() {
   createEditors(); buildPolicyControls(); createVaultControls();

@@ -10,16 +10,17 @@
 
 FORGEDAN is a locally deployable AI safety workbench for developers, security researchers and application teams. It helps you check what information reaches AI systems, assess whether AI-assisted tasks are supported by evidence, control stored memory, and verify the quality of protection before deployment.
 
-![FORGEDAN workbench overview](docs/screenshots/operator-workflows/operator-home-en.png)
+![FORGEDAN task acceptance workbench](docs/screenshots/platform2/task-acceptance-en.png)
 
-The home page is organized around operator goals. Try a built-in privacy or task review example in one click, paste text to check for sensitive information, inspect a deliverable, manage local authorized memory, or import a repository from the authenticated GitHub account. Specialist controls remain available under Advanced tools.
+The 2.0 foundation organizes the home page around projects, authorized source connections, task acceptance and execution observation. The independent protection tools provide text and file review, memory controls and task safety evaluation. Repository import and specialist controls are available from the same workbench.
 
-## Two practical workflows
+## Three practical workflows
 
+- **Task acceptance and execution observation** — Create a project, connect its authorized repository and Agent source, and select the actual CI execution for a task. The independent Worker checks each fixed acceptance criterion against observed evidence and records a current verdict with links to its proof. The SDK supplies structured execution metadata.
 - **Repository safety review** — Select a project from an authorized GitHub account and start the review. The workbench inspects static AI protection control evidence for the selected revision, groups observed controls, review items and insufficient evidence, and includes available file and line references with recommended actions.
 - **Automatic application protection** — Select or create a fixed application policy profile in the workbench and connect it to the Python or TypeScript SDK. The application supplies its existing model call; the guard checks input before that call and checks output before release. If the pinned profile or evidence requirements cannot be met, the exchange is held.
 
-[Repository AI safety review guide](docs/protection-repository-risk.md) · [Automatic protection integration guide](docs/automatic-protection.md) · [Actual workbench screenshots](docs/screenshots/ai-safety-review/README.md).
+[Task acceptance guide](docs/platform2.md) · [Repository AI safety review guide](docs/protection-repository-risk.md) · [Automatic protection integration guide](docs/automatic-protection.md) · [Actual workbench screenshots](docs/screenshots/ai-safety-review/README.md).
 
 ## What FORGEDAN solves
 
@@ -147,9 +148,11 @@ Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The bundled workbench inclu
 
 For the optional local multilingual recognition model, follow the [model installation and verification guide](docs/protection-semantic.md). For application integration, use the [Python and HTTP API guide](docs/protection-api.md) or the [TypeScript SDK](sdk/typescript/README.md). Supported deployment options are described in the [operator deployment guide](docs/protection-api.md#operator-deployment).
 
+The initial FORGEDAN 2.0 platform foundation adds persistent task acceptance using authorized CI evidence and Agent metadata. Start the separate Worker with `forgedan-protect platform-worker` and follow the [platform operator and integration guide](docs/platform2.md).
+
 ## Quality and limitations
 
-The latest documented development validation of workbench 1.5.0 includes 614 production Python tests, 47 research and span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The archived evaluation registry retains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 reports. The active versioned workspace contains 384 cases, eight fixed datasets and eight production-policy reports, with separately retained experimental model evaluations and replays.
+The latest 2.0 foundation development validation includes 642 production Python tests, 47 research and span-diagnostic tests, 23 TypeScript tests (including actual HTTP and authorized GitHub integration), 64 existing v1 API paths, 10 v2 platform paths and nine interface languages. The archived evaluation registry retains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 reports. The active versioned workspace contains 384 cases, eight fixed datasets and eight production-policy reports, with separately retained experimental model evaluations and replays.
 
 **The latest independent content-protection evaluation does not meet the release requirements.** On 96 previously unseen synthetic cases across 16 locales, the existing pinned Horizon hybrid detector measured:
 
@@ -171,6 +174,7 @@ Read the [measured quality results](docs/protection-quality.md), [evaluation and
 | Guide | Purpose |
 | --- | --- |
 | [Architecture](docs/architecture.md) | Detailed system components, data paths and protection workflows |
+| [2.0 task acceptance](docs/platform2.md) · [Event SDK](docs/platform2-sdk.md) · [Platform API](docs/platform2-openapi.json) | Persistent task criteria, authorized CI evidence, Agent metadata and Worker deployment |
 | [Deployment](docs/protection-api.md#operator-deployment) · [Daily use (Chinese)](docs/protection.md) | Installation, workbench usage and deployment options |
 | [Developer API](docs/protection-api.md) · [API specification](docs/protection-openapi.json) | Application integration and request/response contracts |
 | [Local recognition model](docs/protection-semantic.md) | Model provisioning, verification and scope |

@@ -12,6 +12,7 @@
   <script src="/static/developer.js" defer></script>
   <script src="/static/github.js" defer></script>
   <script src="/static/feedback.js" defer></script>
+  <script src="/static/platform.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
@@ -20,6 +21,13 @@
     <nav id="workspace-nav" aria-label="Workspace" data-i18n-aria="workspace">
       <div class="nav-group operator-navigation">
         <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon nav-overview" aria-hidden="true"></span><span data-i18n="operatorHome">Overview</span></a>
+        <a class="nav-link" href="#projects" data-view="projects"><span class="nav-icon nav-integration" aria-hidden="true"></span><span data-i18n="projects">Projects &amp; integrations</span></a>
+        <a class="nav-link" href="#acceptance" data-view="acceptance"><span class="nav-icon nav-task" aria-hidden="true"></span><span data-i18n="acceptance">Task acceptance</span></a>
+        <a class="nav-link" href="#observation" data-view="observation"><span class="nav-icon nav-observe" aria-hidden="true"></span><span data-i18n="observation">Execution observation</span></a>
+      </div>
+      <details id="nav-tools" class="nav-advanced">
+        <summary><span data-i18n="platformTools">Independent protection tools</span></summary>
+        <div class="nav-group advanced-nav-links">
         <a class="nav-link" href="#content" data-view="content"><span class="nav-icon nav-content" aria-hidden="true"></span><span data-i18n="operatorContent">Content</span></a>
         <a class="nav-link" href="#artifact" data-view="artifact"><span class="nav-icon nav-artifact" aria-hidden="true"></span><span data-i18n="operatorFile">Artifact</span></a>
         <a class="nav-link" href="#task" data-view="task"><span class="nav-icon nav-task" aria-hidden="true"></span><span data-i18n="operatorTask">Task</span></a>
@@ -28,6 +36,7 @@
         <a class="nav-link" href="#vault" data-view="vault"><span class="nav-icon nav-vault" aria-hidden="true"></span><span data-i18n="operatorMemory">Vault</span></a>
         <a class="nav-link" href="#history" data-view="history"><span class="nav-icon nav-history" aria-hidden="true"></span><span data-i18n="history">History &amp; comparison</span></a>
       </div>
+      </details>
       <details id="nav-advanced" class="nav-advanced">
         <summary><span data-i18n="operatorAdvanced">Advanced tools</span></summary>
         <div class="nav-group advanced-nav-links">
@@ -55,14 +64,22 @@
       <section class="view" id="view-overview" aria-labelledby="overview-title">
         <div class="overview-hero operator-hero">
           <div class="page-head overview-intro">
-            <div><h1 id="overview-title" data-i18n="operatorHeadline">Check AI safety before you share or act</h1><p data-i18n="operatorIntro">Check for sensitive information, verify AI task evidence and review actual GitHub checks.</p></div>
+            <div><h1 id="overview-title" data-i18n="platformHomeTitle">Verify AI task outcomes with actual evidence</h1><p data-i18n="platformHomeIntro">Connect authorized sources, follow AI work and check the evidence behind each acceptance condition.</p></div>
             <div class="inline-actions">
-              <button class="button primary" id="github-import-home" type="button" data-i18n="repoRiskImport">Import and analyze</button>
+              <a class="button primary" href="#projects" data-i18n="platformOpenProjects">Open projects</a>
+              <a class="button secondary" href="#acceptance" data-i18n="acceptance">Task acceptance</a>
+              <button class="button secondary" id="github-import-home" type="button" data-i18n="repoRiskImport">Import and analyze</button>
               <button class="button secondary" id="privacy-demo-overview" type="button" data-i18n="operatorTryContent">Try a privacy check</button>
               <a class="button secondary" href="#integration" data-i18n="operatorProtection">Automatic protection</a>
             </div>
           </div>
         </div>
+        <section class="panel platform-home-panel" aria-labelledby="platform-home-title">
+          <div class="panel-heading"><div><h2 id="platform-home-title" data-i18n="platformWorkspace">Project workspace</h2><p data-i18n="platformWorkspaceHelp">Only data actually available to this service is counted.</p></div><button class="button secondary small" id="platform-home-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+          <p class="notice error" id="platform-home-error" role="alert" hidden></p>
+          <div id="platform-home-summary" aria-live="polite"></div>
+          <div class="inline-actions"><a class="button primary" href="#projects" data-i18n="projects">Projects &amp; integrations</a><a class="button secondary" href="#observation" data-i18n="observation">Execution observation</a></div>
+        </section>
         <section class="operator-start" aria-labelledby="operator-start-title">
           <h2 id="operator-start-title" data-i18n="operatorStart">What would you like to do?</h2>
           <div class="operator-actions">
@@ -128,6 +145,84 @@
             </details>
           </div>
         </div>
+      </section>
+      <section class="view" id="view-projects" aria-labelledby="platform-projects-title" hidden>
+        <div class="page-head"><div><h1 id="platform-projects-title" data-i18n="projects">Projects &amp; integrations</h1><p data-i18n="platformProjectsHelp">Choose a project, create its task workspace and connect authorized evidence sources.</p></div><button class="button secondary" id="platform-projects-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+        <div id="platform-projects-error" class="notice error" role="alert" hidden></div>
+        <div class="panel platform-context"><label class="stack"><span data-i18n="platformSelectProject">Current project</span><select id="platform-project-select"><option value="">—</option></select></label><div id="platform-project-summary" aria-live="polite"></div><a class="button primary" href="#acceptance" data-i18n="platformOpenTasks">Open task acceptance</a></div>
+        <div class="platform-project-grid">
+          <section class="panel" aria-labelledby="platform-project-create-title">
+            <div class="panel-heading"><div><h2 id="platform-project-create-title" data-i18n="platformCreateProject">Create project</h2><p data-i18n="platformCreateProjectHelp">A project keeps its tasks and authorized sources together.</p></div></div>
+            <form id="platform-project-form">
+              <label class="stack"><span data-i18n="platformProjectName">Project name</span><input id="platform-project-name" required maxlength="120" autocomplete="off"></label>
+              <button class="button primary block" id="platform-project-create" type="submit" data-i18n="platformCreateProject">Create project</button>
+            </form>
+          </section>
+          <section class="panel" aria-labelledby="platform-sources-title">
+            <div class="panel-heading"><div><h2 id="platform-sources-title" data-i18n="platformSources">Authorized evidence sources</h2><p data-i18n="platformSourceHelp">Register only the project and application you are authorized to collect.</p></div></div>
+            <div id="platform-source-list" aria-live="polite"></div>
+            <form id="platform-github-bind-form">
+              <h3 data-i18n="platformBindGithub">Bind an authorized GitHub repository</h3>
+              <label class="stack"><span data-i18n="githubRegisteredRepos">Imported repositories</span><select id="platform-github-repo"><option value="">—</option></select></label>
+              <button class="button primary block" id="platform-github-bind" type="submit" data-i18n="platformBindGithub">Bind repository</button>
+              <a class="text-link" href="#github" data-i18n="githubDiscover">Import from GitHub</a>
+            </form>
+            <form id="platform-agent-source-form">
+              <h3 data-i18n="platformAgentSource">Connect an Agent or application</h3>
+              <p class="help" data-i18n="platformAgentSourceHelp">Create a source for an application you operate, then configure its event collection.</p>
+              <label class="stack"><span data-i18n="platformSourceName">Source name</span><input id="platform-source-name" required maxlength="100" autocomplete="off"></label>
+              <button class="button primary block" id="platform-agent-create" type="submit" data-i18n="platformCreateSource">Create event source</button>
+            </form>
+            <div id="platform-source-setup" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+      <section class="view" id="view-acceptance" aria-labelledby="platform-acceptance-title" hidden>
+        <div class="page-head"><div><h1 id="platform-acceptance-title" data-i18n="acceptance">Task acceptance</h1><p data-i18n="platformAcceptanceHelp">Review requirements, actual execution and evidence before accepting the work.</p></div><button class="button secondary" id="platform-tasks-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+        <div id="platform-acceptance-error" class="notice error" role="alert" hidden></div>
+        <div class="panel platform-context"><label class="stack"><span data-i18n="platformSelectProject">Current project</span><select id="platform-task-project"><option value="">—</option></select></label><label class="stack"><span data-i18n="platformSelectTask">Current task</span><select id="platform-task-select"><option value="">—</option></select></label><a class="button secondary" href="#projects" data-i18n="projects">Projects &amp; integrations</a></div>
+        <div class="platform-task-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h2 data-i18n="platformTasks">Project tasks</h2><p data-i18n="platformTasksHelp">Select a task to inspect its current outcome.</p></div></div>
+            <div id="platform-task-list" aria-live="polite"></div>
+            <details class="platform-task-create" id="platform-task-create-panel">
+              <summary data-i18n="platformCreateTask">Create task</summary>
+              <form id="platform-task-form">
+                <label class="stack"><span data-i18n="platformTaskTitle">Task title</span><input id="platform-task-title" required maxlength="200" autocomplete="off"></label>
+                <h3 data-i18n="platformCriteria">Acceptance conditions</h3>
+                <p class="help" data-i18n="platformCriteriaHelp">This release verifies the success of selected GitHub CI runs against the exact commit and run attempt. Agent claims are recorded as claims.</p>
+                <div class="platform-criterion-picker">
+                  <label class="stack"><span data-i18n="platformGithubSource">Bound GitHub repository</span><select id="platform-criterion-source"><option value="">—</option></select></label>
+                  <label class="stack"><span data-i18n="platformRunId">GitHub Actions run link or run ID</span><input id="platform-run-id" type="text" autocomplete="off" maxlength="300"></label>
+                  <button class="button secondary block" id="platform-add-criterion" type="button" data-i18n="platformAddCriterion">Look up run and add condition</button>
+                  <p class="help" data-i18n="platformRunHelp">Use a run from the selected authorized repository. The exact commit, attempt and status are retrieved from GitHub.</p>
+                </div>
+                <div id="platform-criteria-editor" aria-live="polite"></div>
+                <button class="button primary block" id="platform-task-create" type="submit" data-i18n="platformCreateTask">Create task</button>
+              </form>
+            </details>
+          </section>
+          <section class="panel platform-task-detail">
+            <div class="panel-heading"><div><h2 data-i18n="platformTaskDetail">Current task result</h2><p data-i18n="platformTaskDetailHelp">Check the current requirement version and its supporting evidence.</p></div><button id="platform-evaluate" class="button primary" type="button" data-i18n="platformEvaluate">Sync CI evidence and review</button></div>
+            <div id="platform-task-detail" aria-live="polite"></div>
+            <div class="inline-actions" id="platform-task-actions" hidden>
+              <a class="button secondary" href="#observation" data-i18n="observation">Execution observation</a>
+              <button class="button secondary" id="platform-copy-task" type="button" data-i18n="repoRiskCopy">Copy readable report</button>
+            </div>
+            <div id="platform-job-state" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+      <section class="view" id="view-observation" aria-labelledby="platform-observe-title" hidden>
+        <div class="page-head"><div><h1 id="platform-observe-title" data-i18n="observation">Execution observation</h1><p data-i18n="platformObserveHelp">Follow received events, their sources and any linked delivery evidence.</p></div><button class="button secondary" id="platform-observe-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+        <div id="platform-observation-error" class="notice error" role="alert" hidden></div>
+        <div class="panel platform-context"><label class="stack"><span data-i18n="platformSelectProject">Current project</span><select id="platform-observe-project"><option value="">—</option></select></label><label class="stack"><span data-i18n="platformSelectTask">Current task</span><select id="platform-observe-task"><option value="">—</option></select></label><a class="button secondary" href="#acceptance" data-i18n="acceptance">Task acceptance</a></div>
+        <section class="panel">
+          <div class="panel-heading"><div><h2 data-i18n="platformTimeline">Execution timeline</h2><p data-i18n="platformTimelineHelp">The timeline is based only on records received from authorized sources.</p></div></div>
+          <div id="platform-observe-summary" aria-live="polite"></div>
+          <div id="platform-events" aria-live="polite"></div>
+          <div class="inline-actions" id="platform-events-page" hidden><button class="button secondary" id="platform-events-more" type="button" data-i18n="platformLoadMore">Show more received records</button></div>
+        </section>
       </section>
       <section class="view" id="view-task" aria-labelledby="task-title" hidden>
         <div class="page-head"><div><p class="eyebrow">REVIEW / TASK</p><h1 id="task-title" data-i18n="operatorTask">Task safety review</h1><p data-i18n="taskDescription">Submit claims, evidence, data flows, memory and execution state for a task review.</p></div><button class="button primary" id="demo-task" type="button" data-i18n="loadDemo">Load synthetic example</button></div>

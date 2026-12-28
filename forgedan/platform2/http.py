@@ -99,6 +99,10 @@ class PlatformGitHub:
             return self.workflow.disconnect(canonical)
 
     def lookup(self, source, run_id, attempt=None):
+        row, _ = self._lookup(source, run_id, attempt)
+        return row
+
+    def _lookup(self, source, run_id, attempt=None):
         if not source["active"] or source["kind"] != "github":
             raise ValueError("An active GitHub source is required")
         canonical = self.workflow.workspace.require_repo(source["repo"])
@@ -117,6 +121,7 @@ class PlatformGitHub:
             or repository.get("disabled")
         ):
             raise ValueError("GitHub run identity or access could not be verified")
+        source_time = run.get("updated_at") or None
         return {
             "repo": repository["full_name"],
             "repository_id": repository["id"],
@@ -125,9 +130,8 @@ class PlatformGitHub:
             "attempt": run["attempt"],
             "status": run["status"],
             "conclusion": run["conclusion"],
-            "observed_at": run.get("updated_at")
-            or datetime.now(timezone.utc).isoformat(),
-        }
+            "observed_at": source_time or datetime.now(timezone.utc).isoformat(),
+        }, source_time
 
     @staticmethod
     def observation(task_id, row, *, delivery_id=None):
@@ -188,9 +192,16 @@ class PlatformGitHub:
             try:
                 if not source:
                     raise ValueError("Active repository source is unavailable")
-                row = self.lookup(source, criterion["run_id"], criterion["attempt"])
+                row, source_time = self._lookup(
+                    source, criterion["run_id"], criterion["attempt"]
+                )
+                # Local collection time is suitable for display. Only the source's
+                # own time is part of the persistent event identity and digest.
+                projection = {**row, "observed_at": source_time}
                 result = self.store.ingest_trusted(
-                    project_id, source["source_id"], [self.observation(task_id, row)]
+                    project_id,
+                    source["source_id"],
+                    [self.observation(task_id, projection)],
                 )
                 observations.append({"source_id": source["source_id"], **row, **result})
             except ValueError as exc:

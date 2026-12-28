@@ -10,16 +10,17 @@
 
 FORGEDAN 是一款可在本地部署的 AI 安全工作台，面向开发者、安全研究员和应用团队。它帮助用户检查 AI 接收或生成的信息，依据证据评估 AI 辅助任务，控制长期记忆的使用，并在部署前验证防护质量。
 
-![FORGEDAN 工作台概览](docs/screenshots/operator-workflows/operator-home-zh.png)
+![FORGEDAN 任务验收工作台](docs/screenshots/platform2/task-acceptance-zh.png)
 
-首页按操作目标组织功能。可以一键体验隐私检测或任务审查样例，也可以粘贴文本、检查交付文件、管理经过授权的本地记忆，或从已登录的 GitHub 账户导入仓库。专门的研究和配置功能集中在高级工具中。
+2.0 首批生产基础围绕项目、授权来源接入、任务验收和执行观测组织首页。独立防护工具提供文本与文件检查、记忆管理和任务安全评估，同一工作台保留仓库导入与高级工具。
 
-## 两条实际使用路径
+## 三条实际使用路径
 
+- **任务验收与执行观测** — 创建项目并接入授权仓库和 Agent 来源，为任务选择实际 CI 运行。独立 Worker 根据观察证据核对固定验收条件，保存当前结论及关联证据。SDK 提交结构化执行元数据。
 - **仓库安全分析** — 从已授权 GitHub 账户选择项目并发起分析。工作台读取指定版本的静态 AI 防护控制证据，按已观察、需要确认和证据不足展示检查结果、能够定位的文件与行号，以及建议的修复动作。
 - **应用自动防护** — 在工作台使用当前安全策略创建或选择应用配置，将固定版本的配置接入 Python 或 TypeScript SDK。宿主应用通过防护适配器执行已有的模型调用，输入未获放行时停止请求，输出未获放行时暂停交付。当策略版本或证据不符合要求时，流程暂停交付。
 
-[仓库 AI 安全分析指南](docs/protection-repository-risk.md) · [自动防护接入指南](docs/automatic-protection.md) · [实际工作台截图](docs/screenshots/ai-safety-review/README.md)。
+[任务验收指南](docs/platform2.zh-CN.md) · [仓库 AI 安全分析指南](docs/protection-repository-risk.md) · [自动防护接入指南](docs/automatic-protection.md) · [实际工作台截图](docs/screenshots/ai-safety-review/README.md)。
 
 | 仓库 AI 安全分析 | 接入自动防护 |
 | --- | --- |
@@ -151,9 +152,11 @@ forgedan-protect serve
 
 可选多语言本地识别模型的安装方法见[模型安装与验证指南](docs/protection-semantic.md)。应用开发者可使用 [Python 与 HTTP API 指南](docs/protection-api.md) 或 [TypeScript SDK](sdk/typescript/README.md)。其他部署方式见[部署与使用手册](docs/protection.md)。
 
+FORGEDAN 2.0 首批生产基础加入授权 CI 证据及 Agent 元数据的持久化任务验收。使用 `forgedan-protect platform-worker` 启动独立 Worker，参阅[平台操作与接入指南](docs/platform2.zh-CN.md)。
+
 ## 质量与能力边界
 
-工作台 1.5.0 最新开发验证包括 614 项生产 Python 测试、47 项研究与跨度诊断测试、15 项 TypeScript 测试、63 个 API 路径及九种界面语言。历史评估库已归档，保留 998 个合成样本、17 个固定数据集及 66 份报告。当前版本工作区已录入 384 项样本、8 个固定数据集、8 份生产策略评测报告，并保留独立的模型实验及复验证据。
+2.0 首批生产基础最新开发验证包括 642 项生产 Python 测试、47 项研究与跨度诊断测试、23 项 TypeScript 测试（含真实 HTTP 与授权 GitHub 接入）、64 个现有 v1 API 路径、10 个 v2 平台路径及九种界面语言。历史评估库已归档，保留 998 个合成样本、17 个固定数据集及 66 份报告。当前版本工作区已录入 384 项样本、8 个固定数据集、8 份生产策略评测报告，并保留独立的模型实验及复验证据。
 
 **最新独立内容防护评测尚未达到发布要求。** 在覆盖 16 种语言、96 项此前未参与开发调优的合成样本中，当前固定 Horizon 混合检测结果如下。
 
@@ -175,6 +178,7 @@ forgedan-protect serve
 | 文档 | 内容 |
 | --- | --- |
 | [产品架构](docs/architecture.zh-CN.md) | 详细系统组成、数据路径与保护流程 |
+| [2.0 任务验收](docs/platform2.zh-CN.md) · [事件 SDK](docs/platform2-sdk.md) · [平台 API](docs/platform2-openapi.json) | 持久验收条件、授权 CI 证据、Agent 元数据和 Worker 部署 |
 | [部署与使用](docs/protection.md) | 安装、工作台操作和部署方案 |
 | [开发者 API](docs/protection-api.md) · [API 规范](docs/protection-openapi.json) | 应用接入及请求、响应契约 |
 | [本地识别模型](docs/protection-semantic.md) | 模型安装、验证和检测范围 |
