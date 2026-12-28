@@ -23,6 +23,8 @@ The client covers content and artifact inspection, versioned profiles, release g
 
 Task inputs support optional `Claim.source` attribution and `TaskPolicy.require_claim_sources`. Set the strict policy when your application records the source of each claim. Supply current observations with the matching permitted source, subject and field. The assessment holds missing or conflicting source evidence for review, and task recovery remains subject to the resulting claim checks.
 
+For a conclusive recovery effect, set `TaskPolicy.require_recovery_evidence` and supply `TaskInput.recovery.effect_evidence_id`. Reference a current evidence row with the task ID as `subject`, `recovery_effect` as `field`, and the same effect as `recovery.evidence`. The service checks the permitted source, freshness, superseding observations and conflicting evidence. An explicit reference is checked even with the strict policy disabled. A revoked authorization flag produces `stop` regardless of whether the task reports interruption. Verify actual effect and authorization in your application before acting. See the [Protection API guide](../../docs/protection-api.md) for the contract.
+
 Content policies can optionally pin an operator-provisioned local semantic entity model. Supply the actual lowercase SHA-256 fingerprints recorded when provisioning the model and recognition backend.
 
 ```ts

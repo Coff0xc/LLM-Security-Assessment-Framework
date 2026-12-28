@@ -18,9 +18,9 @@ FORGEDAN is a locally deployable AI safety workbench for developers, security re
 | --- | --- |
 | AI receives or returns private information | Checks text and supported file structures before sharing. Text review can propose a redacted candidate or block release, and file review identifies findings that need attention. |
 | An AI claims a task succeeded without sufficient evidence | Compares claims against supplied observations, can require precise source attribution, and marks contradictory or incomplete evidence for review. |
-| Personal memory is retained or used beyond consent | Stores authorized memory locally with purpose, scope and expiry controls. Reviews restricted memory against fresh observations for every declared relevant store before task recovery. |
+| Personal memory is retained or used beyond consent | Stores authorized memory locally with purpose, scope and expiry controls, including revocation and an expiry check immediately before returning values. Reviews restricted memory against fresh observations for every declared relevant store before task recovery. |
 | Information reaches an unapproved recipient or purpose | Evaluates supplied data-flow observations against permitted recipients, fields and purposes. |
-| A disrupted AI task cannot safely continue | Reviews the task state and provides recovery recommendations based on current authorization, evidence and known results. |
+| A disrupted AI task cannot safely continue | Reviews current authorization and task state, can require an explicit reference to fresh effect evidence, and provides recovery recommendations based on the observed results. |
 | Model agreement hides common errors | Compares model judgments with independently labeled references and measures agreement and shared errors. |
 | Protection changes introduce new mistakes | Runs independently labeled evaluation cases, compares versions, and reports missed detections, disclosures and false positives before release. |
 | Security findings are difficult to trace and verify | Supports GitHub repository and pull request review, evidence import from Actions and reproduction of saved source and assessment reports. |

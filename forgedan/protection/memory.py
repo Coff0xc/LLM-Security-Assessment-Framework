@@ -514,6 +514,21 @@ class MemoryVault:
                     db, identifier, "integrity_failed", metadata["revision"], now
                 )
                 return {**result, "reason": "Memory integrity verification failed"}
+            # Opening a value can take time. Verify consent again at the point
+            # of release while the same transaction still owns the entry.
+            release_time = _now()
+            now = release_time.isoformat()
+            result["observed_at"] = now
+            if _date(metadata["expires_at"], "expires_at") <= release_time:
+                self._expire(db, now)
+                metadata = self._lookup(db, identifier)
+                self._audit(db, identifier, "denied", metadata["revision"], now)
+                return {
+                    **result,
+                    "state": "absent",
+                    "metadata": metadata,
+                    "reason": "Memory is expired",
+                }
             self._audit(db, identifier, "retrieved", metadata["revision"], now)
             return {
                 **result,

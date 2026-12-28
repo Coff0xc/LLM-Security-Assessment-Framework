@@ -1,5 +1,31 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 第九轮产品保护 · 2026-12-28
+
+任务恢复增加可选的 `policy.require_recovery_evidence` 和 `recovery.effect_evidence_id`。严格策略要求将确定的操作结果绑定至同任务、同字段、许可来源的当前观察，当前反证使检查失败，缺失或未解决的冲突使状态保持未知。旧版本两个实际失败场景已复现并修复。撤销授权且报告没有中断的任务由 `pass/not_needed` 变为 `fail/stop`；最新可信观察明确反驳完成结果时由 `pass/review_existing_result` 变为 `fail/review_state`。该检查依赖应用提交的观察及时间，宿主或操作者仍负责确认外部操作的实际结果。
+
+记忆读取在返回值前再次核对授权到期时间。相同的可控时钟实验中，旧安装包在读取期间授权到期仍返回值并保留 active 记录；候选返回拒绝，原事务清除活动值、标记 expired、更新版本并留下到期和拒绝审计。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| Python | 614 项通过，含真实本地 Horizon 模型，沿用 CI 对 `tests/test_fitness.py` 的排除 |
+| TypeScript | 15 项通过，含真实回环 HTTP 与授权 GitHub 只读联动 |
+| 工作台 | 九语言真实 Chrome 表单导入导出，证据缺失/支持/明确反驳产生 unknown/pass/fail，无 JavaScript 异常 |
+| 任务恢复 | Python SDK 经实际 HTTP 的 9 个合成案例，双输入基线及候选证据已保留 |
+| 认知安全 | 独立审查 1,200 个合成跨来源事实案例，80 pass、312 fail、808 unknown，符合独立判定预期，无额外错误放行 |
+| 记忆保护 | 单独 19 项记忆测试通过，旧安装包与候选 SQLite 实测及边界回归通过 |
+| 静态检查 | Black 152 个 Python 文件、原 Flake8 规则、界面 JavaScript 语法检查通过 |
+| 独立安装 | 35 个保护模块及界面文件字节一致，63 个 API 路径与 OpenAPI 一致，任务恢复 unknown/pass/fail 和记忆到期拒绝均实测通过 |
+
+English summary. Round nine binds asserted recovery effects to current, authorized observations using an optional strict policy. Contradictory observations and withdrawn recovery authorization block unsupported outcomes. The vault repeats the expiry check just before releasing the value. The same-input baseline and candidate comparisons, 614 Python tests, all 15 TypeScript tests, and nine-locale workbench runs reproduce these changes. External effects still require evidence supplied by the host application.
+
+实测证据位于 `dist/flywheel/round9/` 的 `recovery-binding-baseline.json`、`recovery-binding-verification.json`、`recovery-binding-ui.json`、`recovery-binding-ui.png`、`memory-release-baseline.json`、`memory-release-candidate.json`、`claim-source-independent-audit.json` 与 `product-python-ci.log`。
+
+候选分发包保存在 `dist/flywheel/round9/product-package/`。
+
+- `forgedan-1.2.0-py3-none-any.whl` SHA-256 `84d6bfa4c6ff22d42f32b5364652c7b11498ee074925a337bf4b4aa6541ea95d`
+- `forgedan-protection-1.4.0.tgz` SHA-256 `8fb7bbeb137597f5b9becc04664512b0b2ea4acb2d89dbfdf92ffbe4596dd63a`
+
 ## 第八轮离线多模型研究 · 2026-12-28
 
 第八轮使用固定官方 GLiNER2-PII 与 GLiNER2-Guardrails-PII-Multi 两个 Apache-2.0 检查点，完成本机 CPU 实际开发集及独立留出评测。两套权重均为 1,228,421,964 字节，并在运行前后核验所有实际使用的模型资产。研究包含 PII-only 的六组固定分词和置信度配置、Guardrails 默认配置、现有 Horizon 的限定凭据与政府身份类别融合。

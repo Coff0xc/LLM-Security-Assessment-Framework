@@ -105,6 +105,30 @@ def test_expiry_on_boundary_and_cas_makes_expiration_durable(tmp_path, clock):
     assert [r["action"] for r in vault.audit()].count("expired") == 1
 
 
+def test_retrieval_rechecks_consent_after_opening_value(tmp_path, clock, monkeypatch):
+    path = tmp_path / "vault.sqlite"
+    vault = MemoryVault(path)
+    fact = _fact(clock)
+    meta = vault.create(fact)
+    original_open = memory._open_value
+
+    def delayed_open(cipher, stored, metadata):
+        value = original_open(cipher, stored, metadata)
+        clock[0] += timedelta(hours=1)
+        return value
+
+    monkeypatch.setattr(memory, "_open_value", delayed_open)
+    result = vault.retrieve(_lookup(meta))
+    assert not result["authorized"] and result["state"] == "absent"
+    assert "value" not in result and result["metadata"]["status"] == "expired"
+    assert result["observed_at"] == clock[0].isoformat()
+    with sqlite3.connect(str(path)) as db:
+        assert db.execute(
+            "SELECT value,status,revision FROM protection_memory"
+        ).fetchone() == (None, "expired", 2)
+    assert [r["action"] for r in vault.audit()] == ["denied", "expired", "created"]
+
+
 def test_update_requires_fresh_consent_and_replaces_scope(tmp_path, clock):
     vault = MemoryVault(tmp_path / "vault.sqlite")
     fact = _fact(clock)

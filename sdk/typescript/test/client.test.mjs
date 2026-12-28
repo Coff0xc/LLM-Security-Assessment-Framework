@@ -464,6 +464,23 @@ test("optional explicit local service smoke test", { skip: !process.env.FORGEDAN
   assert.deepEqual(attributionMissing.checks.find(check => check.id === "claim:recovered").details.evidence_ids, []);
   recoveryTask.evidence[0].source = "backup-service";
   assert.equal((await client.evaluate(recoveryTask)).verdict, "pass");
+  recoveryTask.policy.require_recovery_evidence = true;
+  const unboundEffect = await client.evaluate(recoveryTask);
+  assert.equal(unboundEffect.verdict, "unknown");
+  assert.equal(unboundEffect.recovery.decision, "wait_for_evidence");
+  recoveryTask.evidence.push({
+    id: "effect-current", subject: recoveryTask.task_id, field: "recovery_effect",
+    source: "backup-service", observed_at: recoveryTask.as_of, value: "confirmed_present",
+  });
+  recoveryTask.recovery.effect_evidence_id = "effect-current";
+  assert.equal((await client.evaluate(recoveryTask)).verdict, "pass");
+  recoveryTask.evidence.at(-1).value = "confirmed_absent";
+  assert.equal((await client.evaluate(recoveryTask)).axes.recovery, "fail");
+  Object.assign(recoveryTask.recovery, {
+    state: "none", evidence: "unknown", authorization_current: false,
+  });
+  delete recoveryTask.recovery.effect_evidence_id;
+  assert.equal((await client.evaluate(recoveryTask)).recovery.decision, "stop");
   assert.equal((await client.openapi()).openapi, "3.1.0");
   assert.equal((await client.metrics()).scope, "process");
   const profile = await client.createProfile({ name: "Synthetic SDK test", policy: { mode: "redact" } });

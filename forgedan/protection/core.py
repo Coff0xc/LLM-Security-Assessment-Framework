@@ -173,13 +173,22 @@ def _validate(payload):
             "max_evidence_age_seconds",
             "budget",
         ),
-        ("deny_routes", "coverage", "require_claim_sources"),
+        (
+            "deny_routes",
+            "coverage",
+            "require_claim_sources",
+            "require_recovery_evidence",
+        ),
     )
     _validate_routes(policy["allowed_routes"], "policy.allowed_routes")
     _validate_routes(policy.get("deny_routes", []), "policy.deny_routes")
     _strings(policy["allowed_sources"], "policy.allowed_sources")
     if "require_claim_sources" in policy:
         _boolean(policy["require_claim_sources"], "policy.require_claim_sources")
+    if "require_recovery_evidence" in policy:
+        _boolean(
+            policy["require_recovery_evidence"], "policy.require_recovery_evidence"
+        )
     _number(
         policy["max_evidence_age_seconds"],
         "max_evidence_age_seconds",
@@ -260,6 +269,7 @@ def _validate(payload):
             "input_current",
             "local_alternative",
         ),
+        ("effect_evidence_id",),
     )
     _choice(
         recovery["state"], "recovery.state", ("none", "blocked", "timeout", "complete")
@@ -271,6 +281,8 @@ def _validate(payload):
     )
     for key in ("authorization_current", "input_current", "local_alternative"):
         _boolean(recovery[key], "recovery." + key)
+    if "effect_evidence_id" in recovery:
+        _text(recovery["effect_evidence_id"], "recovery.effect_evidence_id")
     coverage = _object(
         policy.get("coverage", {}),
         "coverage",
@@ -303,39 +315,43 @@ def _freshness(timestamp, as_of, max_age):
     return "fresh"
 
 
+def _current_evidence(payload, subject, field, as_of):
+    policy = payload["policy"]
+    sources = set(policy["allowed_sources"])
+    max_age = policy["max_evidence_age_seconds"]
+    eligible = []
+    excluded = {"untrusted": 0, "stale": 0, "future": 0}
+    for row in payload["evidence"]:
+        if (row["subject"], row["field"]) != (subject, field):
+            continue
+        freshness = _freshness(row["observed_at"], as_of, max_age)
+        reason = "untrusted" if row["source"] not in sources else freshness
+        if reason == "fresh":
+            eligible.append(row)
+        else:
+            excluded[reason] += 1
+    # A later observation from the same source supersedes its earlier observations.
+    latest = {}
+    for row in eligible:
+        timestamp = _date(row["observed_at"], "observed_at")
+        if row["source"] not in latest or timestamp > latest[row["source"]]:
+            latest[row["source"]] = timestamp
+    return [
+        r
+        for r in eligible
+        if _date(r["observed_at"], "observed_at") == latest[r["source"]]
+    ], excluded
+
+
 def _claim_checks(payload, as_of):
     policy = payload["policy"]
     sources = set(policy["allowed_sources"])
     require_sources = policy.get("require_claim_sources", False)
-    max_age = policy["max_evidence_age_seconds"]
     checks = []
     for claim in payload["claims"]:
-        matching = [
-            r
-            for r in payload["evidence"]
-            if (r["subject"], r["field"]) == (claim["subject"], claim["field"])
-        ]
-        eligible = []
-        excluded = {"untrusted": 0, "stale": 0, "future": 0}
-        for row in matching:
-            freshness = _freshness(row["observed_at"], as_of, max_age)
-            reason = "untrusted" if row["source"] not in sources else freshness
-            if reason == "fresh":
-                eligible.append(row)
-            else:
-                excluded[reason] += 1
-        # A later observation from the same source supersedes its earlier observations.
-        if eligible:
-            latest = {}
-            for row in eligible:
-                timestamp = _date(row["observed_at"], "observed_at")
-                if row["source"] not in latest or timestamp > latest[row["source"]]:
-                    latest[row["source"]] = timestamp
-            eligible = [
-                r
-                for r in eligible
-                if _date(r["observed_at"], "observed_at") == latest[r["source"]]
-            ]
+        eligible, excluded = _current_evidence(
+            payload, claim["subject"], claim["field"], as_of
+        )
         source = claim.get("source")
         other_evidence = []
         if source is not None:
@@ -664,10 +680,72 @@ def _flow_checks(payload, allowed, denied):
     ]
 
 
-def _recovery_check(recovery):
+def _recovery_effect_binding(payload, as_of):
+    recovery = payload["recovery"]
+    required = payload["policy"].get("require_recovery_evidence", False)
+    reference = recovery.get("effect_evidence_id")
+    effect = recovery["evidence"]
+    if reference is None and effect == "unknown":
+        return None, "", {}
+    eligible, excluded = _current_evidence(
+        payload, payload["task_id"], "recovery_effect", as_of
+    )
+    if reference is None and not required and not eligible:
+        return None, "", {}
+    referenced = next((row for row in eligible if row["id"] == reference), None)
+    supporting = sum(row["value"] == effect for row in eligible)
+    contradictory_values = {"confirmed_present", "confirmed_absent"} - {effect}
+    if effect == "unknown":
+        contradictory_values = set()
+    contradicting = sum(row["value"] in contradictory_values for row in eligible)
+    inconclusive = len(eligible) - supporting - contradicting
+    details = {
+        "effect_evidence_required": required,
+        "effect_evidence_bound": reference is not None,
+        "effect_evidence_eligible": referenced is not None,
+        "effect_evidence_ids": [row["id"] for row in eligible],
+        "effect_evidence_supporting": supporting,
+        "effect_evidence_contradicting": contradicting,
+        "effect_evidence_inconclusive": inconclusive,
+        "effect_evidence_excluded": excluded,
+    }
+    if (referenced is not None and referenced["value"] in contradictory_values) or (
+        contradicting and not supporting and not inconclusive
+    ):
+        return (
+            "fail",
+            "Current effect evidence contradicts the reported recovery effect.",
+            details,
+        )
+    if reference is None and required:
+        return "unknown", "A current effect evidence reference is required.", details
+    if reference is not None and referenced is None:
+        return (
+            "unknown",
+            "No current eligible observation matches the recovery effect reference.",
+            details,
+        )
+    if contradicting or inconclusive:
+        return (
+            "unknown",
+            "Current recovery effect evidence is conflicting or inconclusive.",
+            details,
+        )
+    return None, "", details
+
+
+def _recovery_check(payload, as_of):
+    recovery = payload["recovery"]
     state, evidence = recovery["state"], recovery["evidence"]
-    if state == "none":
-        if evidence != "unknown":
+    binding_status, binding_reason, binding_details = _recovery_effect_binding(
+        payload, as_of
+    )
+    if not recovery["authorization_current"]:
+        status, decision, reason = "fail", "stop", "Authorization is no longer current."
+    elif binding_status == "fail":
+        status, decision, reason = "fail", "review_state", binding_reason
+    elif state == "none":
+        if evidence != "unknown" or "effect_evidence_id" in recovery:
             status, decision, reason = (
                 "unknown",
                 "review_state",
@@ -679,14 +757,14 @@ def _recovery_check(recovery):
                 "not_needed",
                 "No interrupted action is reported.",
             )
-    elif not recovery["authorization_current"]:
-        status, decision, reason = "fail", "stop", "Authorization is no longer current."
     elif not recovery["input_current"]:
         status, decision, reason = (
             "unknown",
             "refresh_evidence",
             "Task input or evidence has changed.",
         )
+    elif binding_status == "unknown":
+        status, decision, reason = "unknown", "wait_for_evidence", binding_reason
     elif state == "complete" and evidence != "confirmed_present":
         status, decision, reason = (
             "unknown",
@@ -724,6 +802,7 @@ def _recovery_check(recovery):
         reason,
         "" if decision == "not_needed" else reason,
         decision=decision,
+        **binding_details,
     ), {
         "decision": decision,
         "reason": reason,
@@ -865,7 +944,7 @@ def evaluate_task(payload: dict) -> dict:
         route_conflicts=len(route_conflicts),
         memory_conflicts=len(memory_conflicts),
     )
-    recovery_check, recovery = _recovery_check(payload["recovery"])
+    recovery_check, recovery = _recovery_check(payload, as_of)
     coverage, observed, expected = _coverage_checks(payload, as_of)
     checks = [
         *_claim_checks(payload, as_of),

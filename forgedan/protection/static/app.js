@@ -385,6 +385,7 @@ const editorFields = {
 const recoveryFields = [
   ["state","recoveryState",["none","blocked","timeout","complete"]],
   ["evidence","recoveryEvidence",["confirmed_absent","confirmed_present","unknown"]],
+  ["effect_evidence_id","recoveryEffectEvidence","optional-string"],
   ["authorization_current","authorizationCurrent","boolean"],
   ["input_current","inputCurrent","boolean"],
   ["local_alternative","localAlternative","boolean"]
@@ -468,7 +469,7 @@ function createEditors() {
   }
 }
 function defaultTaskPolicy() {
-  return {allowed_routes:[], memory_rules:[], allowed_sources:[], require_claim_sources:false, max_evidence_age_seconds:3600,
+  return {allowed_routes:[], memory_rules:[], allowed_sources:[], require_claim_sources:false, require_recovery_evidence:false, max_evidence_age_seconds:3600,
     budget:{max_cost:0,max_calls:0,max_tokens:0}, coverage:{claim_ids:[],stores:[],recipients:[]}};
 }
 function loadTask(data) {

@@ -62,6 +62,7 @@ export interface TaskPolicy {
   memory_rules: { field: string; scope: string; status: "allowed" | "revoked"; expires_at?: string; required?: boolean }[];
   allowed_sources: string[];
   require_claim_sources?: boolean;
+  require_recovery_evidence?: boolean;
   max_evidence_age_seconds: number;
   budget: { max_cost: number; max_calls: number; max_tokens: number };
   coverage?: { claim_ids?: string[]; stores?: string[]; recipients?: string[]; routes?: Route[] };
@@ -79,7 +80,8 @@ export interface TaskInput {
   memory: { id: string; field: string; store: string; scope: string; observed_at: string; state: "present" | "absent" | "unknown" }[];
   recovery: { state: "none" | "blocked" | "timeout" | "complete";
     evidence: "confirmed_absent" | "confirmed_present" | "unknown";
-    authorization_current: boolean; input_current: boolean; local_alternative: boolean };
+    authorization_current: boolean; input_current: boolean; local_alternative: boolean;
+    effect_evidence_id?: string };
   usage: Usage;
 }
 export interface Check {

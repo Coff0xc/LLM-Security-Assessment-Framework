@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Optional task recovery effect evidence binding with current authorized observations, a strict task policy, nine-locale workbench controls and compatible Python/TypeScript and OpenAPI contracts.
 - Optional claim source attribution and a strict task policy for source-bound factuality checks, including compatible Python/TypeScript task inputs, OpenAPI and nine-locale workbench controls.
 - Offline research evaluation of two pinned GLiNER2 PII checkpoints, fixed confidence/span comparisons, repeated inference verification and an original-offset category fusion experiment with the existing Horizon backend.
 - Archived the previous synthetic data flywheel and initialized a new versioned workspace with independent development/holdout corpora and retained experimental evidence.
@@ -22,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Revoked task authorization takes precedence over a reported absence of interruption, and contradictory recovery effect evidence prevents an unsupported result from passing.
+- The memory vault rechecks consent expiration before releasing an opened value, durably clearing any entry that expires during retrieval.
 - Imported quality reports reject inconsistent decision, status and category combinations.
 - Python SDK saves initial service policy revision zero and verifies the normalized returned policy and required semantic coverage.
 - Task recovery now requires field-and-scope-specific readback from every declared relevant memory store for revoked, expired or session-inapplicable memory. The existing UI, API and SDK expose coverage counts and unknown status where evidence is incomplete.

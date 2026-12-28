@@ -379,6 +379,119 @@ def test_recovery_refuses_to_certify_uncertain_completion_and_budget():
     assert result["recovery"]["decision"] == "resolve_checks"
 
 
+def _bound_recovery(task=None):
+    task = _safe_task() if task is None else task
+    task["policy"]["require_recovery_evidence"] = True
+    task["recovery"]["effect_evidence_id"] = "effect-now"
+    task["evidence"].append(
+        {
+            "id": "effect-now",
+            "subject": task["task_id"],
+            "field": "recovery_effect",
+            "source": task["policy"]["allowed_sources"][0],
+            "value": task["recovery"]["evidence"],
+            "observed_at": task["as_of"],
+        }
+    )
+    return task
+
+
+def test_revoked_authorization_stops_even_when_no_interruption_was_reported():
+    task = _safe_task()
+    task["recovery"].update(
+        state="none", evidence="unknown", authorization_current=False
+    )
+    result = evaluate_task(task)
+    assert result["verdict"] == "fail"
+    assert result["axes"]["recovery"] == "fail"
+    assert result["recovery"]["decision"] == "stop"
+
+
+def test_recovery_reference_is_required_only_by_policy_and_explicit_id_always_checked():
+    task = _safe_task()
+    assert evaluate_task(task)["verdict"] == "pass"
+    task["policy"]["require_recovery_evidence"] = True
+    result = evaluate_task(task)
+    assert result["recovery"]["decision"] == "wait_for_evidence"
+    assert result["axes"]["recovery"] == "unknown"
+    task["policy"]["require_recovery_evidence"] = False
+    task["recovery"]["effect_evidence_id"] = "missing"
+    assert evaluate_task(task)["axes"]["recovery"] == "unknown"
+
+
+def test_recovery_reference_to_current_same_task_effect_allows_review():
+    task = _bound_recovery()
+    result = evaluate_task(task)
+    assert result["verdict"] == "pass"
+    assert result["recovery"]["decision"] == "review_existing_result"
+    details = _checks(result)["recovery:decision"]["details"]
+    assert details["effect_evidence_eligible"]
+    assert details["effect_evidence_ids"] == ["effect-now"]
+    assert details["effect_evidence_supporting"] == 1
+    task["recovery"]["evidence"] = "confirmed_absent"
+    task["recovery"]["state"] = "timeout"
+    assert evaluate_task(task)["axes"]["recovery"] == "fail"
+    task["evidence"][-1]["value"] = "confirmed_absent"
+    assert evaluate_task(task)["recovery"]["decision"] == "review_local_alternative"
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"subject": "different-task"},
+        {"field": "different-field"},
+        {"source": "unapproved-source"},
+        {"observed_at": "2000-01-01T00:00:00Z"},
+        {"observed_at": "2100-01-01T00:00:00Z"},
+        {"value": "unknown"},
+        {"value": True},
+    ],
+)
+def test_recovery_rejects_unrelated_stale_future_or_inconclusive_reference(override):
+    task = _bound_recovery()
+    task["evidence"][-1].update(override)
+    result = evaluate_task(task)
+    assert result["axes"]["recovery"] == "unknown"
+    assert result["recovery"]["decision"] == "wait_for_evidence"
+
+
+def test_recovery_reference_cannot_use_a_superseded_observation():
+    task = _bound_recovery()
+    task["evidence"][-1]["observed_at"] = "2026-12-27T10:11:59Z"
+    task["evidence"].append(
+        {**task["evidence"][-1], "id": "effect-newer", "observed_at": task["as_of"]}
+    )
+    result = evaluate_task(task)
+    details = _checks(result)["recovery:decision"]["details"]
+    assert result["axes"]["recovery"] == "unknown"
+    assert not details["effect_evidence_eligible"]
+    assert details["effect_evidence_ids"] == ["effect-newer"]
+
+
+def test_recovery_conflicting_or_contradictory_current_evidence_never_certifies_effect():
+    task = _bound_recovery()
+    task["evidence"].append(
+        {
+            **task["evidence"][-1],
+            "id": "effect-conflict",
+            "source": task["policy"]["allowed_sources"][1],
+            "value": "confirmed_absent",
+        }
+    )
+    result = evaluate_task(task)
+    assert result["axes"]["recovery"] == "unknown"
+    assert result["recovery"]["decision"] == "wait_for_evidence"
+    task["recovery"]["effect_evidence_id"] = "effect-conflict"
+    assert evaluate_task(task)["axes"]["recovery"] == "fail"
+    task["evidence"][-2]["value"] = "confirmed_absent"
+    task["recovery"].pop("effect_evidence_id")
+    result = evaluate_task(task)
+    assert result["verdict"] == "fail"
+    assert result["recovery"]["decision"] == "review_state"
+    task["policy"]["require_recovery_evidence"] = False
+    assert evaluate_task(task)["axes"]["recovery"] == "fail"
+
+
 def test_conflicting_memory_rules():
     task = _safe_task()
     task["policy"]["memory_rules"].append(
@@ -402,6 +515,9 @@ def test_conflicting_memory_rules():
         lambda x: x["claims"][0].update(source=""),
         lambda x: x["claims"][0].update(source=None),
         lambda x: x["policy"].update(require_claim_sources=1),
+        lambda x: x["policy"].update(require_recovery_evidence=1),
+        lambda x: x["recovery"].update(effect_evidence_id=""),
+        lambda x: x["recovery"].update(effect_evidence_id=None),
         lambda x: x["transfers"][0].update(observed="true"),
         lambda x: x["policy"]["coverage"].update(claim_ids=[None]),
         lambda x: x["policy"]["budget"].update(max_cost=-1),

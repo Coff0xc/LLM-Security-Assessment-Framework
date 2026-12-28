@@ -78,6 +78,31 @@ def test_live_sdk_and_restart(tmp_path):
         assert result["axes"]["claim"] == "unknown"
         attributed["evidence"][0]["source"] = "backup-service"
         assert client.evaluate(attributed)["axes"]["claim"] == "pass"
+        attributed["memory"][1]["state"] = "absent"
+        attributed["transfers"] = attributed["transfers"][:2]
+        attributed["policy"]["require_recovery_evidence"] = True
+        attributed["recovery"].update(
+            state="complete",
+            evidence="confirmed_present",
+            effect_evidence_id="effect-1",
+        )
+        assert client.evaluate(attributed)["axes"]["recovery"] == "unknown"
+        attributed["evidence"].append(
+            {
+                "id": "effect-1",
+                "subject": attributed["task_id"],
+                "field": "recovery_effect",
+                "source": "backup-service",
+                "observed_at": attributed["as_of"],
+                "value": "confirmed_present",
+            }
+        )
+        assert client.evaluate(attributed)["axes"]["recovery"] == "pass"
+        attributed["recovery"].update(
+            state="none", evidence="unknown", authorization_current=False
+        )
+        attributed["recovery"].pop("effect_evidence_id")
+        assert client.evaluate(attributed)["recovery"]["decision"] == "stop"
         assert (
             client.inspect_artifact("example.txt", b"sample@example.test")["decision"]
             == "review"

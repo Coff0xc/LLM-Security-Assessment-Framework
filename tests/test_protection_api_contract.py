@@ -206,6 +206,28 @@ def test_contract_validates_full_service_workflow(tmp_path):
     attributed["evidence"][0]["source"] = "backup-service"
     result = request("post", "/tasks/evaluate", attributed, query={"retain": "false"})
     assert result["axes"]["claim"] == "pass"
+    attributed["memory"][1]["state"] = "absent"
+    attributed["transfers"] = attributed["transfers"][:2]
+    attributed["policy"]["require_recovery_evidence"] = True
+    attributed["recovery"].update(state="complete", evidence="confirmed_present")
+    result = request("post", "/tasks/evaluate", attributed, query={"retain": "false"})
+    assert result["axes"]["recovery"] == "unknown"
+    attributed["recovery"]["effect_evidence_id"] = "effect-1"
+    attributed["evidence"].append(
+        {
+            "id": "effect-1",
+            "subject": attributed["task_id"],
+            "field": "recovery_effect",
+            "source": "backup-service",
+            "observed_at": attributed["as_of"],
+            "value": "confirmed_present",
+        }
+    )
+    result = request("post", "/tasks/evaluate", attributed, query={"retain": "false"})
+    assert result["axes"]["recovery"] == "pass"
+    attributed["evidence"][-1]["value"] = "confirmed_absent"
+    result = request("post", "/tasks/evaluate", attributed, query={"retain": "false"})
+    assert result["axes"]["recovery"] == "fail"
     request("get", "/evaluations")
     request(
         "get",

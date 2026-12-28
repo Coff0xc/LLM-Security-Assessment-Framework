@@ -144,32 +144,44 @@ flowchart TB
 | Claims | Subject and field match, allowed source attribution, freshness and conflicts |
 | Memory | Observed state and use against scope, consent and retention rules |
 | Data flow | Actual or proposed transfers against allowed and denied routes |
-| Recovery | Interrupted operation, observed effect, current inputs and authorization |
+| Recovery | Current authorization, interrupted operation, eligible effect evidence and current inputs |
 | Budget | Usage against the declared limits |
 | Policy | Conflicting obligations and inconsistent requirements |
 | Coverage | Expected claims, stores, recipients and routes represented in observations |
 
 An attributed claim must have eligible current evidence from its named allowed source for the same subject and field. Other sources cannot supply that attribution, and conflicting current observations require reconciliation. Set `policy.require_claim_sources` to require a named source on each passing claim. The application supplies and verifies source identities and the authenticity of observations.
 
-Recovery guidance follows the current evidence. A confirmed existing result calls for review of that result. An uncertain effect calls for waiting for evidence to avoid duplicate actions. Revoked authorization calls for stopping. Local alternatives require review of equivalence and remaining constraints.
+Recovery guidance follows current evidence. Revoked authorization calls for stopping even when the application reports no interruption. A confirmed existing result calls for review of that result. An uncertain effect calls for waiting for evidence to avoid duplicate actions. Local alternatives require review of equivalence and remaining constraints.
+
+Set `policy.require_recovery_evidence` to require a current evidence reference for a conclusive recovery effect. The optional `recovery.effect_evidence_id` references an observation whose subject is the task ID, field is `recovery_effect` and value matches the reported effect. The observation must be fresh, originate from a permitted source and remain current for that source. Current contradictions produce failure and conflicting or inconclusive observations require review. The evaluator checks any explicit reference, even when the policy is disabled. The application supplies and verifies observations, observation times, source identities and authorization, and decides whether to act.
 
 ```mermaid
 flowchart TD
-  Interrupted["Interrupted or uncertain task"] --> Auth{"Authorization current?"}
+  Interrupted["Reported task state"] --> Auth{"Authorization current?"}
   Auth -->|No| Stop["Stop"]
-  Auth -->|Yes| Fresh{"Inputs current?"}
+  Auth -->|Yes| Contradict{"Effect contradicted?"}
+  Contradict -->|Yes| StateReview["Review state"]
+  Contradict -->|No| State{"Interruption reported?"}
+  State -->|No| Direct{"Effect unknown and no reference?"}
+  Direct -->|Yes| NoRecovery["No recovery needed"]
+  Direct -->|No| StateReview
+  State -->|Yes| Fresh{"Inputs current?"}
   Fresh -->|No| Refresh["Refresh evidence"]
-  Fresh -->|Yes| Effect{"Effect evidence"}
+  Fresh -->|Yes| Eligible{"Current reference and evidence consistent?"}
+  Eligible -->|Missing or conflicting| Wait["Wait for evidence"]
+  Eligible -->|Satisfied or optional| Effect{"Effect evidence"}
   Effect -->|Present| Existing["Review existing result"]
-  Effect -->|Unknown| Wait["Wait for evidence"]
-  Effect -->|Absent| Alternative{"Local equivalent declared?"}
+  Effect -->|Unknown| Wait
+  Effect -->|Absent| Complete{"Completion reported?"}
+  Complete -->|Yes| Wait
+  Complete -->|No| Alternative{"Local equivalent declared?"}
   Alternative -->|Yes| Local["Review alternative"]
   Alternative -->|No| Approval["Review conditions"]
 ```
 
 ## 4. Memory lifecycle
 
-The controlled local vault holds explicitly provided memories. Applications supply the required scope and purpose for every read. Metadata and access events support later review. Optional memory-value encryption uses an operator-managed key.
+The controlled local vault holds explicitly provided memories. Applications supply the required scope and purpose for every read. Metadata and access events support later review. Optional memory-value encryption uses an operator-managed key. After reading and opening the value, the vault checks consent expiry again before returning it. If consent has expired, the same transaction clears the live value and records expiry and denial audit events.
 
 ```mermaid
 flowchart TD
@@ -181,7 +193,11 @@ flowchart TD
   App["Application requests a memory value"] --> Request["Memory ID, scope and purpose"]
   Request --> Check{"Record exists, authorized, current and matching?"}
   Vault --> Check
-  Check -->|Yes| Return["Return authorized value"]
+  Check -->|Yes| Open["Read and verify value"]
+  Open --> Release{"Authorization still within expiry?"}
+  Release -->|Yes| Return["Return authorized value"]
+  Release -->|No| Cleanup["Clear live value and record expiry"]
+  Cleanup --> Deny
   Check -->|No| Deny["Deny with no value"]
   Return --> Audit[("Access audit")]
   Deny --> Audit

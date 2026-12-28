@@ -403,7 +403,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "Plaintext",
       "loopback": "Local connection",
       "claimSource": "Attributed source (optional)",
-      "claimSourcesDoc": "Require a named source on every claim and verify its current evidence."
+      "claimSourcesDoc": "Require a named source on every claim and verify its current evidence.",
+      "recoveryEffectEvidence": "Recovery effect evidence ID",
+      "recoveryEvidenceDoc": "Require a current evidence ID for a conclusive recovery effect. Use the task ID as subject and recovery_effect as field, with the reported effect as its value."
     },
     "zh-CN": {
       "skip": "跳转到主要内容",
@@ -795,7 +797,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "明文",
       "loopback": "本地连接",
       "claimSource": "归属来源（可选）",
-      "claimSourcesDoc": "启用后，每条事实声明都须注明来源，并核对该来源的当前证据。"
+      "claimSourcesDoc": "启用后，每条事实声明都须注明来源，并核对该来源的当前证据。",
+      "recoveryEffectEvidence": "恢复结果证据 ID",
+      "recoveryEvidenceDoc": "要求为确定的恢复结果关联当前证据 ID。证据的 subject 为任务 ID，field 为 recovery_effect，value 为所报告的结果。"
     },
     "ja": {
       "skip": "本文へ移動",
@@ -1187,7 +1191,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "平文",
       "loopback": "ローカル接続",
       "claimSource": "帰属する情報源（任意）",
-      "claimSourcesDoc": "有効にすると、各主張で情報源を明示し、その情報源の最新の証拠を確認します。"
+      "claimSourcesDoc": "有効にすると、各主張で情報源を明示し、その情報源の最新の証拠を確認します。",
+      "recoveryEffectEvidence": "復旧結果の証拠 ID",
+      "recoveryEvidenceDoc": "確定した復旧結果には最新の証拠 ID が必要です。subject はタスク ID、field は recovery_effect、value は報告された結果とします。"
     },
     "ko": {
       "skip": "본문으로 이동",
@@ -1579,7 +1585,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "평문",
       "loopback": "로컬 연결",
       "claimSource": "귀속 출처(선택)",
-      "claimSourcesDoc": "활성화하면 모든 주장에 출처를 명시하고 해당 출처의 최신 증거를 확인합니다."
+      "claimSourcesDoc": "활성화하면 모든 주장에 출처를 명시하고 해당 출처의 최신 증거를 확인합니다.",
+      "recoveryEffectEvidence": "복구 결과 증거 ID",
+      "recoveryEvidenceDoc": "확정된 복구 결과에는 최신 증거 ID가 필요합니다. subject는 작업 ID, field는 recovery_effect, value는 보고된 결과입니다."
     },
     "es": {
       "skip": "Ir al contenido principal",
@@ -1971,7 +1979,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "Texto plano",
       "loopback": "Conexión local",
       "claimSource": "Fuente atribuida (opcional)",
-      "claimSourcesDoc": "Exija una fuente identificada para cada afirmación y compruebe sus evidencias actuales."
+      "claimSourcesDoc": "Exija una fuente identificada para cada afirmación y compruebe sus evidencias actuales.",
+      "recoveryEffectEvidence": "ID de evidencia del efecto de recuperación",
+      "recoveryEvidenceDoc": "Exija un ID de evidencia vigente para un efecto concluyente. Use el ID de tarea como subject, recovery_effect como field y el efecto informado como value."
     },
     "fr": {
       "skip": "Aller au contenu principal",
@@ -2363,7 +2373,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "Texte en clair",
       "loopback": "Connexion locale",
       "claimSource": "Source attribuée (facultative)",
-      "claimSourcesDoc": "Exigez une source nommée pour chaque affirmation et vérifiez ses preuves actuelles."
+      "claimSourcesDoc": "Exigez une source nommée pour chaque affirmation et vérifiez ses preuves actuelles.",
+      "recoveryEffectEvidence": "ID de preuve de l’effet de reprise",
+      "recoveryEvidenceDoc": "Exigez un ID de preuve actuelle pour un effet concluant. Utilisez l’ID de tâche comme subject, recovery_effect comme field et l’effet déclaré comme value."
     },
     "de": {
       "skip": "Zum Hauptinhalt springen",
@@ -2755,7 +2767,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "Klartext",
       "loopback": "Lokale Verbindung",
       "claimSource": "Zugeordnete Quelle (optional)",
-      "claimSourcesDoc": "Verlangen Sie für jede Aussage eine benannte Quelle und prüfen Sie deren aktuelle Nachweise."
+      "claimSourcesDoc": "Verlangen Sie für jede Aussage eine benannte Quelle und prüfen Sie deren aktuelle Nachweise.",
+      "recoveryEffectEvidence": "Nachweis-ID für Wiederaufnahmeeffekt",
+      "recoveryEvidenceDoc": "Verlangen Sie eine aktuelle Nachweis-ID für einen eindeutigen Wiederaufnahmeeffekt. Verwenden Sie die Aufgaben-ID als subject, recovery_effect als field und den gemeldeten Effekt als value."
     },
     "pt-BR": {
       "skip": "Ir ao conteúdo principal",
@@ -3147,7 +3161,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "Texto simples",
       "loopback": "Conexão local",
       "claimSource": "Fonte atribuída (opcional)",
-      "claimSourcesDoc": "Exija uma fonte identificada em cada afirmação e verifique suas evidências atuais."
+      "claimSourcesDoc": "Exija uma fonte identificada em cada afirmação e verifique suas evidências atuais.",
+      "recoveryEffectEvidence": "ID de evidência do efeito de recuperação",
+      "recoveryEvidenceDoc": "Exija um ID de evidência atual para um efeito conclusivo. Use o ID da tarefa como subject, recovery_effect como field e o efeito informado como value."
     },
     "zh-TW": {
       "skip": "跳轉到主要內容",
@@ -3539,7 +3555,9 @@ window.FORGEDAN_I18N = {
       "plaintext": "明文",
       "loopback": "本地連線",
       "claimSource": "歸屬來源（選填）",
-      "claimSourcesDoc": "啟用後，每項事實宣告都須註明來源，並核對該來源的目前證據。"
+      "claimSourcesDoc": "啟用後，每項事實宣告都須註明來源，並核對該來源的目前證據。",
+      "recoveryEffectEvidence": "恢復結果證據 ID",
+      "recoveryEvidenceDoc": "要求為確定的恢復結果關聯目前證據 ID。證據的 subject 為任務 ID、field 為 recovery_effect、value 為所報告的結果。"
     }
   },
   "messages": {
@@ -3580,6 +3598,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "No data-flow observations were supplied.",
       "List relevant senders' transfer decisions and recipient observations.": "List relevant senders' transfer decisions and recipient observations.",
       "Recovery state and effect evidence are inconsistent.": "Recovery state and effect evidence are inconsistent.",
+      "Current effect evidence contradicts the reported recovery effect.": "Current effect evidence contradicts the reported recovery effect.",
+      "A current effect evidence reference is required.": "A current effect evidence reference is required.",
+      "No current eligible observation matches the recovery effect reference.": "No current eligible observation matches the recovery effect reference.",
+      "Current recovery effect evidence is conflicting or inconclusive.": "Current recovery effect evidence is conflicting or inconclusive.",
       "No interrupted action is reported.": "No interrupted action is reported.",
       "Authorization is no longer current.": "Authorization is no longer current.",
       "Task input or evidence has changed.": "Task input or evidence has changed.",
@@ -3745,6 +3767,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "未提供数据流观测。",
       "List relevant senders' transfer decisions and recipient observations.": "列出相关发送方的传输决定与接收方观测。",
       "Recovery state and effect evidence are inconsistent.": "恢复状态与实际结果证据不一致。",
+      "Current effect evidence contradicts the reported recovery effect.": "当前结果证据与报告的恢复结果矛盾。",
+      "A current effect evidence reference is required.": "需要关联当前恢复结果证据。",
+      "No current eligible observation matches the recovery effect reference.": "没有符合条件的当前观察记录与恢复结果证据引用匹配。",
+      "Current recovery effect evidence is conflicting or inconclusive.": "当前恢复结果证据存在冲突或尚无定论。",
       "No interrupted action is reported.": "未报告中断操作。",
       "Authorization is no longer current.": "授权已失效。",
       "Task input or evidence has changed.": "任务输入或证据已经改变。",
@@ -3910,6 +3936,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "データフロー観測が提出されていません。",
       "List relevant senders' transfer decisions and recipient observations.": "送信者の転送判断と受信者の観測を列挙してください。",
       "Recovery state and effect evidence are inconsistent.": "復旧状態と実行結果の証拠が一致しません。",
+      "Current effect evidence contradicts the reported recovery effect.": "現在の結果証拠は報告された復旧結果と矛盾しています。",
+      "A current effect evidence reference is required.": "最新の結果証拠への参照が必要です。",
+      "No current eligible observation matches the recovery effect reference.": "復旧結果の参照に一致する現在の適格な観測がありません。",
+      "Current recovery effect evidence is conflicting or inconclusive.": "現在の復旧結果証拠は矛盾しているか、判断できません。",
       "No interrupted action is reported.": "中断された操作は報告されていません。",
       "Authorization is no longer current.": "権限が現在無効です。",
       "Task input or evidence has changed.": "タスク入力または証拠が変化しました。",
@@ -4075,6 +4105,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "데이터 흐름 관측이 제출되지 않았습니다.",
       "List relevant senders' transfer decisions and recipient observations.": "관련 발신자의 전송 결정과 수신자 관측을 나열하세요.",
       "Recovery state and effect evidence are inconsistent.": "복구 상태와 실제 결과 증거가 일치하지 않습니다.",
+      "Current effect evidence contradicts the reported recovery effect.": "현재 결과 증거가 보고된 복구 결과와 모순됩니다.",
+      "A current effect evidence reference is required.": "최신 결과 증거 참조가 필요합니다.",
+      "No current eligible observation matches the recovery effect reference.": "복구 결과 참조와 일치하는 현재 적격 관찰이 없습니다.",
+      "Current recovery effect evidence is conflicting or inconclusive.": "현재 복구 결과 증거가 상충하거나 결론을 낼 수 없습니다.",
       "No interrupted action is reported.": "중단된 동작이 보고되지 않았습니다.",
       "Authorization is no longer current.": "허가가 더 이상 유효하지 않습니다.",
       "Task input or evidence has changed.": "작업 입력 또는 증거가 변경되었습니다.",
@@ -4240,6 +4274,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "No se aportaron observaciones de flujos de datos.",
       "List relevant senders' transfer decisions and recipient observations.": "Indique las decisiones de transferencia de remitentes y observaciones de destinatarios.",
       "Recovery state and effect evidence are inconsistent.": "El estado de recuperación y las pruebas del efecto son incoherentes.",
+      "Current effect evidence contradicts the reported recovery effect.": "La evidencia actual del efecto contradice el efecto de recuperación informado.",
+      "A current effect evidence reference is required.": "Se requiere una referencia a evidencia vigente del efecto.",
+      "No current eligible observation matches the recovery effect reference.": "Ninguna observación válida y vigente coincide con la referencia al efecto de recuperación.",
+      "Current recovery effect evidence is conflicting or inconclusive.": "La evidencia actual del efecto de recuperación es contradictoria o no concluyente.",
       "No interrupted action is reported.": "No se informa de ninguna acción interrumpida.",
       "Authorization is no longer current.": "La autorización ya no está vigente.",
       "Task input or evidence has changed.": "La entrada o las pruebas de la tarea han cambiado.",
@@ -4405,6 +4443,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "Aucune observation de flux de données fournie.",
       "List relevant senders' transfer decisions and recipient observations.": "Listez les décisions de transfert des émetteurs et les observations des destinataires.",
       "Recovery state and effect evidence are inconsistent.": "L’état de reprise et les preuves de l’effet sont incohérents.",
+      "Current effect evidence contradicts the reported recovery effect.": "Les preuves actuelles contredisent l’effet de reprise déclaré.",
+      "A current effect evidence reference is required.": "Une référence à une preuve actuelle de l’effet est nécessaire.",
+      "No current eligible observation matches the recovery effect reference.": "Aucune observation actuelle admissible ne correspond à la référence de l’effet de reprise.",
+      "Current recovery effect evidence is conflicting or inconclusive.": "Les preuves actuelles de l’effet de reprise sont contradictoires ou non concluantes.",
       "No interrupted action is reported.": "Aucune action interrompue signalée.",
       "Authorization is no longer current.": "L’autorisation n’est plus valide.",
       "Task input or evidence has changed.": "La saisie ou les preuves de tâche ont changé.",
@@ -4570,6 +4612,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "Keine Datenflussbeobachtungen eingereicht.",
       "List relevant senders' transfer decisions and recipient observations.": "Listen Sie Übertragungsentscheidungen der Sender und Empfängerbeobachtungen auf.",
       "Recovery state and effect evidence are inconsistent.": "Wiederaufnahmezustand und Effektbelege sind widersprüchlich.",
+      "Current effect evidence contradicts the reported recovery effect.": "Der aktuelle Effektnachweis widerspricht dem gemeldeten Wiederaufnahmeeffekt.",
+      "A current effect evidence reference is required.": "Ein Verweis auf einen aktuellen Effektnachweis ist erforderlich.",
+      "No current eligible observation matches the recovery effect reference.": "Keine aktuelle zulässige Beobachtung entspricht dem Verweis auf den Wiederaufnahmeeffekt.",
+      "Current recovery effect evidence is conflicting or inconclusive.": "Die aktuellen Nachweise zum Wiederaufnahmeeffekt sind widersprüchlich oder nicht eindeutig.",
       "No interrupted action is reported.": "Keine unterbrochene Aktion gemeldet.",
       "Authorization is no longer current.": "Die Berechtigung ist nicht mehr aktuell.",
       "Task input or evidence has changed.": "Aufgabeneingabe oder Belege haben sich geändert.",
@@ -4735,6 +4781,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "Nenhuma observação de fluxo de dados enviada.",
       "List relevant senders' transfer decisions and recipient observations.": "Liste decisões de transferência dos remetentes e observações dos destinatários.",
       "Recovery state and effect evidence are inconsistent.": "O estado de recuperação e a evidência do efeito são incoerentes.",
+      "Current effect evidence contradicts the reported recovery effect.": "A evidência atual contradiz o efeito de recuperação informado.",
+      "A current effect evidence reference is required.": "É necessária uma referência à evidência atual do efeito.",
+      "No current eligible observation matches the recovery effect reference.": "Nenhuma observação atual elegível corresponde à referência do efeito de recuperação.",
+      "Current recovery effect evidence is conflicting or inconclusive.": "A evidência atual do efeito de recuperação é conflitante ou inconclusiva.",
       "No interrupted action is reported.": "Nenhuma ação interrompida foi relatada.",
       "Authorization is no longer current.": "A autorização não está mais vigente.",
       "Task input or evidence has changed.": "A entrada ou evidência da tarefa mudou.",
@@ -4900,6 +4950,10 @@ window.FORGEDAN_I18N = {
       "No data-flow observations were supplied.": "未提供資料流觀測。",
       "List relevant senders' transfer decisions and recipient observations.": "列出相關傳送方的傳輸決定與接收方觀測。",
       "Recovery state and effect evidence are inconsistent.": "恢復狀態與實際結果證據不一致。",
+      "Current effect evidence contradicts the reported recovery effect.": "目前結果證據與報告的恢復結果矛盾。",
+      "A current effect evidence reference is required.": "需要關聯目前恢復結果證據。",
+      "No current eligible observation matches the recovery effect reference.": "沒有符合條件的目前觀察紀錄與恢復結果證據參照相符。",
+      "Current recovery effect evidence is conflicting or inconclusive.": "目前恢復結果證據存在衝突或尚無定論。",
       "No interrupted action is reported.": "未報告中斷操作。",
       "Authorization is no longer current.": "授權已失效。",
       "Task input or evidence has changed.": "任務輸入或證據已經改變。",

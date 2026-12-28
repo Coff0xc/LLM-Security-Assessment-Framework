@@ -107,6 +107,22 @@ def test_claim_attribution_interface_and_diagnostics_are_localized():
                 assert resources["messages"][language][key] != key
 
 
+def test_recovery_binding_interface_and_diagnostics_are_localized():
+    resources = _resources()
+    for language in LANGUAGES:
+        for key in ("recoveryEffectEvidence", "recoveryEvidenceDoc"):
+            assert resources["ui"][language][key].strip()
+        for key in (
+            "Current effect evidence contradicts the reported recovery effect.",
+            "A current effect evidence reference is required.",
+            "No current eligible observation matches the recovery effect reference.",
+            "Current recovery effect evidence is conflicting or inconclusive.",
+        ):
+            assert resources["messages"][language][key].strip()
+            if language != "en":
+                assert resources["messages"][language][key] != key
+
+
 def test_language_resource_loaded_before_interface():
     source = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
     assert source.index('src="/static/locales.js"') < source.index(

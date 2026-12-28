@@ -10766,6 +10766,11 @@
             "default": false,
             "description": "Require explicit source attribution for a claim to pass. Missing attribution leaves the claim unknown unless current evidence already contradicts it."
           },
+          "require_recovery_evidence": {
+            "type": "boolean",
+            "default": false,
+            "description": "Require a current observation reference for a conclusive recovery effect. The observation must concern this task, use the recovery_effect field, match the reported effect, and originate from an allowed source. Current contradictory or inconclusive effect observations are checked even when this policy is disabled."
+          },
           "budget": {
             "$ref": "#/components/schemas/Budget"
           },
@@ -10810,6 +10815,12 @@
           },
           "local_alternative": {
             "type": "boolean"
+          },
+          "effect_evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Optional reference to a supplied evidence row for this task's recovery_effect. Explicit references are always checked against current eligible observations. The evaluator relies on supplied observations and does not authenticate external effects."
           }
         },
         "required": [
