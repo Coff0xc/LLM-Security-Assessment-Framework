@@ -567,3 +567,32 @@ def test_pr_proof_cli_wrapper_reduces_to_exact_raw_comparison_report():
     runner = Runner(_zip([("pr-proof.json", bad)]))
     result = GitHubIntegration(runner, runner.binary).import_report(REPO, 30, 50)
     assert result["status"] == "unknown" and result["reason_code"] == "report_mismatch"
+
+
+def test_workflow_run_exact_attempt_and_repository_binding():
+    runner = Runner()
+    endpoint = f"repos/{REPO}/actions/runs/30"
+    raw = {
+        "id": 30,
+        "repository": _repo(),
+        "head_sha": SHA,
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 2,
+        "updated_at": AT,
+    }
+
+    def read(argv, timeout):
+        if argv[-1] in {endpoint, endpoint + "/attempts/2"}:
+            runner.calls.append(argv[-1])
+            return dict(raw)
+        return runner(argv, timeout)
+
+    client = GitHubIntegration(read)
+    assert client.workflow_run(REPO, 30)["run"]["attempt"] == 2
+    assert client.workflow_run(REPO, 30, 2)["run"]["head_sha"] == SHA
+    assert endpoint + "/attempts/2" in runner.calls
+    raw["run_attempt"] = 3
+    assert client.workflow_run(REPO, 30, 2)["status"] == "unknown"
+    raw["repository"] = _repo(ident=99)
+    assert client.workflow_run(REPO, 30)["status"] == "unknown"

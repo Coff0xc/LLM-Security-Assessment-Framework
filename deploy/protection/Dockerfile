@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git gh ca-certi
 COPY pyproject.toml README.md LICENSE ./
 COPY forgedan ./forgedan
 COPY schemas ./schemas
-COPY docs/protection-openapi.json ./docs/protection-openapi.json
+COPY docs/protection-openapi.json docs/platform2-openapi.json ./docs/
 RUN if [ "$PROTECT_SEMANTIC" = "1" ]; then python -m pip install ".[protect,protect-semantic]"; else python -m pip install ".[protect]"; fi \
     && groupadd -g 10001 forgedan && useradd -r -u 10001 -g 10001 -d /data forgedan && mkdir /data && chown 10001:10001 /data
 USER 10001:10001

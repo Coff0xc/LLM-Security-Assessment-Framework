@@ -87,7 +87,7 @@ include = ["forgedan*"]
 
 [tool.setuptools.data-files]
 "share/forgedan/schemas" = ["schemas/*.json"]
-"share/forgedan/protection" = ["docs/protection-openapi.json"]
+"share/forgedan/protection" = ["docs/protection-openapi.json", "docs/platform2-openapi.json"]
 
 [tool.black]
 target-version = ["py39"]

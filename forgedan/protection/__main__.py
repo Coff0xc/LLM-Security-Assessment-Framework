@@ -133,6 +133,19 @@ def main(argv=None):
         default=os.environ.get("FORGEDAN_PROTECT_GITHUB_CACHE"),
         help="Dedicated local exact-object cache for authorized GitHub repositories",
     )
+    platform_worker = commands.add_parser(
+        "platform-worker", help="Process persistent task evaluation jobs"
+    )
+    platform_worker.add_argument(
+        "--database",
+        default=os.environ.get(
+            "FORGEDAN_PROTECT_DB",
+            str(Path.home() / ".forgedan" / "protection" / "receipts.sqlite3"),
+        ),
+    )
+    platform_worker.add_argument(
+        "--once", action="store_true", help="Drain available jobs and exit"
+    )
     migrate = commands.add_parser(
         "memory-encrypt", help="Explicitly encrypt or rotate the local memory vault"
     )
@@ -297,6 +310,10 @@ def main(argv=None):
             if not 1 <= args.port <= 65535 or not 1 <= args.threads <= 32:
                 raise ValueError("Invalid port or thread count")
             return _serve(args)
+        if args.command == "platform-worker":
+            from ..platform2.worker import run_worker
+
+            return run_worker(args.database, once=args.once)
         if args.command == "demo":
             result = demo_task()
         elif args.command == "memory-encrypt":

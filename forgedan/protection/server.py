@@ -44,6 +44,8 @@ from .storage import ReceiptStore, RevisionConflict
 from .source_audit import audit_source, verify_source_audit
 from .study import evaluate_study
 from .workspace import DeveloperWorkspace
+from ..platform2.http import EVENTS_PATH, register_platform
+from ..platform2.store import PlatformNotFound, PlatformConflict, PlatformDenied
 
 MAX_BODY = 28 * 1024 * 1024
 MAX_CONTROL_BODY = 4 * 1024 * 1024
@@ -166,6 +168,15 @@ def create_app(
                 return error("GitHub webhook is disabled", 404)
             request.max_content_length = MAX_WEBHOOK_BYTES
             return None
+        if request.path == EVENTS_PATH and request.method == "POST":
+            if (
+                request.headers.get("Origin")
+                or request.headers.get("Sec-Fetch-Site") == "cross-site"
+            ):
+                return error("Cross-origin event submission is not permitted", 403)
+            if not request.headers.get("X-Forgedan-Source-Token"):
+                return error("Source authorization required", 401)
+            return None
         authorization = request.headers.get("Authorization", "")
         authenticated = False
         if token is not None:
@@ -226,6 +237,7 @@ def create_app(
     def http_error(exc):
         return error(exc.name, exc.code)
 
+    @app.errorhandler(PlatformConflict)
     @app.errorhandler(RevisionConflict)
     @app.errorhandler(MemoryConflict)
     @app.errorhandler(ProfileConflict)
@@ -237,6 +249,11 @@ def create_app(
     def invalid_webhook(exc):
         return error(str(exc), 403)
 
+    @app.errorhandler(PlatformDenied)
+    def platform_denied(_exc):
+        return error("Source or operation authorization denied", 403)
+
+    @app.errorhandler(PlatformNotFound)
     @app.errorhandler(MemoryNotFound)
     @app.errorhandler(ProfileNotFound)
     @app.errorhandler(FeedbackNotFound)
@@ -262,6 +279,8 @@ def create_app(
         if not isinstance(result, dict):
             raise ValueError("Expected a JSON object")
         return result
+
+    platform_github = register_platform(app, db_path, github_workflow, body)
 
     def pagination(maximum=1000):
         try:
@@ -629,8 +648,9 @@ def create_app(
 
     @app.post("/api/v1/github/webhook")
     def github_webhook():
+        raw = request.get_data(cache=False)
         event = parse_event(
-            request.get_data(cache=False),
+            raw,
             request.headers.get("X-Hub-Signature-256"),
             request.headers.get("X-GitHub-Delivery"),
             request.headers.get("X-GitHub-Event"),
@@ -646,6 +666,10 @@ def create_app(
                 202,
             )
         accepted = github_registry.record_event(event)
+        # The v2 event/job transaction is independently idempotent. Retry the
+        # projection even if the legacy inbox has already recorded the delivery.
+        if event["event"] == "workflow_run":
+            platform_github.project_delivery(event, strict_loads(raw))
         return jsonify(accepted=accepted, duplicate=not accepted), 202
 
     @app.get("/api/v1/github/events")
@@ -672,7 +696,9 @@ def create_app(
 
     @app.delete("/api/v1/github/repositories/<owner>/<name>")
     def github_disconnect(owner, name):
-        return jsonify(github_workflow.disconnect(owner + "/" + name))
+        result = github_workflow.disconnect(owner + "/" + name)
+        platform_github.revoke_repository(result["repo"])
+        return jsonify(result)
 
     @app.get("/api/v1/github/branches")
     def github_branches():

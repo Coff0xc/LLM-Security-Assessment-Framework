@@ -1510,6 +1510,28 @@ class GitHubIntegration:
         _repo_slug(repo)
         return self._artifacts(repo, _known_id(run_id), self._deadline())
 
+    def workflow_run(self, repo, run_id, attempt=None):
+        """Read exact workflow run metadata, including its execution attempt."""
+        run_id = _known_id(run_id)
+        if attempt is not None:
+            attempt = _known_id(attempt)
+        deadline = self._deadline()
+        repository = None
+        try:
+            repository = self._repository(repo, deadline)
+            path = f"repos/{repository['full_name']}/actions/runs/{run_id}"
+            if attempt is not None:
+                path += f"/attempts/{attempt}"
+            raw = self._get(path, deadline)
+            run = _run(raw, repository, run_id)
+            actual_attempt = _positive_id(raw.get("run_attempt"))
+            if attempt is not None and attempt != actual_attempt:
+                raise GitHubIntegrationError("malformed_response")
+            run["attempt"] = actual_attempt
+        except (GitHubConnectionError, GitHubIntegrationError) as exc:
+            return _failure(exc.code, repository=repository, run=None)
+        return _success(repository=repository, run=run)
+
     def _download(self, canonical, artifact_id, deadline):
         if not self.connection.executable:
             raise GitHubIntegrationError("cli_unavailable")
