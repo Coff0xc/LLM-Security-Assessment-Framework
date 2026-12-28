@@ -130,20 +130,20 @@ For the optional local multilingual recognition model, follow the [model install
 
 ## Quality and limitations
 
-The latest documented development validation of workbench 1.5.0 includes 597 Python tests, seven span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The archived evaluation registry retains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 reports. The next versioned workspace began with 96 newly labeled development cases, two snapshots and two baseline reports.
+The latest documented development validation of workbench 1.5.0 includes 597 Python tests, 25 research and span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The archived evaluation registry retains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 reports. The new versioned workspace contains 192 cases, four fixed datasets and four production-policy reports, with separately retained experimental model evaluations and replays.
 
-**The latest independent content-protection evaluation does not meet the release requirements.** On 60 previously unseen synthetic cases across 15 locales, mixed rule and model detection measured:
+**The latest independent content-protection evaluation does not meet the release requirements.** On 96 previously unseen synthetic cases across 16 locales, the existing pinned Horizon hybrid detector measured:
 
 | Measure | Observed result |
 | --- | ---: |
-| Sensitive-case detection rate (recall) | 63.33% |
-| Flagged cases that were actually sensitive (precision) | 95.00% |
+| Sensitive-case detection rate (recall) | 64.58% |
+| Flagged cases that were actually sensitive (precision) | 96.88% |
 | Evaluation coverage | 100% |
-| Sensitive cases missed | 11 |
-| Annotated sensitive values still present in output | 16 |
-| Annotated source characters uncovered in released cases | 417 |
+| Sensitive cases missed | 17 |
+| Annotated sensitive values still present in output | 34 |
+| Annotated source characters uncovered in released cases | 966 |
 
-Coverage measures whether each case was evaluated. On this same corpus, hybrid precision improved from 90.48% to 95.00%, while recall and remaining annotated character exposure were unchanged. Credential recognition and identity attribution still require substantial improvement. The benchmark uses synthetic data. FORGEDAN performs checks on data and evidence explicitly supplied to it, and the surrounding application remains responsible for authorization and enforcement. Unsupported or incomplete checks can require review before release.
+Coverage measures whether each case was evaluated. Independent experimental GLiNER2-PII category-level fusion on the same corpus measured 72.92% recall, 97.22% precision and 24 remaining literal disclosures, with four credential and nine government-identity cases recognized. It also failed release requirements. The benchmark uses synthetic data. FORGEDAN performs checks on data and evidence explicitly supplied to it, and the surrounding application remains responsible for authorization and enforcement. Unsupported or incomplete checks can require review before release.
 
 Read the [measured quality results](docs/protection-quality.md), [evaluation and feedback procedure](docs/protection-flywheel.md) and [verification report](docs/protection-release-check.md) for the observed failures, test conditions, and reproducibility instructions.
 
@@ -155,6 +155,7 @@ Read the [measured quality results](docs/protection-quality.md), [evaluation and
 | [Deployment](docs/protection-api.md#operator-deployment) · [Daily use (Chinese)](docs/protection.md) | Installation, workbench usage and deployment options |
 | [Developer API](docs/protection-api.md) · [API specification](docs/protection-openapi.json) | Application integration and request/response contracts |
 | [Local recognition model](docs/protection-semantic.md) | Model provisioning, verification and scope |
+| [Model experiments](research/protection/GLINER2.md) | Offline pinned comparisons, calibration and inference replay |
 | [GitHub integration](docs/protection-github.md) | Authorized repository access and reproducible review |
 | [Quality evaluation](docs/protection-quality.md) · [Feedback](docs/protection-flywheel.md) | Evaluation datasets, measured performance and release criteria |
 | [Sample assessment report](docs/sample-report-pack/ready-for-handoff/README.md) | Verified report package for review and handoff |

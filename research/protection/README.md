@@ -2,6 +2,8 @@
 
 `span_coverage.py` measures how much of each reviewer-annotated literal's original character interval is covered by the actual FORGEDAN `inspect_content` findings. It complements the stable quality report's case-level decisions, category labels and exact-substring disclosure counts. A partially removed value can no longer appear as its original exact substring while leaving some of its original characters available. The completeness measurement identifies that distinction.
 
+For pinned offline GLiNER2 model evaluations, confidence calibration, actual inference replay, and category-level fusion with Horizon, see the [model research and reproducibility guide](GLINER2.md).
+
 ## Run a frozen implementation
 
 Use a labeled JSON quality corpus with `protected_literals` and the content policy under evaluation. Pass the local source root containing the selected `forgedan/protection/content.py`. The default implementation root is this repository. The command also accepts a separately archived package root, allowing the same diagnostic to run against frozen source and model versions. For semantic-model policies, configure the verified local model directory and pinned runtime as described in the [semantic deployment guide](../../docs/protection-semantic.md).

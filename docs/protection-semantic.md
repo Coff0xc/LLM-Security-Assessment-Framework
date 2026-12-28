@@ -103,6 +103,10 @@ python -m pytest -q tests/test_protection_semantic.py
 
 ## Research basis and evaluation design
 
+Round eight evaluated the two fixed GLiNER2 PII checkpoints using the same labeled corpora as the existing Horizon policy. The experimental confidence-calibrated and category-limited fusion configurations are measured in the [quality report](protection-quality.md) and reproduced using the [separate offline research tools](../research/protection/GLINER2.md). The independent PII fusion improves credential and government-identity recognition and preserves high precision on that cohort, while recall and complete-span release criteria still fail. The deployed semantic policy continues to use the verified Horizon model and its existing backend pin.
+
+第八轮使用与 Horizon 相同的固定标签，对两款官方 GLiNER2-PII 检查点开展本地离线评测、置信度校准和限定类别融合实验。独立融合评测的凭据、政府身份识别有所改善，仍未通过召回和完整跨度门禁。研究程序与复验记录单独保留，已部署策略继续使用经核验的 Horizon 模型。
+
 - Vats et al., EMNLP 2026, evaluated a controlled benchmark of 13,427 records spanning 25 languages, 51 entity types and nine scripts. Their REDACT benchmark varies domain, format, code-switching, co-occurrence and sensitivity. These axes can guide fresh independent evaluation and help diagnose the limitations of rule-only coverage. [REDACT paper](https://aclanthology.org/2026.emnlp-industry.204/)
 - OpenAI Privacy Filter is another Apache-2.0 local bidirectional span model, with 1.5 billion parameters and 50 million active per token. Its model card reports 0.926 span F1 on its baseline PII-Masking-300K benchmark and varying recall across languages and contextual tasks. Its training taxonomy and computed metrics differ from the current FORGEDAN gate. [Model card](https://arxiv.org/abs/2608.18274)
 - GLiNER uses a bidirectional encoder to recognize arbitrary labeled entities. The multilingual `gliner_multi-v2.1` checkpoint has an Apache-2.0 license and 209 million parameters. It is a candidate for contextual entity extraction with organization-defined labels. [Paper](https://arxiv.org/abs/2311.08526), [model card](https://huggingface.co/urchade/gliner_multi-v2.1)

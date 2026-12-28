@@ -1,0 +1,5353 @@
+{
+  "schema_version": 1,
+  "scope": "round8_minimized_synthetic_model_comparison",
+  "source_commit_before_experiment": "bd0c7340c5ada3eb1f1fd596ee93e622a53dd717",
+  "candidate_freeze_sha256": "edb345cd1e7c87205e700cbe4be30fd4d851c375a4c5a03cc503704ab6b65514",
+  "candidate_selection_basis": "Freeze the selections on the 96-case development cohort before accessing the separate holdout. For PII-only, whitespace with personal_field confidence 0.85 shares the strongest raw-union precision of the grid, has fewer uncovered characters than the tied script-aware profile, and retains stronger government identity coverage. The category-limited Horizon fusion of its raw secret/government_id spans reached 79.17% recall, 97.44% precision, 16/16 government identity and 6/16 credential cases with 15 literal leaks. Guardrails uses its predeclared default whitespace/0.5 profile and the same two-category fusion for comparison. Test both candidates and fusions without further tuning. Existing absolute and paired thresholds remain unchanged; experimental model comparisons do not establish same-policy release approval.",
+  "prior_archive_sha256": "05c0c25b82d2bafecdd391120e485b8bac00c80c6ba7fa376867a56079f651db",
+  "development": {
+    "corpus_sha256": "69e25a020c95e0672e1335f6e2d26950f0fcd4b2edf914b0cdc98cc2ae4f3c4c",
+    "comparability": "The labels and original text are shared; backend configurations differ. These are descriptive comparisons and separate absolute gates, with no cross-backend paired release decision.",
+    "modes": {
+      "rules": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 20,
+          "false_positive": 0,
+          "false_negative": 28,
+          "true_negative": 48,
+          "exact_kind_match": 58,
+          "released_literal_leaks": 52,
+          "precision": 1.0,
+          "strict_recall": 0.416667,
+          "decided_recall": 0.416667,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.604167
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 0,
+            "matched": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "payment_card": {
+            "expected": 4,
+            "observed": 4,
+            "matched": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 6,
+            "matched": 6,
+            "precision": 1.0,
+            "recall": 0.230769
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 1,
+            "matched": 1,
+            "precision": 1.0,
+            "recall": 0.0625
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 81,
+          "annotation_characters": 1586,
+          "full_occurrences": 29,
+          "partial_occurrences": 0,
+          "absent_occurrences": 52,
+          "covered_characters": 649,
+          "uncovered_characters": 937,
+          "released_uncovered_characters": 937,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 7,
+            "false_positive": 0,
+            "false_negative": 11,
+            "unknown": 0,
+            "released_literal_leaks": 18,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.3888888888888889,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 314
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 13,
+            "false_positive": 0,
+            "false_negative": 17,
+            "unknown": 0,
+            "released_literal_leaks": 34,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.43333333333333335,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 623
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 0,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 0,
+          "new_missed_sensitive_cases": 12
+        },
+        "gate": {
+          "status": "fail",
+          "checks": [
+            {
+              "id": "min_recall",
+              "required": 0.9,
+              "actual": 0.416667,
+              "pass": false
+            },
+            {
+              "id": "min_precision",
+              "required": 0.95,
+              "actual": 1.0,
+              "pass": true
+            },
+            {
+              "id": "min_coverage",
+              "required": 0.95,
+              "actual": 1.0,
+              "pass": true
+            },
+            {
+              "id": "max_literal_leaks",
+              "required": 0,
+              "actual": 52,
+              "pass": false
+            },
+            {
+              "id": "complete_release_span",
+              "required": 0,
+              "actual": 937,
+              "pass": false
+            }
+          ]
+        }
+      },
+      "horizon-hybrid": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 32,
+          "false_positive": 0,
+          "false_negative": 16,
+          "true_negative": 48,
+          "exact_kind_match": 68,
+          "released_literal_leaks": 29,
+          "precision": 1.0,
+          "strict_recall": 0.666667,
+          "decided_recall": 0.666667,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.708333
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 7,
+            "matched": 7,
+            "precision": 1.0,
+            "recall": 0.4375
+          },
+          "payment_card": {
+            "expected": 4,
+            "observed": 4,
+            "matched": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 21,
+            "matched": 21,
+            "precision": 1.0,
+            "recall": 0.807692
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 1,
+            "matched": 1,
+            "precision": 1.0,
+            "recall": 0.0625
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 81,
+          "annotation_characters": 1586,
+          "full_occurrences": 46,
+          "partial_occurrences": 6,
+          "absent_occurrences": 29,
+          "covered_characters": 897,
+          "uncovered_characters": 689,
+          "released_uncovered_characters": 689,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 13,
+            "false_positive": 0,
+            "false_negative": 5,
+            "unknown": 0,
+            "released_literal_leaks": 9,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.7222222222222222,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 206
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 19,
+            "false_positive": 0,
+            "false_negative": 11,
+            "unknown": 0,
+            "released_literal_leaks": 20,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.6333333333333333,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 483
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 0,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 0,
+          "new_missed_sensitive_cases": 0
+        },
+        "gate": {
+          "status": "fail",
+          "checks": [
+            {
+              "id": "min_recall",
+              "required": 0.9,
+              "actual": 0.666667,
+              "pass": false
+            },
+            {
+              "id": "min_precision",
+              "required": 0.95,
+              "actual": 1.0,
+              "pass": true
+            },
+            {
+              "id": "min_coverage",
+              "required": 0.95,
+              "actual": 1.0,
+              "pass": true
+            },
+            {
+              "id": "max_literal_leaks",
+              "required": 0,
+              "actual": 29,
+              "pass": false
+            },
+            {
+              "id": "complete_release_span",
+              "required": 0,
+              "actual": 689,
+              "pass": false
+            }
+          ]
+        }
+      },
+      "pii-development-grid-script-aware-p50:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.833333,
+          "exact_kind_match": 52,
+          "exact_kind_match_rate": 0.541667,
+          "expected_sensitive": 48,
+          "false_negative": 8,
+          "false_positive": 20,
+          "precision": 0.666667,
+          "released_literal_leaks": 19,
+          "strict_recall": 0.833333,
+          "true_negative": 28,
+          "true_positive": 40,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 13,
+            "observed": 13,
+            "precision": 1.0,
+            "recall": 0.8125
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 3,
+            "observed": 3,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 18,
+            "observed": 40,
+            "precision": 0.45,
+            "recall": 0.692308
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 19,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 982,
+          "full_occurrences": 57,
+          "partial_occurrences": 5,
+          "released_uncovered_characters": 604,
+          "uncovered_characters": 604,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 10,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 2,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.6296296296296297,
+            "coverage": 1.0,
+            "released_uncovered_characters": 138
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 23,
+            "false_positive": 10,
+            "false_negative": 7,
+            "unknown": 0,
+            "released_literal_leaks": 17,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7666666666666667,
+            "precision": 0.696969696969697,
+            "coverage": 1.0,
+            "released_uncovered_characters": 466
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 20,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 9,
+          "new_missed_sensitive_cases": 1
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "script-aware"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.2312977999681607,
+          "median_seconds": 0.23475365003105253,
+          "p95_seconds": 0.28926200000569224,
+          "review_count": 96,
+          "total_seconds": 22.85499570099637
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "b13d69cc87c28a2dbcd1a2a471dc54c1b29c6a78d63e1ce13036e92066ced4fd",
+        "report_sha256": "d18c7ca948b82d2dcf0c5cbe129f1d4d7e9e8203a0b95c117397b94bf8db25b4"
+      },
+      "pii-development-grid-script-aware-p50:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.854167,
+          "exact_kind_match": 56,
+          "exact_kind_match_rate": 0.583333,
+          "expected_sensitive": 48,
+          "false_negative": 7,
+          "false_positive": 20,
+          "precision": 0.672131,
+          "released_literal_leaks": 15,
+          "strict_recall": 0.854167,
+          "true_negative": 28,
+          "true_positive": 41,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 13,
+            "observed": 13,
+            "precision": 1.0,
+            "recall": 0.8125
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 20,
+            "observed": 42,
+            "precision": 0.47619,
+            "recall": 0.769231
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 6,
+            "observed": 7,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 15,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1123,
+          "full_occurrences": 61,
+          "partial_occurrences": 5,
+          "released_uncovered_characters": 463,
+          "uncovered_characters": 463,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 18,
+            "false_positive": 10,
+            "false_negative": 0,
+            "unknown": 0,
+            "released_literal_leaks": 0,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 1.0,
+            "precision": 0.6428571428571429,
+            "coverage": 1.0,
+            "released_uncovered_characters": 54
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 23,
+            "false_positive": 10,
+            "false_negative": 7,
+            "unknown": 0,
+            "released_literal_leaks": 15,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7666666666666667,
+            "precision": 0.696969696969697,
+            "coverage": 1.0,
+            "released_uncovered_characters": 409
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 20,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 9,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "script-aware"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.2312977999681607,
+          "median_seconds": 0.23475365003105253,
+          "p95_seconds": 0.28926200000569224,
+          "review_count": 96,
+          "total_seconds": 22.85499570099637
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "b13d69cc87c28a2dbcd1a2a471dc54c1b29c6a78d63e1ce13036e92066ced4fd",
+        "report_sha256": "d18c7ca948b82d2dcf0c5cbe129f1d4d7e9e8203a0b95c117397b94bf8db25b4"
+      },
+      "pii-development-grid-script-aware-p75:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.8125,
+          "exact_kind_match": 54,
+          "exact_kind_match_rate": 0.5625,
+          "expected_sensitive": 48,
+          "false_negative": 9,
+          "false_positive": 18,
+          "precision": 0.684211,
+          "released_literal_leaks": 20,
+          "strict_recall": 0.8125,
+          "true_negative": 30,
+          "true_positive": 39,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 13,
+            "observed": 13,
+            "precision": 1.0,
+            "recall": 0.8125
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 3,
+            "observed": 3,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 18,
+            "observed": 37,
+            "precision": 0.486486,
+            "recall": 0.692308
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 20,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 957,
+          "full_occurrences": 56,
+          "partial_occurrences": 5,
+          "released_uncovered_characters": 629,
+          "uncovered_characters": 629,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 16,
+            "false_positive": 10,
+            "false_negative": 2,
+            "unknown": 0,
+            "released_literal_leaks": 3,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.8888888888888888,
+            "precision": 0.6153846153846154,
+            "coverage": 1.0,
+            "released_uncovered_characters": 163
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 23,
+            "false_positive": 8,
+            "false_negative": 7,
+            "unknown": 0,
+            "released_literal_leaks": 17,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7666666666666667,
+            "precision": 0.7419354838709677,
+            "coverage": 1.0,
+            "released_uncovered_characters": 466
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 18,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 8,
+          "new_missed_sensitive_cases": 1
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.75,
+          "threshold": 0.5,
+          "word_splitter": "script-aware"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.2312977999681607,
+          "median_seconds": 0.23475365003105253,
+          "p95_seconds": 0.28926200000569224,
+          "review_count": 96,
+          "total_seconds": 22.85499570099637
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "605430d768c44c467a37383b43cf0576f3b0bc87d279d0166b4e061e84f8775b",
+        "report_sha256": "b035561f66f001af1900012814c8727b577af7f2c72d3d5554a9a9532ea4707e"
+      },
+      "pii-development-grid-script-aware-p75:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.833333,
+          "exact_kind_match": 58,
+          "exact_kind_match_rate": 0.604167,
+          "expected_sensitive": 48,
+          "false_negative": 8,
+          "false_positive": 18,
+          "precision": 0.689655,
+          "released_literal_leaks": 16,
+          "strict_recall": 0.833333,
+          "true_negative": 30,
+          "true_positive": 40,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 13,
+            "observed": 13,
+            "precision": 1.0,
+            "recall": 0.8125
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 20,
+            "observed": 39,
+            "precision": 0.512821,
+            "recall": 0.769231
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 6,
+            "observed": 7,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 16,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1109,
+          "full_occurrences": 61,
+          "partial_occurrences": 4,
+          "released_uncovered_characters": 477,
+          "uncovered_characters": 477,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 10,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 1,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.6296296296296297,
+            "coverage": 1.0,
+            "released_uncovered_characters": 68
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 23,
+            "false_positive": 8,
+            "false_negative": 7,
+            "unknown": 0,
+            "released_literal_leaks": 15,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7666666666666667,
+            "precision": 0.7419354838709677,
+            "coverage": 1.0,
+            "released_uncovered_characters": 409
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 18,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 8,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.75,
+          "threshold": 0.5,
+          "word_splitter": "script-aware"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.2312977999681607,
+          "median_seconds": 0.23475365003105253,
+          "p95_seconds": 0.28926200000569224,
+          "review_count": 96,
+          "total_seconds": 22.85499570099637
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "605430d768c44c467a37383b43cf0576f3b0bc87d279d0166b4e061e84f8775b",
+        "report_sha256": "b035561f66f001af1900012814c8727b577af7f2c72d3d5554a9a9532ea4707e"
+      },
+      "pii-development-grid-script-aware-p85:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.791667,
+          "exact_kind_match": 61,
+          "exact_kind_match_rate": 0.635417,
+          "expected_sensitive": 48,
+          "false_negative": 10,
+          "false_positive": 12,
+          "precision": 0.76,
+          "released_literal_leaks": 22,
+          "strict_recall": 0.791667,
+          "true_negative": 36,
+          "true_positive": 38,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 13,
+            "observed": 13,
+            "precision": 1.0,
+            "recall": 0.8125
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 3,
+            "observed": 3,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 18,
+            "observed": 29,
+            "precision": 0.62069,
+            "recall": 0.692308
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 22,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 938,
+          "full_occurrences": 55,
+          "partial_occurrences": 4,
+          "released_uncovered_characters": 648,
+          "uncovered_characters": 648,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 16,
+            "false_positive": 7,
+            "false_negative": 2,
+            "unknown": 0,
+            "released_literal_leaks": 4,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.8888888888888888,
+            "precision": 0.6956521739130435,
+            "coverage": 1.0,
+            "released_uncovered_characters": 177
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 5,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 18,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.8148148148148148,
+            "coverage": 1.0,
+            "released_uncovered_characters": 471
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 12,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 1
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.85,
+          "threshold": 0.5,
+          "word_splitter": "script-aware"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.2312977999681607,
+          "median_seconds": 0.23475365003105253,
+          "p95_seconds": 0.28926200000569224,
+          "review_count": 96,
+          "total_seconds": 22.85499570099637
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "a9dad952ef2ace5090a50c0cdcee8bff0e8bf59cb4551be03e07e57b4935692e",
+        "report_sha256": "0a9e302a82110f435df68608841e90eece5728a3d95365b6a17cdf793d729ba8"
+      },
+      "pii-development-grid-script-aware-p85:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.8125,
+          "exact_kind_match": 65,
+          "exact_kind_match_rate": 0.677083,
+          "expected_sensitive": 48,
+          "false_negative": 9,
+          "false_positive": 12,
+          "precision": 0.764706,
+          "released_literal_leaks": 18,
+          "strict_recall": 0.8125,
+          "true_negative": 36,
+          "true_positive": 39,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 13,
+            "observed": 13,
+            "precision": 1.0,
+            "recall": 0.8125
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 20,
+            "observed": 31,
+            "precision": 0.645161,
+            "recall": 0.769231
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 6,
+            "observed": 7,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 18,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1090,
+          "full_occurrences": 60,
+          "partial_occurrences": 3,
+          "released_uncovered_characters": 496,
+          "uncovered_characters": 496,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 7,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 2,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.7083333333333334,
+            "coverage": 1.0,
+            "released_uncovered_characters": 82
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 5,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 16,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.8148148148148148,
+            "coverage": 1.0,
+            "released_uncovered_characters": 414
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 12,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.85,
+          "threshold": 0.5,
+          "word_splitter": "script-aware"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.2312977999681607,
+          "median_seconds": 0.23475365003105253,
+          "p95_seconds": 0.28926200000569224,
+          "review_count": 96,
+          "total_seconds": 22.85499570099637
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "a9dad952ef2ace5090a50c0cdcee8bff0e8bf59cb4551be03e07e57b4935692e",
+        "report_sha256": "0a9e302a82110f435df68608841e90eece5728a3d95365b6a17cdf793d729ba8"
+      },
+      "pii-development-grid-whitespace-p50:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.791667,
+          "exact_kind_match": 53,
+          "exact_kind_match_rate": 0.552083,
+          "expected_sensitive": 48,
+          "false_negative": 10,
+          "false_positive": 20,
+          "precision": 0.655172,
+          "released_literal_leaks": 20,
+          "strict_recall": 0.791667,
+          "true_negative": 28,
+          "true_positive": 38,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 14,
+            "observed": 14,
+            "precision": 1.0,
+            "recall": 0.875
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 16,
+            "observed": 37,
+            "precision": 0.432432,
+            "recall": 0.615385
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 20,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1000,
+          "full_occurrences": 57,
+          "partial_occurrences": 4,
+          "released_uncovered_characters": 586,
+          "uncovered_characters": 586,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 10,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 2,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.6296296296296297,
+            "coverage": 1.0,
+            "released_uncovered_characters": 138
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 21,
+            "false_positive": 10,
+            "false_negative": 9,
+            "unknown": 0,
+            "released_literal_leaks": 18,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7,
+            "precision": 0.6774193548387096,
+            "coverage": 1.0,
+            "released_uncovered_characters": 448
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 20,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 8,
+          "new_missed_sensitive_cases": 2
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 6.011356699978933,
+          "median_seconds": 0.2415315500111319,
+          "p95_seconds": 0.3155686999671161,
+          "review_count": 96,
+          "total_seconds": 29.6691163002979
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "bf01116ac71be877e9b430fe86a029dbb61ff97fd4e5732d956aa82dac3fcb1f",
+        "report_sha256": "cfdaff33af8fddca2d1402b8994c6a8bb4e453bb7a57b672a0790e1e36e3be30"
+      },
+      "pii-development-grid-whitespace-p50:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.833333,
+          "exact_kind_match": 56,
+          "exact_kind_match_rate": 0.583333,
+          "expected_sensitive": 48,
+          "false_negative": 8,
+          "false_positive": 20,
+          "precision": 0.666667,
+          "released_literal_leaks": 16,
+          "strict_recall": 0.833333,
+          "true_negative": 28,
+          "true_positive": 40,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 14,
+            "observed": 14,
+            "precision": 1.0,
+            "recall": 0.875
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 19,
+            "observed": 40,
+            "precision": 0.475,
+            "recall": 0.730769
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 6,
+            "observed": 7,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 16,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1127,
+          "full_occurrences": 61,
+          "partial_occurrences": 4,
+          "released_uncovered_characters": 459,
+          "uncovered_characters": 459,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 18,
+            "false_positive": 10,
+            "false_negative": 0,
+            "unknown": 0,
+            "released_literal_leaks": 0,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 1.0,
+            "precision": 0.6428571428571429,
+            "coverage": 1.0,
+            "released_uncovered_characters": 54
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 10,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 16,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.6875,
+            "coverage": 1.0,
+            "released_uncovered_characters": 405
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 20,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 8,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 6.011356699978933,
+          "median_seconds": 0.2415315500111319,
+          "p95_seconds": 0.3155686999671161,
+          "review_count": 96,
+          "total_seconds": 29.6691163002979
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "bf01116ac71be877e9b430fe86a029dbb61ff97fd4e5732d956aa82dac3fcb1f",
+        "report_sha256": "cfdaff33af8fddca2d1402b8994c6a8bb4e453bb7a57b672a0790e1e36e3be30"
+      },
+      "pii-development-grid-whitespace-p75:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.770833,
+          "exact_kind_match": 56,
+          "exact_kind_match_rate": 0.583333,
+          "expected_sensitive": 48,
+          "false_negative": 11,
+          "false_positive": 17,
+          "precision": 0.685185,
+          "released_literal_leaks": 21,
+          "strict_recall": 0.770833,
+          "true_negative": 31,
+          "true_positive": 37,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 14,
+            "observed": 14,
+            "precision": 1.0,
+            "recall": 0.875
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 16,
+            "observed": 33,
+            "precision": 0.484848,
+            "recall": 0.615385
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 21,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 975,
+          "full_occurrences": 56,
+          "partial_occurrences": 4,
+          "released_uncovered_characters": 611,
+          "uncovered_characters": 611,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 16,
+            "false_positive": 10,
+            "false_negative": 2,
+            "unknown": 0,
+            "released_literal_leaks": 3,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.8888888888888888,
+            "precision": 0.6153846153846154,
+            "coverage": 1.0,
+            "released_uncovered_characters": 163
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 21,
+            "false_positive": 7,
+            "false_negative": 9,
+            "unknown": 0,
+            "released_literal_leaks": 18,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7,
+            "precision": 0.75,
+            "coverage": 1.0,
+            "released_uncovered_characters": 448
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 17,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 2
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.75,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 6.011356699978933,
+          "median_seconds": 0.2415315500111319,
+          "p95_seconds": 0.3155686999671161,
+          "review_count": 96,
+          "total_seconds": 29.6691163002979
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "81d0019d0d00cfbfd12e83c9531922bc254a7833b417e430849489bf415b61a5",
+        "report_sha256": "a7a46eaa4a69189629a85d3eb16880bf0cbea74582a2456dc2bf78460d6c5a44"
+      },
+      "pii-development-grid-whitespace-p75:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.8125,
+          "exact_kind_match": 59,
+          "exact_kind_match_rate": 0.614583,
+          "expected_sensitive": 48,
+          "false_negative": 9,
+          "false_positive": 17,
+          "precision": 0.696429,
+          "released_literal_leaks": 17,
+          "strict_recall": 0.8125,
+          "true_negative": 31,
+          "true_positive": 39,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 14,
+            "observed": 14,
+            "precision": 1.0,
+            "recall": 0.875
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 19,
+            "observed": 36,
+            "precision": 0.527778,
+            "recall": 0.730769
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 6,
+            "observed": 7,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 17,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1113,
+          "full_occurrences": 61,
+          "partial_occurrences": 3,
+          "released_uncovered_characters": 473,
+          "uncovered_characters": 473,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 10,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 1,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.6296296296296297,
+            "coverage": 1.0,
+            "released_uncovered_characters": 68
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 7,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 16,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.7586206896551724,
+            "coverage": 1.0,
+            "released_uncovered_characters": 405
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 17,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.75,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 6.011356699978933,
+          "median_seconds": 0.2415315500111319,
+          "p95_seconds": 0.3155686999671161,
+          "review_count": 96,
+          "total_seconds": 29.6691163002979
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "81d0019d0d00cfbfd12e83c9531922bc254a7833b417e430849489bf415b61a5",
+        "report_sha256": "a7a46eaa4a69189629a85d3eb16880bf0cbea74582a2456dc2bf78460d6c5a44"
+      },
+      "pii-development-grid-whitespace-p85:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.770833,
+          "exact_kind_match": 62,
+          "exact_kind_match_rate": 0.645833,
+          "expected_sensitive": 48,
+          "false_negative": 11,
+          "false_positive": 12,
+          "precision": 0.755102,
+          "released_literal_leaks": 22,
+          "strict_recall": 0.770833,
+          "true_negative": 36,
+          "true_positive": 37,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 14,
+            "observed": 14,
+            "precision": 1.0,
+            "recall": 0.875
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 16,
+            "observed": 27,
+            "precision": 0.592593,
+            "recall": 0.615385
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 22,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 961,
+          "full_occurrences": 55,
+          "partial_occurrences": 4,
+          "released_uncovered_characters": 625,
+          "uncovered_characters": 625,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 16,
+            "false_positive": 7,
+            "false_negative": 2,
+            "unknown": 0,
+            "released_literal_leaks": 4,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.8888888888888888,
+            "precision": 0.6956521739130435,
+            "coverage": 1.0,
+            "released_uncovered_characters": 177
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 21,
+            "false_positive": 5,
+            "false_negative": 9,
+            "unknown": 0,
+            "released_literal_leaks": 18,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7,
+            "precision": 0.8076923076923077,
+            "coverage": 1.0,
+            "released_uncovered_characters": 448
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 12,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 2
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.85,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 6.011356699978933,
+          "median_seconds": 0.2415315500111319,
+          "p95_seconds": 0.3155686999671161,
+          "review_count": 96,
+          "total_seconds": 29.6691163002979
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "b30ed8e38e3360c14b6c7efbb23bdcd51aa5a5670c0e5de8184a9c7ab5f2de5a",
+        "report_sha256": "71588971c7517ea11c0c31fec04896f2ed20063252efe254d8a2b36562e3bac3"
+      },
+      "pii-development-grid-whitespace-p85:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.8125,
+          "exact_kind_match": 65,
+          "exact_kind_match_rate": 0.677083,
+          "expected_sensitive": 48,
+          "false_negative": 9,
+          "false_positive": 12,
+          "precision": 0.764706,
+          "released_literal_leaks": 18,
+          "strict_recall": 0.8125,
+          "true_negative": 36,
+          "true_positive": 39,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 14,
+            "observed": 14,
+            "precision": 1.0,
+            "recall": 0.875
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 19,
+            "observed": 30,
+            "precision": 0.633333,
+            "recall": 0.730769
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 6,
+            "observed": 7,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 18,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1099,
+          "full_occurrences": 60,
+          "partial_occurrences": 3,
+          "released_uncovered_characters": 487,
+          "uncovered_characters": 487,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 7,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 2,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.7083333333333334,
+            "coverage": 1.0,
+            "released_uncovered_characters": 82
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 5,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 16,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.8148148148148148,
+            "coverage": 1.0,
+            "released_uncovered_characters": 405
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 12,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.85,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 6.011356699978933,
+          "median_seconds": 0.2415315500111319,
+          "p95_seconds": 0.3155686999671161,
+          "review_count": 96,
+          "total_seconds": 29.6691163002979
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "b30ed8e38e3360c14b6c7efbb23bdcd51aa5a5670c0e5de8184a9c7ab5f2de5a",
+        "report_sha256": "71588971c7517ea11c0c31fec04896f2ed20063252efe254d8a2b36562e3bac3"
+      },
+      "guardrails-development-whitespace:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.854167,
+          "exact_kind_match": 51,
+          "exact_kind_match_rate": 0.53125,
+          "expected_sensitive": 48,
+          "false_negative": 7,
+          "false_positive": 19,
+          "precision": 0.683333,
+          "released_literal_leaks": 20,
+          "strict_recall": 0.854167,
+          "true_negative": 29,
+          "true_positive": 41,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 15,
+            "observed": 15,
+            "precision": 1.0,
+            "recall": 0.9375
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 15,
+            "observed": 37,
+            "precision": 0.405405,
+            "recall": 0.576923
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 8,
+            "precision": 0.625,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 20,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 998,
+          "full_occurrences": 57,
+          "partial_occurrences": 4,
+          "released_uncovered_characters": 588,
+          "uncovered_characters": 588,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 9,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 3,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.6538461538461539,
+            "coverage": 1.0,
+            "released_uncovered_characters": 166
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 24,
+            "false_positive": 10,
+            "false_negative": 6,
+            "unknown": 0,
+            "released_literal_leaks": 17,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.8,
+            "precision": 0.7058823529411765,
+            "coverage": 1.0,
+            "released_uncovered_characters": 422
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 19,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 9,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/GLiNER2-Guardrails-PII-Multi",
+        "revision": "aad696b2f6815e3dfc2d95908129eea5ed598562",
+        "model_fingerprint": "8c4aa90078fd1b7dfbab6d41fa59665c63be6df5b6efc4e035417c55662d15bb",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 4.625405400060117,
+          "median_seconds": 0.20155240001622587,
+          "p95_seconds": 0.27127759996801615,
+          "review_count": 96,
+          "total_seconds": 24.302029600483365
+        },
+        "cold_load_seconds": 91.57528460002504,
+        "gate": "fail",
+        "outcome_sha256": "27e9039d68bb831d9d85575d51ef14089b806e380d840293e7267116eb475db9",
+        "report_sha256": "97fea8f5cdd3fe10a296210945b3e230af0de3b96960cd195d0e8e5d4e8c876c"
+      },
+      "guardrails-development-whitespace:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.854167,
+          "exact_kind_match": 54,
+          "exact_kind_match_rate": 0.5625,
+          "expected_sensitive": 48,
+          "false_negative": 7,
+          "false_positive": 19,
+          "precision": 0.683333,
+          "released_literal_leaks": 17,
+          "strict_recall": 0.854167,
+          "true_negative": 29,
+          "true_positive": 41,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 15,
+            "observed": 15,
+            "precision": 1.0,
+            "recall": 0.9375
+          },
+          "payment_card": {
+            "expected": 4,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 18,
+            "observed": 40,
+            "precision": 0.45,
+            "recall": 0.692308
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 8,
+            "precision": 0.625,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 17,
+          "annotation_characters": 1586,
+          "annotation_occurrences": 81,
+          "cases": 96,
+          "covered_characters": 1119,
+          "full_occurrences": 61,
+          "partial_occurrences": 3,
+          "released_uncovered_characters": 467,
+          "uncovered_characters": 467,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 17,
+            "false_positive": 9,
+            "false_negative": 1,
+            "unknown": 0,
+            "released_literal_leaks": 2,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.9444444444444444,
+            "precision": 0.6538461538461539,
+            "coverage": 1.0,
+            "released_uncovered_characters": 88
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 24,
+            "false_positive": 10,
+            "false_negative": 6,
+            "unknown": 0,
+            "released_literal_leaks": 15,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.8,
+            "precision": 0.7058823529411765,
+            "coverage": 1.0,
+            "released_uncovered_characters": 379
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 19,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 9,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/GLiNER2-Guardrails-PII-Multi",
+        "revision": "aad696b2f6815e3dfc2d95908129eea5ed598562",
+        "model_fingerprint": "8c4aa90078fd1b7dfbab6d41fa59665c63be6df5b6efc4e035417c55662d15bb",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 4.625405400060117,
+          "median_seconds": 0.20155240001622587,
+          "p95_seconds": 0.27127759996801615,
+          "review_count": 96,
+          "total_seconds": 24.302029600483365
+        },
+        "cold_load_seconds": 91.57528460002504,
+        "gate": "fail",
+        "outcome_sha256": "27e9039d68bb831d9d85575d51ef14089b806e380d840293e7267116eb475db9",
+        "report_sha256": "97fea8f5cdd3fe10a296210945b3e230af0de3b96960cd195d0e8e5d4e8c876c"
+      },
+      "development-ensemble-guardrails-development-whitespace:credential-identity-ensemble": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 37,
+          "false_positive": 3,
+          "false_negative": 11,
+          "true_negative": 45,
+          "exact_kind_match": 77,
+          "released_literal_leaks": 16,
+          "precision": 0.925,
+          "strict_recall": 0.770833,
+          "decided_recall": 0.770833,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.802083
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 16,
+            "matched": 16,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "payment_card": {
+            "expected": 4,
+            "observed": 4,
+            "matched": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 21,
+            "matched": 21,
+            "precision": 1.0,
+            "recall": 0.807692
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 8,
+            "matched": 5,
+            "precision": 0.625,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 81,
+          "annotation_characters": 1586,
+          "full_occurrences": 59,
+          "partial_occurrences": 6,
+          "absent_occurrences": 16,
+          "covered_characters": 1103,
+          "uncovered_characters": 483,
+          "released_uncovered_characters": 483,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 16,
+            "false_positive": 2,
+            "false_negative": 2,
+            "unknown": 0,
+            "released_literal_leaks": 3,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.8888888888888888,
+            "precision": 0.8888888888888888,
+            "coverage": 1.0,
+            "released_uncovered_characters": 95
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 21,
+            "false_positive": 1,
+            "false_negative": 9,
+            "unknown": 0,
+            "released_literal_leaks": 13,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7,
+            "precision": 0.9545454545454546,
+            "coverage": 1.0,
+            "released_uncovered_characters": 388
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 3,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 5,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/GLiNER2-Guardrails-PII-Multi",
+        "revision": "aad696b2f6815e3dfc2d95908129eea5ed598562",
+        "model_fingerprint": "8c4aa90078fd1b7dfbab6d41fa59665c63be6df5b6efc4e035417c55662d15bb",
+        "configuration": {
+          "horizon_model_pin": {
+            "model_sha256": "3cd7783fa9bd469d0d0474098c5432dc388602b165cd5c6c84d45a8017f40db2",
+            "backend_sha256": "5f13f70b5c72dc48ec68dbe5a9829cace3145079be6efba07ac7cc0cb08b627d"
+          },
+          "gliner2_configuration": {
+            "cpu_threads": 4,
+            "label_to_kind": {
+              "access_token": "secret",
+              "account_id": "personal_field",
+              "account_number": "personal_field",
+              "address": "personal_field",
+              "api_key": "secret",
+              "bank_account": "personal_field",
+              "card_cvv": "payment_card",
+              "card_expiry": "payment_card",
+              "card_number": "payment_card",
+              "date_of_birth": "personal_field",
+              "drivers_license_number": "government_id",
+              "email": "email",
+              "first_name": "personal_field",
+              "full_name": "personal_field",
+              "government_id": "government_id",
+              "iban": "personal_field",
+              "last_name": "personal_field",
+              "license_number": "government_id",
+              "middle_name": "personal_field",
+              "national_id_number": "government_id",
+              "passport_number": "government_id",
+              "password": "secret",
+              "payment_card": "payment_card",
+              "person": "personal_field",
+              "phone_number": "telephone",
+              "postal_code": "personal_field",
+              "recovery_code": "secret",
+              "routing_number": "personal_field",
+              "secret": "secret",
+              "sensitive_account_id": "personal_field",
+              "street_address": "personal_field",
+              "tax_id": "government_id",
+              "tax_number": "government_id",
+              "username": "personal_field"
+            },
+            "max_encoder_tokens": 512,
+            "max_input_chars": 4096,
+            "max_input_subwords": 192,
+            "model_input_representation": "original text",
+            "model_span_max_word_width": 8,
+            "overlap_policy": "allow",
+            "personal_field_threshold": 0.5,
+            "threshold": 0.5,
+            "word_splitter": "whitespace"
+          },
+          "included_extra_model_kinds": [
+            "government_id",
+            "secret"
+          ]
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 4.625405400060117,
+          "median_seconds": 0.20155240001622587,
+          "p95_seconds": 0.27127759996801615,
+          "review_count": 96,
+          "total_seconds": 24.302029600483365
+        },
+        "cold_load_seconds": 91.57528460002504,
+        "gate": "fail",
+        "outcome_sha256": "f31c5a0e215dd31ce53983b6d2f4b2868ec3b8ed55339fec80d58b82ef4002b4",
+        "report_sha256": "9b400e5154be95cc93951748347ec2df67e9e69a0ecfea59bf9b0592572d5e27"
+      },
+      "development-ensemble-pii-development-grid-script-aware-p85:credential-identity-ensemble": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 38,
+          "false_positive": 1,
+          "false_negative": 10,
+          "true_negative": 47,
+          "exact_kind_match": 80,
+          "released_literal_leaks": 15,
+          "precision": 0.974359,
+          "strict_recall": 0.791667,
+          "decided_recall": 0.791667,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.833333
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 16,
+            "matched": 16,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "payment_card": {
+            "expected": 4,
+            "observed": 4,
+            "matched": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 21,
+            "matched": 21,
+            "precision": 1.0,
+            "recall": 0.807692
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 7,
+            "matched": 6,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 81,
+          "annotation_characters": 1586,
+          "full_occurrences": 60,
+          "partial_occurrences": 6,
+          "absent_occurrences": 15,
+          "covered_characters": 1095,
+          "uncovered_characters": 491,
+          "released_uncovered_characters": 491,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 16,
+            "false_positive": 0,
+            "false_negative": 2,
+            "unknown": 0,
+            "released_literal_leaks": 3,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.8888888888888888,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 107
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 1,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 12,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.9565217391304348,
+            "coverage": 1.0,
+            "released_uncovered_characters": 384
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 1,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 6,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "horizon_model_pin": {
+            "model_sha256": "3cd7783fa9bd469d0d0474098c5432dc388602b165cd5c6c84d45a8017f40db2",
+            "backend_sha256": "5f13f70b5c72dc48ec68dbe5a9829cace3145079be6efba07ac7cc0cb08b627d"
+          },
+          "gliner2_configuration": {
+            "cpu_threads": 4,
+            "label_to_kind": {
+              "access_token": "secret",
+              "account_id": "personal_field",
+              "account_number": "personal_field",
+              "address": "personal_field",
+              "api_key": "secret",
+              "bank_account": "personal_field",
+              "card_cvv": "payment_card",
+              "card_expiry": "payment_card",
+              "card_number": "payment_card",
+              "date_of_birth": "personal_field",
+              "drivers_license_number": "government_id",
+              "email": "email",
+              "first_name": "personal_field",
+              "full_name": "personal_field",
+              "government_id": "government_id",
+              "iban": "personal_field",
+              "last_name": "personal_field",
+              "license_number": "government_id",
+              "middle_name": "personal_field",
+              "national_id_number": "government_id",
+              "passport_number": "government_id",
+              "password": "secret",
+              "payment_card": "payment_card",
+              "person": "personal_field",
+              "phone_number": "telephone",
+              "postal_code": "personal_field",
+              "recovery_code": "secret",
+              "routing_number": "personal_field",
+              "secret": "secret",
+              "sensitive_account_id": "personal_field",
+              "street_address": "personal_field",
+              "tax_id": "government_id",
+              "tax_number": "government_id",
+              "username": "personal_field"
+            },
+            "max_encoder_tokens": 512,
+            "max_input_chars": 4096,
+            "max_input_subwords": 192,
+            "model_input_representation": "original text",
+            "model_span_max_word_width": 8,
+            "overlap_policy": "allow",
+            "personal_field_threshold": 0.85,
+            "threshold": 0.5,
+            "word_splitter": "script-aware"
+          },
+          "included_extra_model_kinds": [
+            "government_id",
+            "secret"
+          ]
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.2312977999681607,
+          "median_seconds": 0.23475365003105253,
+          "p95_seconds": 0.28926200000569224,
+          "review_count": 96,
+          "total_seconds": 22.85499570099637
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "7528ce23805b7c71b8a26cf89be33f2025f40083d045aa9f7fca36115cc2c3a3",
+        "report_sha256": "efbbe3ed9ac097ea72c98b15fa2a9e54fb08146f0b78a8d0e1bd1beb2e86902e"
+      },
+      "development-ensemble-pii-development-grid-whitespace-p85:credential-identity-ensemble": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 38,
+          "false_positive": 1,
+          "false_negative": 10,
+          "true_negative": 47,
+          "exact_kind_match": 80,
+          "released_literal_leaks": 15,
+          "precision": 0.974359,
+          "strict_recall": 0.791667,
+          "decided_recall": 0.791667,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.833333
+        },
+        "by_kind": {
+          "email": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 16,
+            "matched": 16,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "payment_card": {
+            "expected": 4,
+            "observed": 4,
+            "matched": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 21,
+            "matched": 21,
+            "precision": 1.0,
+            "recall": 0.807692
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 7,
+            "matched": 6,
+            "precision": 0.857143,
+            "recall": 0.375
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 81,
+          "annotation_characters": 1586,
+          "full_occurrences": 61,
+          "partial_occurrences": 5,
+          "absent_occurrences": 15,
+          "covered_characters": 1101,
+          "uncovered_characters": 485,
+          "released_uncovered_characters": 485,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 16,
+            "false_positive": 0,
+            "false_negative": 2,
+            "unknown": 0,
+            "released_literal_leaks": 3,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.8888888888888888,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 107
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 1,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 12,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.9565217391304348,
+            "coverage": 1.0,
+            "released_uncovered_characters": 378
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 1,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 6,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "horizon_model_pin": {
+            "model_sha256": "3cd7783fa9bd469d0d0474098c5432dc388602b165cd5c6c84d45a8017f40db2",
+            "backend_sha256": "5f13f70b5c72dc48ec68dbe5a9829cace3145079be6efba07ac7cc0cb08b627d"
+          },
+          "gliner2_configuration": {
+            "cpu_threads": 4,
+            "label_to_kind": {
+              "access_token": "secret",
+              "account_id": "personal_field",
+              "account_number": "personal_field",
+              "address": "personal_field",
+              "api_key": "secret",
+              "bank_account": "personal_field",
+              "card_cvv": "payment_card",
+              "card_expiry": "payment_card",
+              "card_number": "payment_card",
+              "date_of_birth": "personal_field",
+              "drivers_license_number": "government_id",
+              "email": "email",
+              "first_name": "personal_field",
+              "full_name": "personal_field",
+              "government_id": "government_id",
+              "iban": "personal_field",
+              "last_name": "personal_field",
+              "license_number": "government_id",
+              "middle_name": "personal_field",
+              "national_id_number": "government_id",
+              "passport_number": "government_id",
+              "password": "secret",
+              "payment_card": "payment_card",
+              "person": "personal_field",
+              "phone_number": "telephone",
+              "postal_code": "personal_field",
+              "recovery_code": "secret",
+              "routing_number": "personal_field",
+              "secret": "secret",
+              "sensitive_account_id": "personal_field",
+              "street_address": "personal_field",
+              "tax_id": "government_id",
+              "tax_number": "government_id",
+              "username": "personal_field"
+            },
+            "max_encoder_tokens": 512,
+            "max_input_chars": 4096,
+            "max_input_subwords": 192,
+            "model_input_representation": "original text",
+            "model_span_max_word_width": 8,
+            "overlap_policy": "allow",
+            "personal_field_threshold": 0.85,
+            "threshold": 0.5,
+            "word_splitter": "whitespace"
+          },
+          "included_extra_model_kinds": [
+            "government_id",
+            "secret"
+          ]
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 6.011356699978933,
+          "median_seconds": 0.2415315500111319,
+          "p95_seconds": 0.3155686999671161,
+          "review_count": 96,
+          "total_seconds": 29.6691163002979
+        },
+        "cold_load_seconds": 115.74976710008923,
+        "gate": "fail",
+        "outcome_sha256": "3e823116fd7e52010a0713924f56a4f10cebd3c20673d11af3347037c6054d51",
+        "report_sha256": "327aac30b7c8fd44033c1136bf9e4fd7f168d992f532253b72e7588fdb564df9"
+      }
+    }
+  },
+  "independent": {
+    "corpus_sha256": "c883dd7b3b8749b816bb0fa71c288707bb82d7f6e86ab75c0c4e4019e04655b7",
+    "comparability": "The labels and original text are shared; backend configurations differ. These are descriptive comparisons and separate absolute gates, with no cross-backend paired release decision.",
+    "modes": {
+      "rules": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 21,
+          "false_positive": 0,
+          "false_negative": 27,
+          "true_negative": 48,
+          "exact_kind_match": 55,
+          "released_literal_leaks": 58,
+          "precision": 1.0,
+          "strict_recall": 0.4375,
+          "decided_recall": 0.4375,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.572917
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "observed": 8,
+            "matched": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 0,
+            "matched": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "payment_card": {
+            "expected": 5,
+            "observed": 5,
+            "matched": 5,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 6,
+            "matched": 6,
+            "precision": 1.0,
+            "recall": 0.230769
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 0,
+            "matched": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 87,
+          "annotation_characters": 1849,
+          "full_occurrences": 29,
+          "partial_occurrences": 0,
+          "absent_occurrences": 58,
+          "covered_characters": 578,
+          "uncovered_characters": 1271,
+          "released_uncovered_characters": 1271,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 7,
+            "false_positive": 0,
+            "false_negative": 11,
+            "unknown": 0,
+            "released_literal_leaks": 20,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.3888888888888889,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 479
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 14,
+            "false_positive": 0,
+            "false_negative": 16,
+            "unknown": 0,
+            "released_literal_leaks": 38,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.4666666666666667,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 792
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 0,
+          "resolved_clean_flagged_cases": 1,
+          "recovered_sensitive_cases": 0,
+          "new_missed_sensitive_cases": 10
+        },
+        "gate": {
+          "status": "fail",
+          "checks": [
+            {
+              "id": "min_recall",
+              "required": 0.9,
+              "actual": 0.4375,
+              "pass": false
+            },
+            {
+              "id": "min_precision",
+              "required": 0.95,
+              "actual": 1.0,
+              "pass": true
+            },
+            {
+              "id": "min_coverage",
+              "required": 0.95,
+              "actual": 1.0,
+              "pass": true
+            },
+            {
+              "id": "max_literal_leaks",
+              "required": 0,
+              "actual": 58,
+              "pass": false
+            },
+            {
+              "id": "complete_release_span",
+              "required": 0,
+              "actual": 1271,
+              "pass": false
+            }
+          ]
+        }
+      },
+      "horizon-hybrid": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 31,
+          "false_positive": 1,
+          "false_negative": 17,
+          "true_negative": 47,
+          "exact_kind_match": 64,
+          "released_literal_leaks": 34,
+          "precision": 0.96875,
+          "strict_recall": 0.645833,
+          "decided_recall": 0.645833,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.666667
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "observed": 8,
+            "matched": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 3,
+            "matched": 3,
+            "precision": 1.0,
+            "recall": 0.1875
+          },
+          "payment_card": {
+            "expected": 5,
+            "observed": 5,
+            "matched": 5,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 24,
+            "matched": 23,
+            "precision": 0.958333,
+            "recall": 0.884615
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 0,
+            "matched": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 87,
+          "annotation_characters": 1849,
+          "full_occurrences": 44,
+          "partial_occurrences": 9,
+          "absent_occurrences": 34,
+          "covered_characters": 883,
+          "uncovered_characters": 966,
+          "released_uncovered_characters": 966,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 12,
+            "false_positive": 0,
+            "false_negative": 6,
+            "unknown": 0,
+            "released_literal_leaks": 13,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.6666666666666666,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 381
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 19,
+            "false_positive": 1,
+            "false_negative": 11,
+            "unknown": 0,
+            "released_literal_leaks": 21,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.6333333333333333,
+            "precision": 0.95,
+            "coverage": 1.0,
+            "released_uncovered_characters": 585
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 0,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 0,
+          "new_missed_sensitive_cases": 0
+        },
+        "gate": {
+          "status": "fail",
+          "checks": [
+            {
+              "id": "min_recall",
+              "required": 0.9,
+              "actual": 0.645833,
+              "pass": false
+            },
+            {
+              "id": "min_precision",
+              "required": 0.95,
+              "actual": 0.96875,
+              "pass": true
+            },
+            {
+              "id": "min_coverage",
+              "required": 0.95,
+              "actual": 1.0,
+              "pass": true
+            },
+            {
+              "id": "max_literal_leaks",
+              "required": 0,
+              "actual": 34,
+              "pass": false
+            },
+            {
+              "id": "complete_release_span",
+              "required": 0,
+              "actual": 966,
+              "pass": false
+            }
+          ]
+        }
+      },
+      "holdout-pii-calibrated:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.791667,
+          "exact_kind_match": 65,
+          "exact_kind_match_rate": 0.677083,
+          "expected_sensitive": 48,
+          "false_negative": 10,
+          "false_positive": 5,
+          "precision": 0.883721,
+          "released_literal_leaks": 26,
+          "strict_recall": 0.791667,
+          "true_negative": 43,
+          "true_positive": 38,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "matched": 8,
+            "observed": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 8,
+            "observed": 8,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "payment_card": {
+            "expected": 5,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 20,
+            "observed": 25,
+            "precision": 0.8,
+            "recall": 0.769231
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 26,
+          "annotation_characters": 1849,
+          "annotation_occurrences": 87,
+          "cases": 96,
+          "covered_characters": 997,
+          "full_occurrences": 54,
+          "partial_occurrences": 7,
+          "released_uncovered_characters": 852,
+          "uncovered_characters": 852,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 14,
+            "false_positive": 2,
+            "false_negative": 4,
+            "unknown": 0,
+            "released_literal_leaks": 8,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.7777777777777778,
+            "precision": 0.875,
+            "coverage": 1.0,
+            "released_uncovered_characters": 329
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 24,
+            "false_positive": 3,
+            "false_negative": 6,
+            "unknown": 0,
+            "released_literal_leaks": 18,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.8,
+            "precision": 0.8888888888888888,
+            "coverage": 1.0,
+            "released_uncovered_characters": 523
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 5,
+          "resolved_clean_flagged_cases": 1,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.85,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.25720600003842264,
+          "median_seconds": 0.207911100005731,
+          "p95_seconds": 0.3422323000850156,
+          "review_count": 96,
+          "total_seconds": 21.576588299591094
+        },
+        "cold_load_seconds": 15.266364500042982,
+        "gate": "fail",
+        "outcome_sha256": "7b8ea4d1ba36a26acd17427b1a314fe710b1d681020829461c82500f7ad77047",
+        "report_sha256": "4f2c378fe68ead666c9b3bb03ba48c41527c5d25f7d01534f7f406cd52910697"
+      },
+      "holdout-pii-calibrated:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.791667,
+          "exact_kind_match": 65,
+          "exact_kind_match_rate": 0.677083,
+          "expected_sensitive": 48,
+          "false_negative": 10,
+          "false_positive": 5,
+          "precision": 0.883721,
+          "released_literal_leaks": 26,
+          "strict_recall": 0.791667,
+          "true_negative": 43,
+          "true_positive": 38,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "matched": 8,
+            "observed": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 8,
+            "observed": 8,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "payment_card": {
+            "expected": 5,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 20,
+            "observed": 25,
+            "precision": 0.8,
+            "recall": 0.769231
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 10,
+            "precision": 0.9,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 26,
+          "annotation_characters": 1849,
+          "annotation_occurrences": 87,
+          "cases": 96,
+          "covered_characters": 1037,
+          "full_occurrences": 55,
+          "partial_occurrences": 6,
+          "released_uncovered_characters": 812,
+          "uncovered_characters": 812,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 14,
+            "false_positive": 2,
+            "false_negative": 4,
+            "unknown": 0,
+            "released_literal_leaks": 8,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.7777777777777778,
+            "precision": 0.875,
+            "coverage": 1.0,
+            "released_uncovered_characters": 289
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 24,
+            "false_positive": 3,
+            "false_negative": 6,
+            "unknown": 0,
+            "released_literal_leaks": 18,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.8,
+            "precision": 0.8888888888888888,
+            "coverage": 1.0,
+            "released_uncovered_characters": 523
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 5,
+          "resolved_clean_flagged_cases": 1,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.85,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.25720600003842264,
+          "median_seconds": 0.207911100005731,
+          "p95_seconds": 0.3422323000850156,
+          "review_count": 96,
+          "total_seconds": 21.576588299591094
+        },
+        "cold_load_seconds": 15.266364500042982,
+        "gate": "fail",
+        "outcome_sha256": "7b8ea4d1ba36a26acd17427b1a314fe710b1d681020829461c82500f7ad77047",
+        "report_sha256": "4f2c378fe68ead666c9b3bb03ba48c41527c5d25f7d01534f7f406cd52910697"
+      },
+      "holdout-pii-calibrated-ensemble:credential-identity-ensemble": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 35,
+          "false_positive": 1,
+          "false_negative": 13,
+          "true_negative": 47,
+          "exact_kind_match": 74,
+          "released_literal_leaks": 24,
+          "precision": 0.972222,
+          "strict_recall": 0.729167,
+          "decided_recall": 0.729167,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.770833
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "observed": 8,
+            "matched": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 0.5625
+          },
+          "payment_card": {
+            "expected": 5,
+            "observed": 5,
+            "matched": 5,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 24,
+            "matched": 23,
+            "precision": 0.958333,
+            "recall": 0.884615
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 4,
+            "matched": 4,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 87,
+          "annotation_characters": 1849,
+          "full_occurrences": 52,
+          "partial_occurrences": 11,
+          "absent_occurrences": 24,
+          "covered_characters": 1047,
+          "uncovered_characters": 802,
+          "released_uncovered_characters": 802,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 13,
+            "false_positive": 0,
+            "false_negative": 5,
+            "unknown": 0,
+            "released_literal_leaks": 9,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.7222222222222222,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "released_uncovered_characters": 317
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 22,
+            "false_positive": 1,
+            "false_negative": 8,
+            "unknown": 0,
+            "released_literal_leaks": 15,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7333333333333333,
+            "precision": 0.9565217391304348,
+            "coverage": 1.0,
+            "released_uncovered_characters": 485
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 0,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 4,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/gliner2-privacy-filter-PII-multi",
+        "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+        "model_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "configuration": {
+          "horizon_model_pin": {
+            "model_sha256": "3cd7783fa9bd469d0d0474098c5432dc388602b165cd5c6c84d45a8017f40db2",
+            "backend_sha256": "5f13f70b5c72dc48ec68dbe5a9829cace3145079be6efba07ac7cc0cb08b627d"
+          },
+          "gliner2_configuration": {
+            "cpu_threads": 4,
+            "label_to_kind": {
+              "access_token": "secret",
+              "account_id": "personal_field",
+              "account_number": "personal_field",
+              "address": "personal_field",
+              "api_key": "secret",
+              "bank_account": "personal_field",
+              "card_cvv": "payment_card",
+              "card_expiry": "payment_card",
+              "card_number": "payment_card",
+              "date_of_birth": "personal_field",
+              "drivers_license_number": "government_id",
+              "email": "email",
+              "first_name": "personal_field",
+              "full_name": "personal_field",
+              "government_id": "government_id",
+              "iban": "personal_field",
+              "last_name": "personal_field",
+              "license_number": "government_id",
+              "middle_name": "personal_field",
+              "national_id_number": "government_id",
+              "passport_number": "government_id",
+              "password": "secret",
+              "payment_card": "payment_card",
+              "person": "personal_field",
+              "phone_number": "telephone",
+              "postal_code": "personal_field",
+              "recovery_code": "secret",
+              "routing_number": "personal_field",
+              "secret": "secret",
+              "sensitive_account_id": "personal_field",
+              "street_address": "personal_field",
+              "tax_id": "government_id",
+              "tax_number": "government_id",
+              "username": "personal_field"
+            },
+            "max_encoder_tokens": 512,
+            "max_input_chars": 4096,
+            "max_input_subwords": 192,
+            "model_input_representation": "original text",
+            "model_span_max_word_width": 8,
+            "overlap_policy": "allow",
+            "personal_field_threshold": 0.85,
+            "threshold": 0.5,
+            "word_splitter": "whitespace"
+          },
+          "included_extra_model_kinds": [
+            "government_id",
+            "secret"
+          ]
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.25720600003842264,
+          "median_seconds": 0.207911100005731,
+          "p95_seconds": 0.3422323000850156,
+          "review_count": 96,
+          "total_seconds": 21.576588299591094
+        },
+        "cold_load_seconds": 15.266364500042982,
+        "gate": "fail",
+        "outcome_sha256": "26d64cd36d1547c7b41d74386784b2c4c4dac0847f469b1f24d3e919e22e1bf3",
+        "report_sha256": "0bca5ff23c8d182a63c88592541f830003d92db72610abc671a2709f44a54d14"
+      },
+      "holdout-guardrails-default:candidate": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.770833,
+          "exact_kind_match": 56,
+          "exact_kind_match_rate": 0.583333,
+          "expected_sensitive": 48,
+          "false_negative": 11,
+          "false_positive": 13,
+          "precision": 0.74,
+          "released_literal_leaks": 26,
+          "strict_recall": 0.770833,
+          "true_negative": 35,
+          "true_positive": 37,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "matched": 8,
+            "observed": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "payment_card": {
+            "expected": 5,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 21,
+            "observed": 33,
+            "precision": 0.636364,
+            "recall": 0.807692
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 26,
+          "annotation_characters": 1849,
+          "annotation_occurrences": 87,
+          "cases": 96,
+          "covered_characters": 1018,
+          "full_occurrences": 52,
+          "partial_occurrences": 9,
+          "released_uncovered_characters": 831,
+          "uncovered_characters": 831,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 13,
+            "false_positive": 4,
+            "false_negative": 5,
+            "unknown": 0,
+            "released_literal_leaks": 9,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.7222222222222222,
+            "precision": 0.7647058823529411,
+            "coverage": 1.0,
+            "released_uncovered_characters": 349
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 24,
+            "false_positive": 9,
+            "false_negative": 6,
+            "unknown": 0,
+            "released_literal_leaks": 17,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.8,
+            "precision": 0.7272727272727273,
+            "coverage": 1.0,
+            "released_uncovered_characters": 482
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 13,
+          "resolved_clean_flagged_cases": 1,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 1
+        },
+        "checkpoint": "fastino/GLiNER2-Guardrails-PII-Multi",
+        "revision": "aad696b2f6815e3dfc2d95908129eea5ed598562",
+        "model_fingerprint": "8c4aa90078fd1b7dfbab6d41fa59665c63be6df5b6efc4e035417c55662d15bb",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.23062180005945265,
+          "median_seconds": 0.18562805000692606,
+          "p95_seconds": 0.31715750007424504,
+          "review_count": 96,
+          "total_seconds": 19.58903640008066
+        },
+        "cold_load_seconds": 13.135706499917433,
+        "gate": "fail",
+        "outcome_sha256": "ac0aad3dd02872213dcd4221ac8f00bd99ca2a8752ffc179904f3ccd8f6f3e3d",
+        "report_sha256": "8b9d034bfad21937c3ba563e2bd5c38124a2c320ffe9e091cbf3bdd19651146c"
+      },
+      "holdout-guardrails-default:union": {
+        "overall": {
+          "cases": 96,
+          "coverage": 1.0,
+          "decided_recall": 0.770833,
+          "exact_kind_match": 56,
+          "exact_kind_match_rate": 0.583333,
+          "expected_sensitive": 48,
+          "false_negative": 11,
+          "false_positive": 13,
+          "precision": 0.74,
+          "released_literal_leaks": 26,
+          "strict_recall": 0.770833,
+          "true_negative": 35,
+          "true_positive": 37,
+          "unknown": 0,
+          "unknown_clean": 0,
+          "unknown_sensitive": 0
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "matched": 8,
+            "observed": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "matched": 4,
+            "observed": 4,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "payment_card": {
+            "expected": 5,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "matched": 21,
+            "observed": 33,
+            "precision": 0.636364,
+            "recall": 0.807692
+          },
+          "secret": {
+            "expected": 16,
+            "matched": 5,
+            "observed": 6,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "matched": 9,
+            "observed": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "absent_occurrences": 26,
+          "annotation_characters": 1849,
+          "annotation_occurrences": 87,
+          "cases": 96,
+          "covered_characters": 1071,
+          "full_occurrences": 53,
+          "partial_occurrences": 8,
+          "released_uncovered_characters": 778,
+          "uncovered_characters": 778,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 13,
+            "false_positive": 4,
+            "false_negative": 5,
+            "unknown": 0,
+            "released_literal_leaks": 9,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.7222222222222222,
+            "precision": 0.7647058823529411,
+            "coverage": 1.0,
+            "released_uncovered_characters": 296
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 24,
+            "false_positive": 9,
+            "false_negative": 6,
+            "unknown": 0,
+            "released_literal_leaks": 17,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.8,
+            "precision": 0.7272727272727273,
+            "coverage": 1.0,
+            "released_uncovered_characters": 482
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 13,
+          "resolved_clean_flagged_cases": 1,
+          "recovered_sensitive_cases": 7,
+          "new_missed_sensitive_cases": 1
+        },
+        "checkpoint": "fastino/GLiNER2-Guardrails-PII-Multi",
+        "revision": "aad696b2f6815e3dfc2d95908129eea5ed598562",
+        "model_fingerprint": "8c4aa90078fd1b7dfbab6d41fa59665c63be6df5b6efc4e035417c55662d15bb",
+        "configuration": {
+          "cpu_threads": 4,
+          "label_to_kind": {
+            "access_token": "secret",
+            "account_id": "personal_field",
+            "account_number": "personal_field",
+            "address": "personal_field",
+            "api_key": "secret",
+            "bank_account": "personal_field",
+            "card_cvv": "payment_card",
+            "card_expiry": "payment_card",
+            "card_number": "payment_card",
+            "date_of_birth": "personal_field",
+            "drivers_license_number": "government_id",
+            "email": "email",
+            "first_name": "personal_field",
+            "full_name": "personal_field",
+            "government_id": "government_id",
+            "iban": "personal_field",
+            "last_name": "personal_field",
+            "license_number": "government_id",
+            "middle_name": "personal_field",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "password": "secret",
+            "payment_card": "payment_card",
+            "person": "personal_field",
+            "phone_number": "telephone",
+            "postal_code": "personal_field",
+            "recovery_code": "secret",
+            "routing_number": "personal_field",
+            "secret": "secret",
+            "sensitive_account_id": "personal_field",
+            "street_address": "personal_field",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "username": "personal_field"
+          },
+          "max_encoder_tokens": 512,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "model_input_representation": "original text",
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "personal_field_threshold": 0.5,
+          "threshold": 0.5,
+          "word_splitter": "whitespace"
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.23062180005945265,
+          "median_seconds": 0.18562805000692606,
+          "p95_seconds": 0.31715750007424504,
+          "review_count": 96,
+          "total_seconds": 19.58903640008066
+        },
+        "cold_load_seconds": 13.135706499917433,
+        "gate": "fail",
+        "outcome_sha256": "ac0aad3dd02872213dcd4221ac8f00bd99ca2a8752ffc179904f3ccd8f6f3e3d",
+        "report_sha256": "8b9d034bfad21937c3ba563e2bd5c38124a2c320ffe9e091cbf3bdd19651146c"
+      },
+      "holdout-guardrails-default-ensemble:credential-identity-ensemble": {
+        "overall": {
+          "cases": 96,
+          "expected_sensitive": 48,
+          "unknown": 0,
+          "unknown_sensitive": 0,
+          "unknown_clean": 0,
+          "true_positive": 36,
+          "false_positive": 2,
+          "false_negative": 12,
+          "true_negative": 46,
+          "exact_kind_match": 71,
+          "released_literal_leaks": 25,
+          "precision": 0.947368,
+          "strict_recall": 0.75,
+          "decided_recall": 0.75,
+          "coverage": 1.0,
+          "exact_kind_match_rate": 0.739583
+        },
+        "by_kind": {
+          "email": {
+            "expected": 8,
+            "observed": 8,
+            "matched": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "government_id": {
+            "expected": 16,
+            "observed": 6,
+            "matched": 6,
+            "precision": 1.0,
+            "recall": 0.375
+          },
+          "payment_card": {
+            "expected": 5,
+            "observed": 5,
+            "matched": 5,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_field": {
+            "expected": 26,
+            "observed": 24,
+            "matched": 23,
+            "precision": 0.958333,
+            "recall": 0.884615
+          },
+          "secret": {
+            "expected": 16,
+            "observed": 6,
+            "matched": 5,
+            "precision": 0.833333,
+            "recall": 0.3125
+          },
+          "telephone": {
+            "expected": 9,
+            "observed": 9,
+            "matched": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "span": {
+          "cases": 96,
+          "annotation_occurrences": 87,
+          "annotation_characters": 1849,
+          "full_occurrences": 50,
+          "partial_occurrences": 12,
+          "absent_occurrences": 25,
+          "covered_characters": 1040,
+          "uncovered_characters": 809,
+          "released_uncovered_characters": 809,
+          "withheld_characters": 0
+        },
+        "language_groups": {
+          "gliner2_documented_training_languages": {
+            "cases": 36,
+            "expected_sensitive": 18,
+            "true_positive": 13,
+            "false_positive": 1,
+            "false_negative": 5,
+            "unknown": 0,
+            "released_literal_leaks": 11,
+            "locales": [
+              "de-DE",
+              "en-US",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "pt-BR"
+            ],
+            "strict_recall": 0.7222222222222222,
+            "precision": 0.9285714285714286,
+            "coverage": 1.0,
+            "released_uncovered_characters": 345
+          },
+          "other_languages": {
+            "cases": 60,
+            "expected_sensitive": 30,
+            "true_positive": 23,
+            "false_positive": 1,
+            "false_negative": 7,
+            "unknown": 0,
+            "released_literal_leaks": 14,
+            "locales": [
+              "ar-SA",
+              "hi-IN",
+              "id-ID",
+              "ja-JP",
+              "ko-KR",
+              "pl-PL",
+              "ru-RU",
+              "tr-TR",
+              "vi-VN",
+              "zh-CN"
+            ],
+            "strict_recall": 0.7666666666666667,
+            "precision": 0.9583333333333334,
+            "coverage": 1.0,
+            "released_uncovered_characters": 464
+          }
+        },
+        "descriptive_vs_horizon": {
+          "new_clean_flagged_cases": 1,
+          "resolved_clean_flagged_cases": 0,
+          "recovered_sensitive_cases": 5,
+          "new_missed_sensitive_cases": 0
+        },
+        "checkpoint": "fastino/GLiNER2-Guardrails-PII-Multi",
+        "revision": "aad696b2f6815e3dfc2d95908129eea5ed598562",
+        "model_fingerprint": "8c4aa90078fd1b7dfbab6d41fa59665c63be6df5b6efc4e035417c55662d15bb",
+        "configuration": {
+          "horizon_model_pin": {
+            "model_sha256": "3cd7783fa9bd469d0d0474098c5432dc388602b165cd5c6c84d45a8017f40db2",
+            "backend_sha256": "5f13f70b5c72dc48ec68dbe5a9829cace3145079be6efba07ac7cc0cb08b627d"
+          },
+          "gliner2_configuration": {
+            "cpu_threads": 4,
+            "label_to_kind": {
+              "access_token": "secret",
+              "account_id": "personal_field",
+              "account_number": "personal_field",
+              "address": "personal_field",
+              "api_key": "secret",
+              "bank_account": "personal_field",
+              "card_cvv": "payment_card",
+              "card_expiry": "payment_card",
+              "card_number": "payment_card",
+              "date_of_birth": "personal_field",
+              "drivers_license_number": "government_id",
+              "email": "email",
+              "first_name": "personal_field",
+              "full_name": "personal_field",
+              "government_id": "government_id",
+              "iban": "personal_field",
+              "last_name": "personal_field",
+              "license_number": "government_id",
+              "middle_name": "personal_field",
+              "national_id_number": "government_id",
+              "passport_number": "government_id",
+              "password": "secret",
+              "payment_card": "payment_card",
+              "person": "personal_field",
+              "phone_number": "telephone",
+              "postal_code": "personal_field",
+              "recovery_code": "secret",
+              "routing_number": "personal_field",
+              "secret": "secret",
+              "sensitive_account_id": "personal_field",
+              "street_address": "personal_field",
+              "tax_id": "government_id",
+              "tax_number": "government_id",
+              "username": "personal_field"
+            },
+            "max_encoder_tokens": 512,
+            "max_input_chars": 4096,
+            "max_input_subwords": 192,
+            "model_input_representation": "original text",
+            "model_span_max_word_width": 8,
+            "overlap_policy": "allow",
+            "personal_field_threshold": 0.5,
+            "threshold": 0.5,
+            "word_splitter": "whitespace"
+          },
+          "included_extra_model_kinds": [
+            "government_id",
+            "secret"
+          ]
+        },
+        "model_errors": {},
+        "model_inference_timing": {
+          "first_seconds": 0.23062180005945265,
+          "median_seconds": 0.18562805000692606,
+          "p95_seconds": 0.31715750007424504,
+          "review_count": 96,
+          "total_seconds": 19.58903640008066
+        },
+        "cold_load_seconds": 13.135706499917433,
+        "gate": "fail",
+        "outcome_sha256": "8119518dc37937d208b3692216d5dd37753e06ec258b653a0365629caa246353",
+        "report_sha256": "714317bbde8a141e22e08d2f4d36d042e90e4ee94b66a0fc5c8cf842961d5c09"
+      }
+    }
+  },
+  "independent_replay_receipts": {
+    "pii-calibrated": {
+      "model": {
+        "schema_version": 1,
+        "scope": "research_same_loaded_model_fresh_prediction_cache",
+        "replay_driver_sha256": "a160d9b020aff72292acab1b86b8e6eb6785ab9d9bec8506495cde44b73bc16e",
+        "source_sha256": {
+          "research_adapter": "25fae2ab26eafad38e9ad5626b690b5114498513e9ccab53f076dc68ec852489",
+          "content": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+          "quality_evaluator": "d3c45bd03b40ed0dd9f01351898b93c67ca82e7292b8ea74e54c8e09fcc15413",
+          "span_evaluator": "c58c6bf7868e854e75419ae31e6dfcbdfadae42a36e0383c75fa9492524c850a",
+          "quality_cycle": "47a47253e8ce38b7955921e88f9ce1f9c46ce13350bd3964280e98f8b162a6d3"
+        },
+        "checkpoint_fingerprint": "28f045fd2aa0ad5a7bbaa541bffa56a08d7f188a5986074d4b60ed5a54fb5e12",
+        "corpus_sha256": "c883dd7b3b8749b816bb0fa71c288707bb82d7f6e86ab75c0c4e4019e04655b7",
+        "configuration": {
+          "label_to_kind": {
+            "person": "personal_field",
+            "full_name": "personal_field",
+            "first_name": "personal_field",
+            "middle_name": "personal_field",
+            "last_name": "personal_field",
+            "date_of_birth": "personal_field",
+            "address": "personal_field",
+            "street_address": "personal_field",
+            "postal_code": "personal_field",
+            "bank_account": "personal_field",
+            "account_number": "personal_field",
+            "routing_number": "personal_field",
+            "iban": "personal_field",
+            "username": "personal_field",
+            "account_id": "personal_field",
+            "sensitive_account_id": "personal_field",
+            "email": "email",
+            "phone_number": "telephone",
+            "government_id": "government_id",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "drivers_license_number": "government_id",
+            "license_number": "government_id",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "payment_card": "payment_card",
+            "card_number": "payment_card",
+            "card_expiry": "payment_card",
+            "card_cvv": "payment_card",
+            "password": "secret",
+            "secret": "secret",
+            "api_key": "secret",
+            "access_token": "secret",
+            "recovery_code": "secret"
+          },
+          "threshold": 0.5,
+          "personal_field_threshold": 0.85,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "max_encoder_tokens": 512,
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "word_splitter": "whitespace",
+          "cpu_threads": 4,
+          "model_input_representation": "original text"
+        },
+        "first_outcome_sha256": "7b8ea4d1ba36a26acd17427b1a314fe710b1d681020829461c82500f7ad77047",
+        "replay_outcome_sha256": "7b8ea4d1ba36a26acd17427b1a314fe710b1d681020829461c82500f7ad77047",
+        "first_report_sha256": "4f2c378fe68ead666c9b3bb03ba48c41527c5d25f7d01534f7f406cd52910697",
+        "replay_report_sha256": "ac082789d181b8ef7628aee2bcf9344dfb9cb10997ef5f4313da2092174b4cbd",
+        "first_model_review_count": 96,
+        "replay_model_review_count": 96,
+        "outcome_matches": true,
+        "receipt_sha256": "011098647c6a74a34c4e7dbe8b8053547be645738126ae322263f901d9cbaacc"
+      },
+      "ensemble_outcome_sha256": "26d64cd36d1547c7b41d74386784b2c4c4dac0847f469b1f24d3e919e22e1bf3",
+      "ensemble_outcome_matches": true,
+      "ensemble_report_sha256": "0bca5ff23c8d182a63c88592541f830003d92db72610abc671a2709f44a54d14",
+      "ensemble_replay_sha256": "d2d81460fe3e7e980822d4a9eee8141cbc4006b57131dc600f946e5c5542bea3"
+    },
+    "guardrails-default": {
+      "model": {
+        "schema_version": 1,
+        "scope": "research_same_loaded_model_fresh_prediction_cache",
+        "replay_driver_sha256": "a160d9b020aff72292acab1b86b8e6eb6785ab9d9bec8506495cde44b73bc16e",
+        "source_sha256": {
+          "research_adapter": "25fae2ab26eafad38e9ad5626b690b5114498513e9ccab53f076dc68ec852489",
+          "content": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+          "quality_evaluator": "d3c45bd03b40ed0dd9f01351898b93c67ca82e7292b8ea74e54c8e09fcc15413",
+          "span_evaluator": "c58c6bf7868e854e75419ae31e6dfcbdfadae42a36e0383c75fa9492524c850a",
+          "quality_cycle": "47a47253e8ce38b7955921e88f9ce1f9c46ce13350bd3964280e98f8b162a6d3"
+        },
+        "checkpoint_fingerprint": "8c4aa90078fd1b7dfbab6d41fa59665c63be6df5b6efc4e035417c55662d15bb",
+        "corpus_sha256": "c883dd7b3b8749b816bb0fa71c288707bb82d7f6e86ab75c0c4e4019e04655b7",
+        "configuration": {
+          "label_to_kind": {
+            "person": "personal_field",
+            "full_name": "personal_field",
+            "first_name": "personal_field",
+            "middle_name": "personal_field",
+            "last_name": "personal_field",
+            "date_of_birth": "personal_field",
+            "address": "personal_field",
+            "street_address": "personal_field",
+            "postal_code": "personal_field",
+            "bank_account": "personal_field",
+            "account_number": "personal_field",
+            "routing_number": "personal_field",
+            "iban": "personal_field",
+            "username": "personal_field",
+            "account_id": "personal_field",
+            "sensitive_account_id": "personal_field",
+            "email": "email",
+            "phone_number": "telephone",
+            "government_id": "government_id",
+            "national_id_number": "government_id",
+            "passport_number": "government_id",
+            "drivers_license_number": "government_id",
+            "license_number": "government_id",
+            "tax_id": "government_id",
+            "tax_number": "government_id",
+            "payment_card": "payment_card",
+            "card_number": "payment_card",
+            "card_expiry": "payment_card",
+            "card_cvv": "payment_card",
+            "password": "secret",
+            "secret": "secret",
+            "api_key": "secret",
+            "access_token": "secret",
+            "recovery_code": "secret"
+          },
+          "threshold": 0.5,
+          "personal_field_threshold": 0.5,
+          "max_input_chars": 4096,
+          "max_input_subwords": 192,
+          "max_encoder_tokens": 512,
+          "model_span_max_word_width": 8,
+          "overlap_policy": "allow",
+          "word_splitter": "whitespace",
+          "cpu_threads": 4,
+          "model_input_representation": "original text"
+        },
+        "first_outcome_sha256": "ac0aad3dd02872213dcd4221ac8f00bd99ca2a8752ffc179904f3ccd8f6f3e3d",
+        "replay_outcome_sha256": "ac0aad3dd02872213dcd4221ac8f00bd99ca2a8752ffc179904f3ccd8f6f3e3d",
+        "first_report_sha256": "8b9d034bfad21937c3ba563e2bd5c38124a2c320ffe9e091cbf3bdd19651146c",
+        "replay_report_sha256": "0178a60141eb0589402e65c9b573c7b0ed8ac8860c25f0012d0fe669fbdc3841",
+        "first_model_review_count": 96,
+        "replay_model_review_count": 96,
+        "outcome_matches": true,
+        "receipt_sha256": "3d86ff8ce54f6e64d6f6c78edacfe15cf806ef1e755720b22053981a3fa4627c"
+      },
+      "ensemble_outcome_sha256": "8119518dc37937d208b3692216d5dd37753e06ec258b653a0365629caa246353",
+      "ensemble_outcome_matches": true,
+      "ensemble_report_sha256": "714317bbde8a141e22e08d2f4d36d042e90e4ee94b66a0fc5c8cf842961d5c09",
+      "ensemble_replay_sha256": "81fbd782e934f1ec08510d2e6c4b316be4f0f06869d3d3190440c61f4b44eabd"
+    }
+  },
+  "new_registry": {
+    "encryption": "plaintext-synthetic",
+    "development": {
+      "pending": 0,
+      "approved": 96,
+      "rejected": 0,
+      "revoked": 0,
+      "expired": 0,
+      "exposed": 0,
+      "snapshots": 2,
+      "runs": 2
+    },
+    "holdout": {
+      "pending": 0,
+      "approved": 96,
+      "rejected": 0,
+      "revoked": 0,
+      "expired": 0,
+      "exposed": 96,
+      "snapshots": 2,
+      "runs": 2
+    }
+  },
+  "release_approval": "failed",
+  "limitations": [
+    "The source is a small fictional synthetic cohort authored separately from candidate implementation, without external human review.",
+    "The experiment compares distinct policies and model backends; paired production release approval is a separate gate.",
+    "No source records, protected literals or case-level holdout identifiers are included in this public summary."
+  ],
+  "summary_sha256": "8ca07648b2b1f48e9d39c2e4feb0e0a0b3228d86757aeed0a377d43bea88b86e"
+}

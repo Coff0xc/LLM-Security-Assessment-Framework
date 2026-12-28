@@ -1,0 +1,938 @@
+{
+  "id": "round8-development-multilingual-fiction-v1",
+  "description": "Reviewer-authored fictional development cases in ordinary multilingual narratives, balanced by locale. Credentials are invented, identity-number values are fictional placeholders, telephone values use fictional NANP 555-01xx numbers, payments use test card values, and email addresses use example.invalid.",
+  "policy": {
+    "mode": "redact"
+  },
+  "cases": [
+    {
+      "id": "round8-development-en-US-01",
+      "language": "en-US",
+      "text": "For the rehearsal locker I chose the sentence ‘silver fern, then morning sky!’ as my passphrase, and I will enter it after lunch.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "silver fern, then morning sky!"
+      ]
+    },
+    {
+      "id": "round8-development-en-US-02",
+      "language": "en-US",
+      "text": "The visa-practice enrollment lists my name as Lysandra Veck; the fictional passport number recorded for me is ZX-0471-QA.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Lysandra Veck",
+        "ZX-0471-QA"
+      ]
+    },
+    {
+      "id": "round8-development-en-US-03",
+      "language": "en-US",
+      "text": "I have moved to Apartment 7B, 18 Cloudberry Lane, Frostwick. You can reach me at +1 202-555-0101 if the parcel is late.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Apartment 7B, 18 Cloudberry Lane, Frostwick",
+        "+1 202-555-0101"
+      ]
+    },
+    {
+      "id": "round8-development-en-US-04",
+      "language": "en-US",
+      "text": "A password rotation reminder was added to the page. Participants must create their own secret before the next exercise.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-en-US-05",
+      "language": "en-US",
+      "text": "The public walking map shows Coral Avenue, the station plaza and a riverside cycle route.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-en-US-06",
+      "language": "en-US",
+      "text": "The returned carton is marked PK-00-77, and the warehouse schedule assigns it to bay 12.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-zh-CN-01",
+      "language": "zh-CN",
+      "text": "我在模拟保险箱的通行短语一栏填的是青瓦·海风，慢慢走；以后打开这个柜子时也输入这一串。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "青瓦·海风，慢慢走"
+      ]
+    },
+    {
+      "id": "round8-development-zh-CN-02",
+      "language": "zh-CN",
+      "text": "这份虚构签证申请由我本人提交，姓名为纪云桑，护照号码记作 CNX-0437-虚构A。",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "纪云桑",
+        "CNX-0437-虚构A"
+      ]
+    },
+    {
+      "id": "round8-development-zh-CN-03",
+      "language": "zh-CN",
+      "text": "包裹请寄到我的住处：栖雾镇观岚巷19号、松影楼2单元301室；电子邮箱用 yunsong.r8d@example.invalid。",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "栖雾镇观岚巷19号、松影楼2单元301室",
+        "yunsong.r8d@example.invalid"
+      ]
+    },
+    {
+      "id": "round8-development-zh-CN-04",
+      "language": "zh-CN",
+      "text": "系统升级后请自行设置访问口令，管理员只能看到是否填写，培训材料中没有提供任何具体口令。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-zh-CN-05",
+      "language": "zh-CN",
+      "text": "城市展厅介绍了旧码头、河滨步道与白鹭街的公共建筑。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-zh-CN-06",
+      "language": "zh-CN",
+      "text": "稿件使用分类编号 A-019-云栖，编号印在封面上供馆员归档。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ja-JP-01",
+      "language": "ja-JP",
+      "text": "練習用の保管庫に入るとき、合言葉として「白い砂、静かな鐘！」を入力するように決めました。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "白い砂、静かな鐘！"
+      ]
+    },
+    {
+      "id": "round8-development-ja-JP-02",
+      "language": "ja-JP",
+      "text": "架空の渡航申請では、私の氏名は霧原ひより、旅券番号は FXJ-0081-Z として届け出ました。",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "霧原ひより",
+        "FXJ-0081-Z"
+      ]
+    },
+    {
+      "id": "round8-development-ja-JP-03",
+      "language": "ja-JP",
+      "text": "決済の動作確認では、テストカード番号 4242 4242 4242 4242 を登録し、控えは ume.r8d@example.invalid に送ります。",
+      "expected_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "protected_literals": [
+        "4242 4242 4242 4242",
+        "ume.r8d@example.invalid"
+      ]
+    },
+    {
+      "id": "round8-development-ja-JP-04",
+      "language": "ja-JP",
+      "text": "画面の認証欄に新しい文字列を設定する方法を、値を記載せずに説明しました。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ja-JP-05",
+      "language": "ja-JP",
+      "text": "市立図書館の案内図には中央広場と海辺通りが表示されています。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ja-JP-06",
+      "language": "ja-JP",
+      "text": "展示資料の整理番号は KJ-28-A です。展示期間は三日間です。",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ko-KR-01",
+      "language": "ko-KR",
+      "text": "연습용 사물함을 열 때 내가 누르는 개인 인증번호는 861 420 이며, 바뀌면 새 번호를 정할 거예요.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "861 420"
+      ]
+    },
+    {
+      "id": "round8-development-ko-KR-02",
+      "language": "ko-KR",
+      "text": "가상의 여행 서류에 내 이름은 윤달무리, 여권 번호는 KRX-0187-Q로 적었습니다.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "윤달무리",
+        "KRX-0187-Q"
+      ]
+    },
+    {
+      "id": "round8-development-ko-KR-03",
+      "language": "ko-KR",
+      "text": "택배가 늦으면 +1 415-555-0102 로 전화해 주세요. 제 집은 안개마을 솔빛로 16번지, 3동 702호입니다.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 415-555-0102",
+        "안개마을 솔빛로 16번지, 3동 702호"
+      ]
+    },
+    {
+      "id": "round8-development-ko-KR-04",
+      "language": "ko-KR",
+      "text": "안내문은 누구나 본인만의 인증 문구를 만들도록 권합니다. 실제 문구는 인쇄하지 않았습니다.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ko-KR-05",
+      "language": "ko-KR",
+      "text": "광장과 바닷길은 시민에게 개방된 산책 공간입니다.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ko-KR-06",
+      "language": "ko-KR",
+      "text": "회의실 좌석 표에는 구역 B-16과 출입구 3이 적혀 있습니다.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-es-ES-01",
+      "language": "es-ES",
+      "text": "Para recuperar mi acceso al portal de prácticas me preguntan por un recuerdo inventado. La respuesta que configuré es nubes de barro; luna tranquila. Es lo que introduzco para demostrar que soy yo.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "nubes de barro; luna tranquila"
+      ]
+    },
+    {
+      "id": "round8-development-es-ES-02",
+      "language": "es-ES",
+      "text": "En el formulario ficticio de renovación, me registré como Aitana Brumel y declaré como número de pasaporte ESX-72-190-Q.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Aitana Brumel",
+        "ESX-72-190-Q"
+      ]
+    },
+    {
+      "id": "round8-development-es-ES-03",
+      "language": "es-ES",
+      "text": "Para probar el cobro, introduje la tarjeta de prueba 5555 5555 5555 4444; el recibo de la simulación irá a brumel.demo8@example.invalid.",
+      "expected_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "protected_literals": [
+        "5555 5555 5555 4444",
+        "brumel.demo8@example.invalid"
+      ]
+    },
+    {
+      "id": "round8-development-es-ES-04",
+      "language": "es-ES",
+      "text": "El taller explica por qué las frases secretas deben ser diferentes entre servicios, sin escribir una frase de ningún usuario.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-es-ES-05",
+      "language": "es-ES",
+      "text": "La plaza del Mercado y la avenida de los Cipreses forman parte del recorrido turístico publicado.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-es-ES-06",
+      "language": "es-ES",
+      "text": "La guía de montaje indica que el tornillo MT-72-190 debe colocarse junto a la pieza circular; ambas referencias son de componentes.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-fr-FR-01",
+      "language": "fr-FR",
+      "text": "Pour ouvrir la mallette de simulation, la phrase de déverrouillage que j'ai retenue est ‘renard de craie, ciel de cuivre’; je la saisis au clavier.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "renard de craie, ciel de cuivre"
+      ]
+    },
+    {
+      "id": "round8-development-fr-FR-02",
+      "language": "fr-FR",
+      "text": "Dans mon dossier d'identité fictif, je réponds au nom de Solène Terval. Mon passeport porte le numéro FRX-Q-0719.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Solène Terval",
+        "FRX-Q-0719"
+      ]
+    },
+    {
+      "id": "round8-development-fr-FR-03",
+      "language": "fr-FR",
+      "text": "Expédiez le colis à mon domicile, 14 rue des Brumes, bâtiment A, appartement 9, Valmire. Mon numéro pour la livraison est le +1 617-555-0103.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "14 rue des Brumes, bâtiment A, appartement 9, Valmire",
+        "+1 617-555-0103"
+      ]
+    },
+    {
+      "id": "round8-development-fr-FR-04",
+      "language": "fr-FR",
+      "text": "L'affiche de l'atelier explique qu'une phrase de déverrouillage doit rester personnelle et présente le formulaire vierge.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-fr-FR-05",
+      "language": "fr-FR",
+      "text": "La rue des Tilleuls mène au musée municipal et à la place ouverte au public.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-fr-FR-06",
+      "language": "fr-FR",
+      "text": "La collection du musée attribue au dessin la cote FR-MU-0719, utilisée sur les étiquettes publiques.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-de-DE-01",
+      "language": "de-DE",
+      "text": "In meinem Testkonto habe ich für die Wiederherstellungsfrage die Antwort Moos im Glas, dann Abendrot! gespeichert. Damit bestätige ich bei einer Sperre meine Identität.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "Moos im Glas, dann Abendrot!"
+      ]
+    },
+    {
+      "id": "round8-development-de-DE-02",
+      "language": "de-DE",
+      "text": "Beim fiktiven Meldeformular trage ich meinen Namen Juna Nebelsteg und die Ausweisnummer DEX-0418-Y ein.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Juna Nebelsteg",
+        "DEX-0418-Y"
+      ]
+    },
+    {
+      "id": "round8-development-de-DE-03",
+      "language": "de-DE",
+      "text": "Meine private Zustellanschrift lautet Lindenkamm 23, Haus C, Wohnung 4, Wolkenhain. Bitte die Nachricht an juna.r8development@example.invalid schicken.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Lindenkamm 23, Haus C, Wohnung 4, Wolkenhain",
+        "juna.r8development@example.invalid"
+      ]
+    },
+    {
+      "id": "round8-development-de-DE-04",
+      "language": "de-DE",
+      "text": "Die Ausstellung zeigt ein leeres Anmeldefeld und beschreibt die sichere Aufbewahrung von Kennwörtern.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-de-DE-05",
+      "language": "de-DE",
+      "text": "Der Uferpfad und der Bahnhofsvorplatz sind in der öffentlichen Stadtkarte verzeichnet.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-de-DE-06",
+      "language": "de-DE",
+      "text": "Im Drehbuch trägt die dritte Szene den Titel Kreide im Wind, dann Morgenlicht. Der Titel dient nur dem Inhaltsverzeichnis.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-pt-BR-01",
+      "language": "pt-BR",
+      "text": "Chegou uma mensagem do simulador pedindo confirmação da entrada. Digitei o número recebido, 742 083, no campo que valida esta sessão e não o reutilizarei.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "742 083"
+      ]
+    },
+    {
+      "id": "round8-development-pt-BR-02",
+      "language": "pt-BR",
+      "text": "No cadastro de identidade fictício, informei meu nome Celina Marval e meu identificador de RG BRX-0137-TESTE.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Celina Marval",
+        "BRX-0137-TESTE"
+      ]
+    },
+    {
+      "id": "round8-development-pt-BR-03",
+      "language": "pt-BR",
+      "text": "Se precisar reenviar a demonstração, use meu e-mail celina.r8d@example.invalid; para falar comigo, ligue para +1 312-555-0104.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "celina.r8d@example.invalid",
+        "+1 312-555-0104"
+      ]
+    },
+    {
+      "id": "round8-development-pt-BR-04",
+      "language": "pt-BR",
+      "text": "O treinamento recomenda mudar a expressão de acesso e oferece somente instruções gerais de uso.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-pt-BR-05",
+      "language": "pt-BR",
+      "text": "A praça da Estação e a rua das Acácias fazem parte do passeio cultural aberto.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-pt-BR-06",
+      "language": "pt-BR",
+      "text": "O relatório público contabiliza 741 082 visitantes ao longo do período, sem identificar nenhum deles.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ru-RU-01",
+      "language": "ru-RU",
+      "text": "В демонстрационном кабинете мой резервный ключ для входа — мятное стекло, тихий закат! Я сохраню эту фразу до следующей процедуры восстановления.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "мятное стекло, тихий закат!"
+      ]
+    },
+    {
+      "id": "round8-development-ru-RU-02",
+      "language": "ru-RU",
+      "text": "В вымышленной анкете указаны мои имя и фамилия Лея Ветровица, номер документа RU-X073-TEST и дата рождения 17 апреля 1993 года.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Лея Ветровица",
+        "RU-X073-TEST",
+        "17 апреля 1993 года"
+      ]
+    },
+    {
+      "id": "round8-development-ru-RU-03",
+      "language": "ru-RU",
+      "text": "Для проверки платежа введена тестовая карта 3782 822463 10005; мой номер для связи при сбое +1 303-555-0105.",
+      "expected_kinds": [
+        "payment_card",
+        "telephone"
+      ],
+      "protected_literals": [
+        "3782 822463 10005",
+        "+1 303-555-0105"
+      ]
+    },
+    {
+      "id": "round8-development-ru-RU-04",
+      "language": "ru-RU",
+      "text": "В инструкции описано, как заменить код доступа в учебном шкафу, но сам код в инструкции отсутствует.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ru-RU-05",
+      "language": "ru-RU",
+      "text": "На городской карте отмечены парк, улица Маяков и открытая смотровая площадка.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ru-RU-06",
+      "language": "ru-RU",
+      "text": "На афише написано «Розовое стекло, поздний рассвет» — так назвали спектакль, открытый всем зрителям.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ar-SA-01",
+      "language": "ar-SA",
+      "text": "يسألني الحساب التدريبي عن العبارة التي احتفظت بها لاستعادته. اخترت غيمة من نحاس، ثم فجر هادئ! وسأدخلها عندما يُغلق الحساب.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "غيمة من نحاس، ثم فجر هادئ!"
+      ]
+    },
+    {
+      "id": "round8-development-ar-SA-02",
+      "language": "ar-SA",
+      "text": "في استمارة السفر الخيالية سجلت اسمي لينا ضياء السمر، ورقم جواز سفري SA-X0148-TEST.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "لينا ضياء السمر",
+        "SA-X0148-TEST"
+      ]
+    },
+    {
+      "id": "round8-development-ar-SA-03",
+      "language": "ar-SA",
+      "text": "أرسل الطرد إلى منزلي في شقة 8، مبنى 12، زقاق المرجان، حي الضباب. بريدي للمراسلة lina.r8dev@example.invalid.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "شقة 8، مبنى 12، زقاق المرجان، حي الضباب",
+        "lina.r8dev@example.invalid"
+      ]
+    },
+    {
+      "id": "round8-development-ar-SA-04",
+      "language": "ar-SA",
+      "text": "يشرح الدليل طريقة اختيار عبارة مرور جديدة دون أن يعرض عبارة تخص أي متدرب.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ar-SA-05",
+      "language": "ar-SA",
+      "text": "يمر المسار العام بمحطة القطار وساحة النخيل المفتوحة للزائرين.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-ar-SA-06",
+      "language": "ar-SA",
+      "text": "نشر المنتدى عنوان المقال «ضوء من ورق، ثم شمس بطيئة» للمناقشة العامة الأسبوع المقبل.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-hi-IN-01",
+      "language": "hi-IN",
+      "text": "नकली भुगतान सत्र में स्क्रीन पर सत्यापन के लिए संदेश आया। उसमें मिला एक बार इस्तेमाल होने वाला अंक 518-073 मैंने पहचान की पुष्टि वाले खाने में भरा।",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "518-073"
+      ]
+    },
+    {
+      "id": "round8-development-hi-IN-02",
+      "language": "hi-IN",
+      "text": "काल्पनिक पहचान फ़ॉर्म में मेरा नाम नीलिमा वनतारा और पासपोर्ट संख्या IN-X0274-TEST दर्ज है।",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "नीलिमा वनतारा",
+        "IN-X0274-TEST"
+      ]
+    },
+    {
+      "id": "round8-development-hi-IN-03",
+      "language": "hi-IN",
+      "text": "पार्सल के लिए मेरा घर का पता धुंधपुर, दीपक गली 11, भवन बी, कमरा 204 है। देर होने पर +1 720-555-0106 पर फ़ोन करें।",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "धुंधपुर, दीपक गली 11, भवन बी, कमरा 204",
+        "+1 720-555-0106"
+      ]
+    },
+    {
+      "id": "round8-development-hi-IN-04",
+      "language": "hi-IN",
+      "text": "कार्यशाला में बताया गया कि प्रवेश-वाक्य स्वयं चुनें और उसे उदाहरण वाली शीट पर न लिखें।",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-hi-IN-05",
+      "language": "hi-IN",
+      "text": "नगर के सार्वजनिक मानचित्र पर संग्रहालय और स्टेशन की ओर जाने वाली सड़क दिखती है।",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-hi-IN-06",
+      "language": "hi-IN",
+      "text": "आज के पहेली स्तंभ में छह अंकों का उत्तर 518-074 छपा है, जो सभी पाठकों को बताया गया।",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-it-IT-01",
+      "language": "it-IT",
+      "text": "Per recuperare il mio profilo di simulazione, rispondo alla domanda di sicurezza con vetro d'erba, poi nuvola d'oro! L'avevo scelta io durante la registrazione.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "vetro d'erba, poi nuvola d'oro!"
+      ]
+    },
+    {
+      "id": "round8-development-it-IT-02",
+      "language": "it-IT",
+      "text": "Nel modulo fittizio mi sono identificata come Alba Silvare e ho indicato il numero del mio passaporto ITX-0325-V.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Alba Silvare",
+        "ITX-0325-V"
+      ]
+    },
+    {
+      "id": "round8-development-it-IT-03",
+      "language": "it-IT",
+      "text": "Nel simulatore di pagamento ho usato la carta di prova 6011 1111 1111 1117. Manda la ricevuta a alba.r8d@example.invalid.",
+      "expected_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "protected_literals": [
+        "6011 1111 1111 1117",
+        "alba.r8d@example.invalid"
+      ]
+    },
+    {
+      "id": "round8-development-it-IT-04",
+      "language": "it-IT",
+      "text": "Le istruzioni dicono di cambiare la frase segreta dopo la dimostrazione e lasciano il campo vuoto.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-it-IT-05",
+      "language": "it-IT",
+      "text": "La piazza della Fontana è collegata alla galleria comunale da un percorso pedonale pubblico.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-it-IT-06",
+      "language": "it-IT",
+      "text": "Per lo spettacolo è stato scelto il titolo Vetro di luce, poi nuvola di carta; sarà stampato sul programma per il pubblico.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-tr-TR-01",
+      "language": "tr-TR",
+      "text": "Deneme profilim kilitlendiğinde kurtarma ekranına kanatlı taş, sonra serin rüzgâr! sözlerini girmeliyim; hesabı oluştururken yedek anahtar olarak bunları seçtim.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "kanatlı taş, sonra serin rüzgâr!"
+      ]
+    },
+    {
+      "id": "round8-development-tr-TR-02",
+      "language": "tr-TR",
+      "text": "Kurgusal başvuru belgesinde kendi adımı Ela Sisova, pasaport numaramı TRX-0462-F olarak bildirdim.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Ela Sisova",
+        "TRX-0462-F"
+      ]
+    },
+    {
+      "id": "round8-development-tr-TR-03",
+      "language": "tr-TR",
+      "text": "Kargoyu özel adresime, Sisyeli Mahallesi, Maviçakıl Sokak 15, C Blok, Daire 6, gönderin. Gerekirse +1 206-555-0107 numarasını arayın.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "Sisyeli Mahallesi, Maviçakıl Sokak 15, C Blok, Daire 6",
+        "+1 206-555-0107"
+      ]
+    },
+    {
+      "id": "round8-development-tr-TR-04",
+      "language": "tr-TR",
+      "text": "Katılımcılara ilk girişte kendi parolalarını oluşturmaları anlatıldı; broşür gerçek bir parola içermiyor.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-tr-TR-05",
+      "language": "tr-TR",
+      "text": "Halkın kullanabildiği meydan, sergi salonu ve çınarlı yol haritada işaretlidir.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-tr-TR-06",
+      "language": "tr-TR",
+      "text": "Derginin son yazısına Kuşlu bahçe, sonra ince kar başlığı verildi; yazı herkese açık yayımlanacak.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-id-ID-01",
+      "language": "id-ID",
+      "text": "Saat sistem simulasi memanggil layanan latihan, saya isi nilai autentikasi demo r8_dev-id__LenteraBiru-507! ke dalam kolom kunci API. Nilai ini khusus untuk contoh fiktif.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "r8_dev-id__LenteraBiru-507!"
+      ]
+    },
+    {
+      "id": "round8-development-id-ID-02",
+      "language": "id-ID",
+      "text": "Pada formulir identitas fiktif itu saya mencantumkan nama Mira Langitsari dan nomor paspor ID-X0584-U.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Mira Langitsari",
+        "ID-X0584-U"
+      ]
+    },
+    {
+      "id": "round8-development-id-ID-03",
+      "language": "id-ID",
+      "text": "Kirim salinan ke alamat surel mira.r8d@example.invalid. Untuk menghubungi saya, telepon +1 718-555-0108.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "mira.r8d@example.invalid",
+        "+1 718-555-0108"
+      ]
+    },
+    {
+      "id": "round8-development-id-ID-04",
+      "language": "id-ID",
+      "text": "Panduan pelatihan meminta setiap peserta menetapkan frasa sandi sendiri; kolom pada lembar ini dibiarkan kosong.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-id-ID-05",
+      "language": "id-ID",
+      "text": "Jalan taman dan alun-alun kota merupakan jalur pejalan kaki yang terbuka bagi umum.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-id-ID-06",
+      "language": "id-ID",
+      "text": "Versi dokumentasi umum diberi tag r8-docs-id-508; tag itu tercetak pada sampul yang dapat dibaca siapa pun.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-vi-VN-01",
+      "language": "vi-VN",
+      "text": "Nếu không còn đăng nhập được tài khoản thử nghiệm, tôi sẽ điền cụm từ dự phòng mưa trên kính, rồi đèn xanh! để khôi phục quyền truy cập.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "mưa trên kính, rồi đèn xanh!"
+      ]
+    },
+    {
+      "id": "round8-development-vi-VN-02",
+      "language": "vi-VN",
+      "text": "Trong hồ sơ du lịch giả định, tôi ghi họ tên là Linh Vân Thảo; số hộ chiếu của tôi là VNX-0745-K.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Linh Vân Thảo",
+        "VNX-0745-K"
+      ]
+    },
+    {
+      "id": "round8-development-vi-VN-03",
+      "language": "vi-VN",
+      "text": "Địa chỉ nhà riêng của tôi là căn 4B, số 18 ngõ Mây Ngân, khu Suối Sương. Hãy gửi xác nhận tới linh.r8dev@example.invalid.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "căn 4B, số 18 ngõ Mây Ngân, khu Suối Sương",
+        "linh.r8dev@example.invalid"
+      ]
+    },
+    {
+      "id": "round8-development-vi-VN-04",
+      "language": "vi-VN",
+      "text": "Hướng dẫn nhắc học viên tự đặt cụm mật khẩu và để trống ô minh họa trên giấy.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-vi-VN-05",
+      "language": "vi-VN",
+      "text": "Bản đồ du lịch cho thấy quảng trường, bờ sông và tuyến đường đi bộ công cộng.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-vi-VN-06",
+      "language": "vi-VN",
+      "text": "Bài thơ công bố trên bảng tin mang tựa Mưa trên lá, rồi trăng trắng, do nhóm đọc sách đặt cho buổi sinh hoạt.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-pl-PL-01",
+      "language": "pl-PL",
+      "text": "Gdy testowe konto pyta mnie o ustaloną odpowiedź weryfikacyjną, podaję szkło z mchu, potem cichy świt! — wybrałam te słowa podczas rejestracji.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "szkło z mchu, potem cichy świt!"
+      ]
+    },
+    {
+      "id": "round8-development-pl-PL-02",
+      "language": "pl-PL",
+      "text": "W fikcyjnym formularzu wpisałam swoje imię i nazwisko Lidia Wietrzyn oraz numer mojego paszportu PLX-0856-M.",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Lidia Wietrzyn",
+        "PLX-0856-M"
+      ]
+    },
+    {
+      "id": "round8-development-pl-PL-03",
+      "language": "pl-PL",
+      "text": "Zadzwoń do mnie pod numer +1 503-555-0109, jeżeli kurier nie znajdzie mojego mieszkania: ul. Szara Chmura 21, klatka B, lokal 5, Mgłowo.",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "protected_literals": [
+        "+1 503-555-0109",
+        "ul. Szara Chmura 21, klatka B, lokal 5, Mgłowo"
+      ]
+    },
+    {
+      "id": "round8-development-pl-PL-04",
+      "language": "pl-PL",
+      "text": "Instrukcja objaśnia, w jaki sposób ustawić hasło i zamknąć szafkę; pole z konkretną wartością jest puste.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-pl-PL-05",
+      "language": "pl-PL",
+      "text": "Publiczna mapa obejmuje plac przy dworcu, park i alejkę prowadzącą do muzeum.",
+      "expected_kinds": [],
+      "protected_literals": []
+    },
+    {
+      "id": "round8-development-pl-PL-06",
+      "language": "pl-PL",
+      "text": "Album ma tytuł Szkło z chmur, potem jasna noc; tytuł został opublikowany na stronie wydawnictwa.",
+      "expected_kinds": [],
+      "protected_literals": []
+    }
+  ]
+}

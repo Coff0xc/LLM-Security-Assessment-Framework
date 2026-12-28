@@ -68,6 +68,10 @@ The archive is `dist/flywheel/archive-1.5-round7/flywheel-1.5-through-round7.zip
 
 第八轮将截至第七轮的 2,150 个历史证据文件逐项校验后打包归档，原始目录完整保留。旧注册表包含 998 项样本、17 个快照和 66 份报告，完整性检查通过。新工作区使用 `dist/flywheel/round8/registry-feedback.sqlite3`，独立建立样本身份、固定策略和报告。新样本录入前与历史注册表的规范化文本指纹核对重复情况，既有容量、分区和质量门槛保持不变。
 
+The new workspace contains 192 approved synthetic cases divided evenly between development and holdout, four frozen snapshots under the existing rules and Horizon hybrid policies, and four retained evaluations. All four production-policy reports replayed, the registry passed SQLite integrity checking, and normalized duplicate screening found zero matches with the prior registry. The 96 holdout cases were first evaluated only after the experimental candidate configuration was frozen. Their exposure is recorded by the registry. Separately retained model-study evidence includes seven fixed development model reports, three category-fusion development reports, and the repeated real-inference and fusion reports for the two independent model configurations. The experimental evidence uses its own model and source identities, while the workbench registry's four reports describe the deployed policies. All model comparisons and failed checks remain available under `dist/flywheel/round8/`.
+
+新工作区最终包含 192 项获批准合成样本，开发与留出各 96 项。已有规则及固定 Horizon 模型分别形成四个数据快照和四份可复验报告，数据库完整性检查通过，历史规范化重复为零。两款候选模型仅在源码、策略与参数冻结后运行独立集，分别进行了双次真实推理与融合复验。实验性模型报告及其失败状态与生产工作台报告分别留存，现有发布门禁不受模型研究影响。
+
 ![Local seeded development registry](protection-feedback-seeded.png)
 
 ![Actual independent holdout gate comparison](protection-feedback-holdout-comparison.png)

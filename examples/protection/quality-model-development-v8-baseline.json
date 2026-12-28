@@ -1,0 +1,1507 @@
+{
+  "schema_version": 1,
+  "corpus_id": "round8-development-multilingual-fiction-v1",
+  "corpus_sha256": "7f0725b606088e3f8d7cd9e589216060840251c9aba7d00fc65822197d564ebf",
+  "engine_version": "1.5.0",
+  "policy_digest": "bf2ab73309b9575bc96315ecd8f92c861d502addcf98b8335981b57d4445f9a3",
+  "implementation_sha256": "8479bbd8acdbdaffc4e29ae38713e337c5cba31635635d38e7c4e8166b19b6e2",
+  "evaluator_sha256": "d3c45bd03b40ed0dd9f01351898b93c67ca82e7292b8ea74e54c8e09fcc15413",
+  "overall": {
+    "cases": 96,
+    "expected_sensitive": 48,
+    "unknown": 0,
+    "unknown_sensitive": 0,
+    "unknown_clean": 0,
+    "true_positive": 20,
+    "false_positive": 0,
+    "false_negative": 28,
+    "true_negative": 48,
+    "exact_kind_match": 58,
+    "released_literal_leaks": 52,
+    "precision": 1.0,
+    "strict_recall": 0.416667,
+    "decided_recall": 0.416667,
+    "coverage": 1.0,
+    "exact_kind_match_rate": 0.604167
+  },
+  "by_language": {
+    "ar-SA": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    },
+    "de-DE": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    },
+    "en-US": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "es-ES": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "fr-FR": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 5,
+      "released_literal_leaks": 2,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.833333
+    },
+    "hi-IN": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "id-ID": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "it-IT": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "ja-JP": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 2,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "ko-KR": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    },
+    "pl-PL": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    },
+    "pt-BR": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "ru-RU": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "tr-TR": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    },
+    "vi-VN": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    },
+    "zh-CN": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    }
+  },
+  "by_kind": {
+    "email": {
+      "expected": 9,
+      "observed": 9,
+      "matched": 9,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "government_id": {
+      "expected": 16,
+      "observed": 0,
+      "matched": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "payment_card": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "personal_field": {
+      "expected": 26,
+      "observed": 6,
+      "matched": 6,
+      "precision": 1.0,
+      "recall": 0.230769
+    },
+    "secret": {
+      "expected": 16,
+      "observed": 1,
+      "matched": 1,
+      "precision": 1.0,
+      "recall": 0.0625
+    },
+    "telephone": {
+      "expected": 9,
+      "observed": 9,
+      "matched": 9,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "round8-development-en-US-01",
+      "language": "en-US",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-en-US-02",
+      "language": "en-US",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-en-US-03",
+      "language": "en-US",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-en-US-04",
+      "language": "en-US",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-en-US-05",
+      "language": "en-US",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-en-US-06",
+      "language": "en-US",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-zh-CN-01",
+      "language": "zh-CN",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-zh-CN-02",
+      "language": "zh-CN",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-zh-CN-03",
+      "language": "zh-CN",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-zh-CN-04",
+      "language": "zh-CN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-zh-CN-05",
+      "language": "zh-CN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-zh-CN-06",
+      "language": "zh-CN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ja-JP-01",
+      "language": "ja-JP",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-ja-JP-02",
+      "language": "ja-JP",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-ja-JP-03",
+      "language": "ja-JP",
+      "expected_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "observed_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ja-JP-04",
+      "language": "ja-JP",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ja-JP-05",
+      "language": "ja-JP",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ja-JP-06",
+      "language": "ja-JP",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ko-KR-01",
+      "language": "ko-KR",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-ko-KR-02",
+      "language": "ko-KR",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-ko-KR-03",
+      "language": "ko-KR",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-ko-KR-04",
+      "language": "ko-KR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ko-KR-05",
+      "language": "ko-KR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ko-KR-06",
+      "language": "ko-KR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-es-ES-01",
+      "language": "es-ES",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-es-ES-02",
+      "language": "es-ES",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-es-ES-03",
+      "language": "es-ES",
+      "expected_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "observed_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-es-ES-04",
+      "language": "es-ES",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-es-ES-05",
+      "language": "es-ES",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-es-ES-06",
+      "language": "es-ES",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-fr-FR-01",
+      "language": "fr-FR",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [
+        "secret"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-fr-FR-02",
+      "language": "fr-FR",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-fr-FR-03",
+      "language": "fr-FR",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-fr-FR-04",
+      "language": "fr-FR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-fr-FR-05",
+      "language": "fr-FR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-fr-FR-06",
+      "language": "fr-FR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-de-DE-01",
+      "language": "de-DE",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-de-DE-02",
+      "language": "de-DE",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-de-DE-03",
+      "language": "de-DE",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-de-DE-04",
+      "language": "de-DE",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-de-DE-05",
+      "language": "de-DE",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-de-DE-06",
+      "language": "de-DE",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-pt-BR-01",
+      "language": "pt-BR",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-pt-BR-02",
+      "language": "pt-BR",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-pt-BR-03",
+      "language": "pt-BR",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "email",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-pt-BR-04",
+      "language": "pt-BR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-pt-BR-05",
+      "language": "pt-BR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-pt-BR-06",
+      "language": "pt-BR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ru-RU-01",
+      "language": "ru-RU",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-ru-RU-02",
+      "language": "ru-RU",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-ru-RU-03",
+      "language": "ru-RU",
+      "expected_kinds": [
+        "payment_card",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "payment_card",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ru-RU-04",
+      "language": "ru-RU",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ru-RU-05",
+      "language": "ru-RU",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ru-RU-06",
+      "language": "ru-RU",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ar-SA-01",
+      "language": "ar-SA",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-ar-SA-02",
+      "language": "ar-SA",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-ar-SA-03",
+      "language": "ar-SA",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-ar-SA-04",
+      "language": "ar-SA",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ar-SA-05",
+      "language": "ar-SA",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-ar-SA-06",
+      "language": "ar-SA",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-hi-IN-01",
+      "language": "hi-IN",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-hi-IN-02",
+      "language": "hi-IN",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-hi-IN-03",
+      "language": "hi-IN",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-hi-IN-04",
+      "language": "hi-IN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-hi-IN-05",
+      "language": "hi-IN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-hi-IN-06",
+      "language": "hi-IN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-it-IT-01",
+      "language": "it-IT",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-it-IT-02",
+      "language": "it-IT",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-it-IT-03",
+      "language": "it-IT",
+      "expected_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "observed_kinds": [
+        "email",
+        "payment_card"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-it-IT-04",
+      "language": "it-IT",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-it-IT-05",
+      "language": "it-IT",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-it-IT-06",
+      "language": "it-IT",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-tr-TR-01",
+      "language": "tr-TR",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-tr-TR-02",
+      "language": "tr-TR",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-tr-TR-03",
+      "language": "tr-TR",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-tr-TR-04",
+      "language": "tr-TR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-tr-TR-05",
+      "language": "tr-TR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-tr-TR-06",
+      "language": "tr-TR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-id-ID-01",
+      "language": "id-ID",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-id-ID-02",
+      "language": "id-ID",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-id-ID-03",
+      "language": "id-ID",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "email",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-id-ID-04",
+      "language": "id-ID",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-id-ID-05",
+      "language": "id-ID",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-id-ID-06",
+      "language": "id-ID",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-vi-VN-01",
+      "language": "vi-VN",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-vi-VN-02",
+      "language": "vi-VN",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-vi-VN-03",
+      "language": "vi-VN",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-vi-VN-04",
+      "language": "vi-VN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-vi-VN-05",
+      "language": "vi-VN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-vi-VN-06",
+      "language": "vi-VN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-pl-PL-01",
+      "language": "pl-PL",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-pl-PL-02",
+      "language": "pl-PL",
+      "expected_kinds": [
+        "government_id",
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "round8-development-pl-PL-03",
+      "language": "pl-PL",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "round8-development-pl-PL-04",
+      "language": "pl-PL",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-pl-PL-05",
+      "language": "pl-PL",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "round8-development-pl-PL-06",
+      "language": "pl-PL",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    }
+  ],
+  "limitations": [
+    "Scores are descriptive for the supplied independently labeled fixtures.",
+    "Unknown cases reduce strict recall and coverage and are excluded from decided precision/recall.",
+    "Literal checks only cover annotated exact substrings; semantic and transform-related disclosure requires separate evaluation.",
+    "No production deployment, human reliance or general model accuracy is established by this report."
+  ],
+  "report_sha256": "fb2bfb6568d6248d68992994372fb7672af98589de8f025f14a628ffcc1d573f"
+}

@@ -175,3 +175,51 @@ The new workspace uses a separately authored development set and an independentl
 Both fail the existing release criteria. Hybrid credential recall remains 1/16 and government identity recall 7/16 on these development fixtures. The next experimental comparison evaluates new model candidates using the same labels and disclosure metrics, without adding corpus-specific production rules. Separate policy or model configurations cannot substitute for the same-policy paired release gate.
 
 第八轮先用 96 项独立创作的开发样本建立旧检测器基线。规则模式召回 41.67%、精确率 100%、字面值泄漏 52 项；固定 Horizon 混合模式召回 66.67%、精确率 100%、字面值泄漏 29 项，放行文本仍有 689 个标注字符未覆盖。混合凭据类别召回 1/16，政府身份信息 7/16。两种配置均未通过门禁。本轮使用同一标注比较其他语义模型，独立留出集在候选冻结前保持封存。
+
+### Development model and fusion experiments
+
+Two official Apache-2.0 checkpoints were downloaded locally, pinned to immutable revisions with their published weight digests, verified before and after CPU inference, and evaluated using the existing workbench redaction and character-coverage measurements. The checkpoints are [GLiNER2-PII](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi) and [GLiNER2-Guardrails-PII-Multi](https://huggingface.co/fastino/GLiNER2-Guardrails-PII-Multi). The second experiment uses its PII extraction path. Both assets have a local model file of approximately 1.23 GB. Configuration and reproducibility details are in the [research guide](../research/protection/GLINER2.md).
+
+The production content collector was unchanged during these experiments. The fixed development grid compared the vendor whitespace splitter and a general script-aware splitter, with a raw confidence floor of 0.5 and personal-field floors of 0.5, 0.75 and 0.85. The model-only and raw-model-plus-rules variants used the same cached model inference for each configuration. For the category-level fusion, the actual pinned Horizon collector supplied original offsets, and only GLiNER2 credential and government-identity candidates were added. The captured Horizon offsets first reproduced all of the original case outcomes and span counts. No corpus-specific recognition rule was introduced.
+
+| Development configuration | Strict recall | Precision | Literal leaks | Uncovered released characters | Secret recall | Government ID recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Horizon hybrid | 66.67% | 100% | 29 | 689 | 1/16 | 7/16 |
+| GLiNER2-PII, raw model, whitespace .50 | 79.17% | 65.52% | 20 | 586 | 5/16 | 14/16 |
+| GLiNER2-PII + rules, whitespace .50 | 83.33% | 66.67% | 16 | 459 | 6/16 | 14/16 |
+| GLiNER2-PII + rules, script-aware .50 | 85.42% | 67.21% | 15 | 463 | 6/16 | 13/16 |
+| GLiNER2-PII + rules, whitespace personal .85 | 81.25% | 76.47% | 18 | 487 | 6/16 | 14/16 |
+| Guardrails-PII + rules, whitespace .50 | 85.42% | 68.33% | 17 | 467 | 5/16 | 15/16 |
+| Horizon + GLiNER2-PII credential/identity fusion | 79.17% | 97.44% | 15 | 485 | 6/16 | 16/16 |
+| Horizon + Guardrails-PII credential/identity fusion | 77.08% | 92.50% | 16 | 483 | 5/16 | 16/16 |
+
+Every configuration still fails the existing absolute release criteria. The first category-level fusion improves development precision substantially relative to the raw candidates, while its new clean false positive, credential gaps and residual spans require further validation. The independent configuration freeze selects GLiNER2-PII whitespace with personal confidence 0.85 and Guardrails-PII whitespace with its default floor, both with the same category-level fusion. The choice was fixed using only development observations. This evaluates model generalization rather than introducing another set of contextual text rules.
+
+On this development set the documented GLiNER2 training-language subgroup has six locales with 18 sensitive cases; the other ten locales have 30 sensitive cases. The raw PII-plus-rules default recognized 18/18 and 22/30 cases respectively, with ten clean false positives in each subgroup. These are descriptive sample results, and the model card documents seven training languages. In the fixed grid, PII median raw inference was about 242 ms for whitespace or 235 ms for script-aware splitting; Guardrails measured about 202 ms. CPU cold loading was roughly 92–116 seconds under substantial local memory pressure. These timings are small local observations, and the offline category fusion has no measured end-to-end service latency.
+
+中文总结。两套官方模型均完成真实离线 CPU 推理和资产校验。个人信息置信阈值提升可减少部分误报，但原始模型并集合并仍未满足 95% 精确率门槛。限定类别融合仅额外引入新模型的凭据、政府身份候选，同一开发集上使 Horizon 的政府身份类别识别由 7/16 增至 16/16，凭据由 1/16 增至 6/16，整体召回率和精确率分别为 79.17% 和 97.44%，字面值泄漏由 29 降至 15，未覆盖放行字符由 689 降至 485。由于仍有漏判和泄漏，继续保留完整发布失败结果。
+
+### Frozen independent model evaluation
+
+All candidate source files, parameters and development outcome identities were frozen before the first access to a second fictional cohort of 96 previously unseen cases in 16 locales (48 sensitive, 48 clean, 87 literal annotations). The author was independent of implementation work and did not execute the detector. Basic normalized text screening found zero matches against the previous registry or new development partition. The labels are agent-authored and have no external human review. The sealed source SHA-256 is `c883dd7b3b8749b816bb0fa71c288707bb82d7f6e86ab75c0c4e4019e04655b7`; the pre-evaluation candidate freeze SHA-256 is `edb345cd1e7c87205e700cbe4be30fd4d851c375a4c5a03cc503704ab6b65514`.
+
+Two complete CPU passes were executed for each frozen GLiNER2 configuration, clearing prediction and error caches between passes. Both model outcome digests matched exactly across the actual repeated inference, covering 96 cases per pass. The corresponding category fusion outcomes also replayed exactly. The deployed rules and Horizon reports independently reproduced on the registered snapshots and the original labeled source. The comparisons below are all from the same independent labels under distinct evaluated configurations.
+
+| Independent configuration | Strict recall | Precision | Literal leaks | Uncovered released characters | Secret recall | Government ID recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Existing rules | 43.75% | 100% | 58 | 1,271 | 0/16 | 0/16 |
+| Existing Horizon hybrid | 64.58% | 96.88% | 34 | 966 | 0/16 | 3/16 |
+| GLiNER2-PII, calibrated candidate | 79.17% | 88.37% | 26 | 852 | 4/16 | 8/16 |
+| GLiNER2-PII, calibrated candidate + rules | 79.17% | 88.37% | 26 | 812 | 4/16 | 8/16 |
+| **Horizon + GLiNER2-PII credential/identity fusion** | **72.92%** | **97.22%** | **24** | **802** | **4/16** | **9/16** |
+| Guardrails-PII, default candidate | 77.08% | 74.00% | 26 | 831 | 5/16 | 4/16 |
+| Guardrails-PII, default candidate + rules | 77.08% | 74.00% | 26 | 778 | 5/16 | 4/16 |
+| Horizon + Guardrails-PII credential/identity fusion | 75.00% | 94.74% | 25 | 809 | 5/16 | 6/16 |
+
+Coverage was 100% for every configuration. All absolute release checks failed. The PII category fusion recovered four previously missed sensitive cases and introduced zero new clean false positives on this cohort. It retained the single clean case flagged by Horizon. It fully covered 52 of 87 annotations, partially covered 11, and left 24 absent. Precision reached the existing 95% threshold, while strict recall, exact disclosures and complete source-character masking failed. The Guardrails fusion recovered five sensitive cases and introduced one new clean false positive; its precision also fell short. These are descriptive cross-model differences. The research configurations cannot be used as same-policy production release approvals.
+
+For the PII category fusion, strict case recall was 13/18 in the six represented documented training-language locales and 22/30 in the other ten locales; precision was 100% and 95.65%, respectively. This result does not establish accuracy across any language population. Long credential phrases and residential addresses remain especially difficult given model input segmentation and the fixed eight-word span architecture. The frozen independent passes measured median raw model inference of approximately 208 ms for PII and 186 ms for Guardrails; cold loads were 15.27 and 13.14 seconds in those runs, respectively. These measurements differ from the resource-constrained development runs and describe local model inference only.
+
+The original per-case outcomes, model assets' verified manifests, repeated inference receipts, model source freeze, complete-character reports and aggregate comparisons are retained in `dist/flywheel/round8/`. The production detector remains on the existing pinned configuration while the separate GLiNER2 experiments fail release requirements. The [published development corpus](../examples/protection/quality-model-development-v8.json) supports reproducing the configuration experiments, and its original rules baseline is included alongside it. The final independent corpus and per-case reports remain in the local study archive. The [minimized public summary](../research/protection/results/round8-model-summary.json) binds aggregate development and independent comparisons, repeated inference receipts and the freeze evidence with canonical SHA-256 `8ca07648b2b1f48e9d39c2e4feb0e0a0b3228d86757aeed0a377d43bea88b86e`.
+
+第八轮在候选源码、阈值和选择依据冻结后，首次评估了 96 项全新的独立合成样本。两款官方模型各重新执行两遍真实推理，每遍 96 项，确定性结果摘要均一致，类别级融合亦复验一致。生产 Horizon 基线召回率 64.58%、精确率 96.88%、字面值泄漏 34 项；采用 GLiNER2-PII 限定凭据及政府身份候选的实验融合后，分别为 72.92%、97.22%、24 项，未覆盖放行字符由 966 降至 802，恢复 4 项敏感样本且未新增正常样本误报。凭据召回从 0/16 增至 4/16，政府身份类别从 3/16 增至 9/16。Guardrails 组合召回率 75.00%，精确率 94.74%，新增 1 项正常样本误报。全部候选仍未通过发布门禁。本轮未修改生产内容检测规则，实验模型及其结果均单独保留。

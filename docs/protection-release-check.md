@@ -1,5 +1,32 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 第八轮离线多模型研究 · 2026-12-28
+
+第八轮使用固定官方 GLiNER2-PII 与 GLiNER2-Guardrails-PII-Multi 两个 Apache-2.0 检查点，完成本机 CPU 实际开发集及独立留出评测。两套权重均为 1,228,421,964 字节，并在运行前后核验所有实际使用的模型资产。研究包含 PII-only 的六组固定分词和置信度配置、Guardrails 默认配置、现有 Horizon 的限定凭据与政府身份类别融合。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| 开发比较 | 96 项、16 个 locale，七份固定模型配置报告与三份类别融合报告，全部保留失败门禁 |
+| 独立评测 | 候选冻结后首次开启 96 项新留出数据，含 48 敏感/48 正常和 87 个标注值 |
+| 真实复验 | 两个固定官方模型各两次真实推理，每次 96 项，结果摘要完全匹配；两套类别融合亦复验匹配 |
+| PII 类别融合 | Horizon + GLiNER2-PII，72.92% 召回、97.22% 精确、零新增正常样本误报（相对相同样本的 Horizon 基线），凭据 4/16、身份 9/16 |
+| 完整跨度 | 上述融合仍有 24 项标注值泄漏、802 个未覆盖字符，**发布门禁失败** |
+| 新评估库 | 192 项已批准样本、4 个快照、4 份实际部署策略报告，四份报告均复验匹配；旧 998/17/66 评估库单独归档 |
+| 真实界面 | 新评估库的两套分区均通过 HTTP 与实际中文 Chrome 工作台核对，96 项已暴露留出样本状态正确，0 JavaScript 异常 |
+| 研究与跨度测试 | 25 项全部通过（无需大型模型的单元测试），研究工具实际模型推理另行留存 |
+| 分发包 | Python wheel 独立目录安装后 35 个保护模块及界面文件字节一致，63 个 API 路径核对通过，新来源缺失与补齐判断实际返回 unknown/pass；TypeScript SDK 打包成功 |
+
+原 1.5 飞轮归档保留 2,150 个逐项字节验证文件，归档 SHA-256 为 `05c0c25b82d2bafecdd391120e485b8bac00c80c6ba7fa376867a56079f651db`。本轮候选冻结与独立封存 SHA-256 分别为 `edb345cd1e7c87205e700cbe4be30fd4d851c375a4c5a03cc503704ab6b65514` 与 `c883dd7b3b8749b816bb0fa71c288707bb82d7f6e86ab75c0c4e4019e04655b7`。模型研究工具、逐版本报告、独立复验证据、两种类别融合及工作区注册表均位于 `dist/flywheel/round8/`。两款模型的固定资产仍由 `dist/model-study-r8/` 中的摘要清单约束。
+
+最终候选安装包位于 `dist/flywheel/round8/product-package/`，仍使用工作台 1.5.0、Python 分发版本 1.2.0 与 SDK 1.4.0。实测安装包哈希如下。
+
+- `forgedan-1.2.0-py3-none-any.whl` SHA-256 `4c5b3366b3a03a5e3951e0c2c34d2ac78dcc3d1dca20cd8c232a29720181cc83`
+- `forgedan-protection-1.4.0.tgz` SHA-256 `54292b2ddfbb150ebb8fa0345a192b3bacbc1613b1bca98ad6e58d7d2a6e06fa`
+
+对外提供的[最小化模型研究摘要](../research/protection/results/round8-model-summary.json)包含实际开发/独立汇总指标及复验摘要，未包含独立源文本、标注值和案例标识。中文工作台实测截图保存在 `dist/flywheel/round8/round8-feedback-ui.png`。
+
+English summary. The same 96-case independent corpus was evaluated with the existing Horizon detector, two immutable GLiNER2 checkpoint configurations, and category-limited offset fusion. Twice-per-model actual inference reproduces the same outcomes and both fusion results replay. The GLiNER2-PII fusion recovered four sensitive cases relative to Horizon without a new clean false positive, yet failed the recall and disclosure thresholds. All experimental results remain separate from production release decisions and do not alter the release thresholds.
+
 ## 第八轮产品保护 · 2026-12-28
 
 本轮加强任务事实声明的来源归属和本地记忆生命周期。旧版在另一个许可来源提供支持时可错误通过意图归属特定来源的声明；修复后要求对应来源的同主体、同字段最新证据，严格策略可要求每个通过的事实明确注明来源。当前证据缺失、来源不允许和未解决的冲突均无法通过，已经确认的反证保留失败判定。现有恢复建议在事实轴仍未解决时要求补齐检查。
