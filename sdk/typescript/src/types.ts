@@ -464,3 +464,44 @@ export interface QualityCycle {
   thresholds: Required<QualityThresholds>; checks: Array<{ id: string; required: number; actual: number | null; status: Verdict }>;
   status: "pass" | "fail"; limitations: string[]; report_sha256: string;
 }
+
+export interface PlatformCollectorOptions {
+  projectId: string; sourceId: string; sourceToken: string; taskId: string;
+  sessionId?: string; traceId?: string;
+}
+export interface PlatformEventTiming { occurredAt?: string; spanId?: string }
+export interface PlatformClaimOptions extends PlatformEventTiming {
+  criterionId: string; asserted: "completed" | "failed";
+}
+export interface PlatformSpanOptions {
+  spanId: string; occurredAt?: string;
+  operation: "model" | "tool" | "test" | "other";
+  status: "started" | "completed" | "failed" | "unknown";
+}
+export interface PlatformArtifactOptions extends PlatformEventTiming { artifactId: string; sha256: string }
+export interface PlatformGuardOptions extends PlatformEventTiming {
+  stage: "input" | "output"; decision: ContentResult["decision"]; coverageComplete: boolean;
+}
+export interface PlatformGuardReviewOptions extends PlatformEventTiming {
+  stage: "input" | "output"; review: GuardedTextReview | null;
+}
+type PlatformEventEnvelope = {
+  schema_version: 1; source_event_id: string; occurred_at: string; task_id: string;
+  session_id?: string; trace_id?: string; span_id?: string;
+};
+export type PlatformEvent = PlatformEventEnvelope & (
+  { event_type: "task.started" | "task.ended"; attributes: Record<string, never> } |
+  { event_type: "agent.claim"; attributes: { criterion_id: string; asserted: "completed" | "failed" } } |
+  { event_type: "agent.span"; attributes: { operation: PlatformSpanOptions["operation"]; status: PlatformSpanOptions["status"] } } |
+  { event_type: "artifact.observed"; attributes: { artifact_id: string; sha256: string } } |
+  { event_type: "guard.decision.recorded"; attributes: { stage: PlatformGuardOptions["stage"];
+    decision: ContentResult["decision"]; coverage_complete: boolean } }
+);
+export type PlatformEventStatus = "accepted" | "duplicate" | "conflict" | "rejected";
+export interface PlatformEventReceiptItem {
+  source_event_id: string; status: PlatformEventStatus;
+  event_id?: string | null; job_id?: string | null; error?: string | null;
+}
+export interface PlatformBatchReceipt {
+  items: PlatformEventReceiptItem[]; counts: Record<PlatformEventStatus, number>;
+}

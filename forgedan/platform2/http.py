@@ -3,9 +3,11 @@
 from datetime import datetime, timezone
 import hashlib
 import json
+from threading import Lock
 
 from flask import jsonify, request
 
+from ..protection.workspace import normalize_repository
 from .store import PlatformStore
 
 PREFIX = "/api/v2/platform"
@@ -52,6 +54,9 @@ class PlatformGitHub:
     def __init__(self, store, workflow):
         self.store = store
         self.workflow = workflow
+        # All API threads share this boundary for mutable repository registrations.
+        # Network verification for creating a project source may finish outside it.
+        self.authorization_lock = Lock()
 
     def repository(self, repo):
         canonical = self.workflow.workspace.require_repo(repo)
@@ -62,6 +67,36 @@ class PlatformGitHub:
         if result.get("status") != "known" or not meta or meta.get("disabled"):
             raise ValueError("GitHub repository identity could not be verified")
         return meta
+
+    def bind_repository_source(self, project_id, meta, name):
+        with self.authorization_lock:
+            canonical = self.workflow.workspace.require_repo(meta["full_name"])
+            self.workflow._identity_check(canonical, {"repository": meta})
+            return self.store.create_source(
+                project_id,
+                "github",
+                name,
+                repository_id=meta["id"],
+                repo=meta["full_name"],
+            )
+
+    def register_repository(self, repo):
+        with self.authorization_lock:
+            return self.workflow.register(repo)
+
+    def disconnect_repository(self, repo):
+        canonical = normalize_repository(repo)
+        with self.authorization_lock:
+            if canonical.casefold() in self.workflow.workspace.repositories:
+                raise ValueError(
+                    "Startup-configured repository must be removed from the server configuration"
+                )
+            if self.workflow.registry.get(canonical) is None:
+                raise ValueError("Repository registration not found")
+            # Revoke current evaluation authority before deleting the registration.
+            # If storage is temporarily unavailable, the removal can be retried.
+            self.revoke_repository(canonical)
+            return self.workflow.disconnect(canonical)
 
     def lookup(self, source, run_id, attempt=None):
         if not source["active"] or source["kind"] != "github":
@@ -282,12 +317,10 @@ def register_platform(app, path, workflow, body):
         if data.get("kind") == "github":
             _fields(data, {"kind", "repo"}, {"name"})
             meta = github.repository(data["repo"])
-            source = store.create_source(
+            source = github.bind_repository_source(
                 project_id,
-                "github",
+                meta,
                 data.get("name", meta["full_name"]),
-                repository_id=meta["id"],
-                repo=meta["full_name"],
             )
         else:
             _fields(data, {"kind", "name"})

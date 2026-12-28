@@ -247,3 +247,89 @@ def test_platform_openapi_covers_actual_routes(tmp_path):
     assert declared == actual
     for schema in contract["components"]["schemas"].values():
         jsonschema.Draft202012Validator.check_schema(schema)
+
+
+def test_dynamic_repository_disconnect_fences_concurrent_source_creation(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    from forgedan.protection.github_registry import GitHubRegistry
+
+    entered, release = Event(), Event()
+
+    class WaitingGitHub(GitHubFixture):
+        def repository(self, repo):
+            entered.set()
+            assert release.wait(5)
+            return super().repository(repo)
+
+    path = tmp_path / "platform.sqlite3"
+    registry = GitHubRegistry(path.with_name("platform-github.sqlite3"))
+    registry.register(
+        GitHubFixture().repository(REPO)["repository"],
+        source_sync_allowed=True,
+        account_mode="user",
+    )
+    app = create_app(path, token=TOKEN, github_integration=WaitingGitHub())
+    client = app.test_client()
+    project = post(client, PREFIX + "/projects", {"name": "Synthetic project"})
+    sources = PREFIX + "/projects/" + project["project_id"] + "/sources"
+
+    def create_source():
+        with app.test_client() as other:
+            return other.post(
+                sources, headers=ADMIN, json={"kind": "github", "repo": REPO}
+            )
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(create_source)
+        try:
+            assert entered.wait(5)
+            disconnected = client.delete(
+                "/api/v1/github/repositories/" + REPO, headers=ADMIN
+            )
+            assert disconnected.status_code == 200
+        finally:
+            release.set()
+        assert pending.result(timeout=5).status_code == 400
+    assert registry.get(REPO) is None
+    assert client.get(sources, headers=ADMIN).json == {"sources": []}
+
+
+def test_repository_registration_survives_interrupted_platform_revocation(
+    tmp_path, monkeypatch
+):
+    import sqlite3
+
+    from forgedan.protection.github_registry import GitHubRegistry
+
+    path = tmp_path / "platform.sqlite3"
+    registry = GitHubRegistry(path.with_name("platform-github.sqlite3"))
+    registry.register(
+        GitHubFixture().repository(REPO)["repository"],
+        source_sync_allowed=True,
+        account_mode="user",
+    )
+    app = create_app(path, token=TOKEN, github_integration=GitHubFixture())
+    client = app.test_client()
+    root, _, github, task = provision(client)
+    post(client, root + "/tasks/" + task["task_id"] + "/sync-ci", {}, status=202)
+    drain(app)
+    assert detail(client, root, task)["task"]["latest_evaluation"]["current"]
+    integration = app.extensions["forgedan_platform2_github"]
+
+    def interrupted(_repo):
+        raise sqlite3.OperationalError("synthetic interruption")
+
+    path = "/api/v1/github/repositories/" + REPO
+    with monkeypatch.context() as fixture:
+        fixture.setattr(integration, "revoke_repository", interrupted)
+        assert client.delete(path, headers=ADMIN).status_code == 503
+    assert registry.get(REPO) is not None
+    assert client.delete(path, headers=ADMIN).status_code == 200
+    assert registry.get(REPO) is None
+    sources = client.get(root + "/sources", headers=ADMIN).json["sources"]
+    assert not next(
+        source for source in sources if source["source_id"] == github["source_id"]
+    )["active"]
+    assert not detail(client, root, task)["task"]["latest_evaluation"]["current"]

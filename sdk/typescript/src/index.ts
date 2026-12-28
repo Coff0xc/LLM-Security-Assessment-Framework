@@ -7,6 +7,9 @@ import type {
   GitHubArtifactImportInput, GitHubArtifactImport, GitHubArtifactVerification, GitHubEvents,
   GitHubAiSafetyInput, GitHubAiSafetyJob, GitHubAiSafetyReport, GitHubAiSafetyCheckStatus,
   GuardedTextOptions, GuardedTextResult, GuardedTextReview, TextChunk, Source,
+  PlatformCollectorOptions, PlatformEventTiming, PlatformClaimOptions, PlatformSpanOptions,
+  PlatformArtifactOptions, PlatformGuardOptions, PlatformGuardReviewOptions, PlatformEvent,
+  PlatformEventStatus, PlatformBatchReceipt,
   FeedbackCase, FeedbackCaseContent, FeedbackInput, FeedbackSplit, FeedbackStatus, FeedbackSnapshot,
   FeedbackRun, FeedbackRunSummary, QualityCorpus, QualityCycle, QualityEvaluation, QualityThresholds,
   MemoryEvent, MemoryFact, MemoryMetadata, MemoryRead, MemorySelector, OperationalMetrics, PolicyRecord,
@@ -504,6 +507,229 @@ export class GuardedTextExchange {
   }
 }
 
+const PLATFORM_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
+const PLATFORM_STATUS = ["accepted", "duplicate", "conflict", "rejected"] as const;
+const PLATFORM_ATTRIBUTES = {
+  "task.started": [], "task.ended": [],
+  "agent.claim": ["criterion_id", "asserted"],
+  "agent.span": ["operation", "status"],
+  "artifact.observed": ["artifact_id", "sha256"],
+  "guard.decision.recorded": ["stage", "decision", "coverage_complete"],
+} as const;
+const PLATFORM_ENVELOPE = new Set([
+  "schema_version", "source_event_id", "event_type", "occurred_at",
+  "task_id", "session_id", "trace_id", "span_id", "attributes",
+]);
+
+function platformId(value: unknown): string {
+  if (typeof value !== "string" || value.trim() !== value || !PLATFORM_ID.test(value)) invalid("Provide a valid platform metadata identifier");
+  return value;
+}
+
+function sourceCredential(value: unknown): string {
+  if (typeof value !== "string" || value.trim() !== value || !/^[!-~]{32,512}$/.test(value)) invalid("Provide the authorized platform source token");
+  return value;
+}
+
+function platformTimestamp(value?: unknown): string {
+  if (value === undefined) return new Date().toISOString();
+  if (typeof value !== "string" || !value || value.length > 48 ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) ||
+      !Number.isFinite(Date.parse(value))) invalid("Provide a timezone-qualified platform event timestamp");
+  return value;
+}
+
+function platformEventType(value: unknown): asserts value is PlatformEvent["event_type"] {
+  if (typeof value !== "string" || !Object.hasOwn(PLATFORM_ATTRIBUTES, value)) {
+    invalid("Invalid or unsupported platform event type");
+  }
+}
+
+function platformAttributes(eventType: PlatformEvent["event_type"], attrs: unknown): JsonObject {
+  const keys: readonly string[] = PLATFORM_ATTRIBUTES[eventType];
+  if (!obj(attrs) || Object.keys(attrs).length !== keys.length || !keys.every(key => Object.hasOwn(attrs, key))) {
+    invalid("Invalid or unsupported platform event attributes");
+  }
+  switch (eventType) {
+    case "agent.claim":
+      platformId(attrs.criterion_id);
+      if (attrs.asserted !== "completed" && attrs.asserted !== "failed") invalid("Invalid agent claim");
+      break;
+    case "agent.span":
+      if (!["model", "tool", "test", "other"].includes(attrs.operation as string) ||
+          !["started", "completed", "failed", "unknown"].includes(attrs.status as string)) {
+        invalid("Invalid agent span attributes");
+      }
+      break;
+    case "artifact.observed":
+      platformId(attrs.artifact_id);
+      if (!hash(attrs.sha256) || attrs.sha256.length !== 64) invalid("Provide an artifact SHA-256 digest");
+      break;
+    case "guard.decision.recorded":
+      if (!["input", "output"].includes(attrs.stage as string) ||
+          !["allow", "redact", "block", "hold"].includes(attrs.decision as string) ||
+          typeof attrs.coverage_complete !== "boolean") invalid("Invalid guard decision attributes");
+      break;
+  }
+  return Object.fromEntries(keys.map(key => [key, attrs[key]]));
+}
+
+type PlatformSubmit = (payload: { project_id: string; source_id: string; events: PlatformEvent[] },
+  credential: string) => Promise<JsonObject>;
+
+/** Explicit metadata collection from one authorized host source. */
+export class PlatformEventCollector {
+  private readonly projectId: string;
+  private readonly sourceId: string;
+  private readonly credential: string;
+  private readonly taskId: string;
+  private readonly sessionId?: string;
+  private readonly traceId?: string;
+
+  constructor(private readonly post: PlatformSubmit, options: PlatformCollectorOptions) {
+    this.projectId = platformId(options.projectId);
+    this.sourceId = platformId(options.sourceId);
+    this.credential = sourceCredential(options.sourceToken);
+    this.taskId = platformId(options.taskId);
+    this.sessionId = options.sessionId === undefined ? undefined : platformId(options.sessionId);
+    this.traceId = options.traceId === undefined ? undefined : platformId(options.traceId);
+  }
+
+  private build(eventId: string, eventType: PlatformEvent["event_type"], attrs: JsonObject,
+    timing: PlatformEventTiming = {}): PlatformEvent {
+    return this.validate({
+      schema_version: 1, source_event_id: eventId, event_type: eventType,
+      task_id: this.taskId, occurred_at: platformTimestamp(timing.occurredAt),
+      attributes: attrs,
+      ...(this.sessionId === undefined ? {} : { session_id: this.sessionId }),
+      ...(this.traceId === undefined ? {} : { trace_id: this.traceId }),
+      ...(timing.spanId === undefined ? {} : { span_id: timing.spanId }),
+    });
+  }
+
+  private validate(event: unknown): PlatformEvent {
+    if (!obj(event) || Object.keys(event).some(key => !PLATFORM_ENVELOPE.has(key)) ||
+        (event.schema_version !== undefined && event.schema_version !== 1) ||
+        event.task_id !== this.taskId || event.session_id !== this.sessionId ||
+        event.trace_id !== this.traceId || event.occurred_at === undefined) invalid("Invalid platform event or collector context");
+    const eventType = event.event_type;
+    platformEventType(eventType);
+    const span = event.span_id === undefined ? undefined : platformId(event.span_id);
+    if ((span !== undefined && this.traceId === undefined) ||
+        (eventType === "agent.span" && (span === undefined || this.traceId === undefined))) {
+      invalid("A span requires explicit trace and span identifiers");
+    }
+    return {
+      schema_version: 1,
+      source_event_id: platformId(event.source_event_id),
+      event_type: eventType,
+      occurred_at: platformTimestamp(event.occurred_at),
+      task_id: this.taskId,
+      attributes: platformAttributes(eventType, event.attributes),
+      ...(this.sessionId === undefined ? {} : { session_id: this.sessionId }),
+      ...(this.traceId === undefined ? {} : { trace_id: this.traceId }),
+      ...(span === undefined ? {} : { span_id: span }),
+    } as PlatformEvent;
+  }
+
+  taskStarted(eventId: string, options: { occurredAt?: string } = {}): PlatformEvent {
+    return this.build(eventId, "task.started", {}, options);
+  }
+
+  taskEnded(eventId: string, options: { occurredAt?: string } = {}): PlatformEvent {
+    return this.build(eventId, "task.ended", {}, options);
+  }
+
+  /** Record an assertion without upgrading the declaration to observed evidence. */
+  claim(eventId: string, options: PlatformClaimOptions): PlatformEvent {
+    return this.build(eventId, "agent.claim", { criterion_id: options.criterionId, asserted: options.asserted }, options);
+  }
+
+  /** Supply only the host's actual execution step and status. */
+  span(eventId: string, options: PlatformSpanOptions): PlatformEvent {
+    return this.build(eventId, "agent.span", { operation: options.operation, status: options.status }, options);
+  }
+
+  /** Observe a caller-selected callback's local outcome; submission is always explicit. */
+  async observeSpan<T>(events: PlatformEvent[], options: {
+    startedEventId: string; outcomeEventId: string; spanId: string; operation: PlatformSpanOptions["operation"];
+  }, callback: () => T | Promise<T>): Promise<T> {
+    if (!Array.isArray(events) ||
+        platformId(options.startedEventId) === platformId(options.outcomeEventId) ||
+        typeof callback !== "function") invalid("Provide an event list and distinct stable event identifiers");
+    events.push(this.span(options.startedEventId, {
+      spanId: options.spanId, operation: options.operation, status: "started",
+    }));
+    let status: "completed" | "failed" = "failed";
+    try {
+      const value = await callback();
+      status = "completed";
+      return value;
+    } finally {
+      events.push(this.span(options.outcomeEventId, {
+        spanId: options.spanId, operation: options.operation, status,
+      }));
+    }
+  }
+
+  /** The application calculates the digest; the collector never reads the artifact. */
+  artifactObserved(eventId: string, options: PlatformArtifactOptions): PlatformEvent {
+    return this.build(eventId, "artifact.observed", { artifact_id: options.artifactId, sha256: options.sha256 }, options);
+  }
+
+  guardDecision(eventId: string, options: PlatformGuardOptions): PlatformEvent {
+    return this.build(eventId, "guard.decision.recorded", {
+      stage: options.stage, decision: options.decision, coverage_complete: options.coverageComplete,
+    }, options);
+  }
+
+  /** Copy only a guard's actual decision and coverage flag, never content. */
+  guardReview(eventId: string, options: PlatformGuardReviewOptions): PlatformEvent {
+    if (!obj(options.review)) invalid("Provide the actual guard review");
+    return this.guardDecision(eventId, {
+      stage: options.stage, decision: options.review.decision,
+      coverageComplete: options.review.coverage?.complete === true,
+      occurredAt: options.occurredAt, spanId: options.spanId,
+    });
+  }
+
+  /** Explicit opt-in transmission. Applications retain the batch for a caller-controlled retry. */
+  async submit(events: PlatformEvent[]): Promise<PlatformBatchReceipt> {
+    if (!Array.isArray(events) || events.length < 1 || events.length > 100) {
+      invalid("Provide between 1 and 100 platform events");
+    }
+    const prepared = events.map(event => this.validate(event));
+    const value = await this.post({
+      project_id: this.projectId, source_id: this.sourceId, events: prepared,
+    }, this.credential);
+    const { items, counts } = value;
+    if (!Array.isArray(items) || items.length !== prepared.length || !obj(counts) ||
+        Object.keys(counts).length !== PLATFORM_STATUS.length) protocol("Invalid platform event receipt");
+    const actual = { accepted: 0, duplicate: 0, conflict: 0, rejected: 0 };
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (!obj(item) || Object.keys(item).some(key => ![
+        "source_event_id", "status", "event_id", "job_id", "error",
+      ].includes(key)) || item.source_event_id !== prepared[i].source_event_id ||
+          !PLATFORM_STATUS.includes(item.status as PlatformEventStatus) ||
+          (item.error != null && typeof item.error !== "string") ||
+          (typeof item.error === "string" && item.error.includes(this.credential))) {
+        protocol("Invalid platform event receipt item");
+      }
+      for (const key of ["event_id", "job_id"]) {
+        if (item[key] != null && (typeof item[key] !== "string" || !PLATFORM_ID.test(item[key]))) {
+          protocol("Invalid platform event receipt identifier");
+        }
+      }
+      actual[item.status as PlatformEventStatus]++;
+    }
+    if (!PLATFORM_STATUS.every(status => nonnegative(counts[status]) && counts[status] === actual[status])) {
+      protocol("Inconsistent platform event receipt counts");
+    }
+    return { items, counts } as PlatformBatchReceipt;
+  }
+}
+
 export class ProtectionClient {
   private readonly origin: string;
   private readonly token?: string;
@@ -537,14 +763,39 @@ export class ProtectionClient {
     this.fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);
   }
 
+  /** Construct a source-only collector for a remote HTTPS or local loopback service. */
+  static connectEventCollector(options: PlatformCollectorOptions & {
+    origin?: string; timeoutMs?: number; fetch?: typeof fetch;
+  }): PlatformEventCollector {
+    const credential = sourceCredential(options.sourceToken);
+    // The temporary client is retained only by the collector's scoped submission method.
+    const client = new ProtectionClient({
+      origin: options.origin, token: credential, timeoutMs: options.timeoutMs, fetch: options.fetch,
+    });
+    return client.eventCollector(options);
+  }
+
+  /** No network operation occurs until the caller explicitly submits a batch. */
+  eventCollector(options: PlatformCollectorOptions): PlatformEventCollector {
+    return new PlatformEventCollector(async (payload, credential) => {
+      return (await this.request("POST", "/api/v2/platform/events/batch", payload,
+        undefined, undefined, 200, credential)).value;
+    }, options);
+  }
+
   private async request(method: Method, path: string, data?: unknown, csrf?: string, cookie?: string,
-    expectedStatus = 200): Promise<{
+    expectedStatus = 200, sourceToken?: string): Promise<{
     value: JsonObject; headers: Headers;
   }> {
     const headers = new Headers({ Accept: "application/json" });
-    if (this.token && path !== "/api/v1/health") headers.set("Authorization", "Bearer " + this.token);
-    if (csrf) headers.set("X-Forgedan-CSRF", csrf);
-    if (cookie && !this.browser) headers.set("Cookie", cookie);
+    if (sourceToken !== undefined) {
+      if (method !== "POST" || path !== "/api/v2/platform/events/batch") invalid("Invalid scoped source request");
+      headers.set("X-Forgedan-Source-Token", sourceCredential(sourceToken));
+    } else {
+      if (this.token && path !== "/api/v1/health") headers.set("Authorization", "Bearer " + this.token);
+      if (csrf) headers.set("X-Forgedan-CSRF", csrf);
+      if (cookie && !this.browser) headers.set("Cookie", cookie);
+    }
     let body: string | undefined;
     if (data !== undefined) {
       body = stringify(data, path === "/api/v1/artifacts/inspect" ? MAX_BYTES : MAX_CONTROL_BYTES);
@@ -555,7 +806,7 @@ export class ProtectionClient {
     try {
       const response = await this.fetchFn(this.origin + path, {
         method, headers, body, redirect: "error", cache: "no-store",
-        credentials: this.browser ? "same-origin" : "omit", signal: controller.signal,
+        credentials: sourceToken === undefined && this.browser ? "same-origin" : "omit", signal: controller.signal,
       });
       if (response.status !== expectedStatus) {
         // Do not interpolate backend error bodies or caller input into errors or logs.

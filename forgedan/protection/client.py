@@ -191,14 +191,24 @@ class ProtectionClient:
         self.timeout = timeout
         self.cookie = self.csrf = None
 
-    def _request(self, method, path, data=None):
+    def _request(self, method, path, data=None, *, source_token=None):
         headers = {"Accept": "application/json"}
-        if self.token:
-            headers["Authorization"] = "Bearer " + self.token
-        if self.cookie:
-            headers["Cookie"] = self.cookie
-        if self.csrf:
-            headers["X-Forgedan-CSRF"] = self.csrf
+        if source_token is not None:
+            if (
+                method != "POST"
+                or path != "/api/v2/platform/events/batch"
+                or not isinstance(source_token, str)
+                or not re.fullmatch(r"[!-~]{32,512}", source_token)
+            ):
+                raise ValueError("Invalid scoped source request")
+            headers["X-Forgedan-Source-Token"] = source_token
+        else:
+            if self.token:
+                headers["Authorization"] = "Bearer " + self.token
+            if self.cookie:
+                headers["Cookie"] = self.cookie
+            if self.csrf:
+                headers["X-Forgedan-CSRF"] = self.csrf
         content = None
         if data is not None:
             content = json.dumps(data, allow_nan=False).encode()
@@ -472,6 +482,37 @@ class ProtectionClient:
     def evaluate(self, task, *, retain=False):
         return self._post(
             "tasks/evaluate?retain=" + ("true" if retain else "false"), task
+        )
+
+    def event_collector(
+        self,
+        *,
+        project_id,
+        source_id,
+        source_token,
+        task_id,
+        session_id=None,
+        trace_id=None,
+    ):
+        """Opt in to explicit events from a pre-authorized host source."""
+        from .platform_collector import PlatformEventCollector
+
+        def submit(payload, credential):
+            return self._request(
+                "POST",
+                "/api/v2/platform/events/batch",
+                payload,
+                source_token=credential,
+            )
+
+        return PlatformEventCollector(
+            submit,
+            project_id=project_id,
+            source_id=source_id,
+            source_token=source_token,
+            task_id=task_id,
+            session_id=session_id,
+            trace_id=trace_id,
         )
 
     def policy(self):

@@ -692,13 +692,11 @@ def create_app(
         data = body()
         if set(data) != {"repo"}:
             raise ValueError("Select one authenticated account repository")
-        return jsonify(github_workflow.register(data["repo"]))
+        return jsonify(platform_github.register_repository(data["repo"]))
 
     @app.delete("/api/v1/github/repositories/<owner>/<name>")
     def github_disconnect(owner, name):
-        result = github_workflow.disconnect(owner + "/" + name)
-        platform_github.revoke_repository(result["repo"])
-        return jsonify(result)
+        return jsonify(platform_github.disconnect_repository(owner + "/" + name))
 
     @app.get("/api/v1/github/branches")
     def github_branches():
