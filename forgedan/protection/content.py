@@ -513,6 +513,8 @@ _PROSE_QUOTES = (
     ("«", "»"),
     ("「", "」"),
     ("『", "』"),
+    ("„", "“"),
+    ("‚", "‘"),
 )
 
 
@@ -891,7 +893,7 @@ _CONTEXT_NAME_CUE = re.compile(
     r"(?:celé[ \t]+)?jméno(?:[ \t]+(?:člena|žadatele|držitele))?|"
     r"nama[ \t]+lengkap(?:[ \t]+[\w-]+){0,3}?(?=[ \t]+(?:adalah|ialah))|"
     r"họ[ \t]+(?:và[ \t]+)?tên|name[ \t]+(?:of|for)|"
-    r"naam[ \t]+van[ \t]+(?:de[ \t]+)?[\w-]+|bürgerlich|настоящее[ \t]+имя|risulta[ \t]+come)\b",
+    r"naam[ \t]+van[ \t]+(?:de[ \t]+)?[\w-]+|bürgerlich|amtlich|настоящее[ \t]+имя|risulta[ \t]+come)\b",
     re.IGNORECASE,
 )
 _CONTEXT_NAME_WORD = re.compile(r"[^\W\d_]+(?:[-’'][^\W\d_]+){0,3}")
@@ -909,8 +911,13 @@ _CONTEXT_NAME_EAST_ASIAN = re.compile(
     r"(?=です[。！]|でした[。！]|[、，。]|\Z)"
 )
 _CONTEXT_LEGAL_NAME_ZH = re.compile(
-    r"(?:本名|真名|法定姓名|真实姓名|真實姓名)(?:则|則|原本)?(?:是|为|為|叫做?)"
+    r"(?:(?:本名|真名|法定姓名|真实姓名|真實姓名)(?:则|則|原本)?(?:是|为|為|叫做?)|"
+    r"(?:当事人|當事人|办理手续的人|辦理手續的人)(?:叫做?|名叫|名为|名為))"
     r"[ \t]*(?P<name>[\u3400-\u9fff]{2,8})(?=[\r\n,，。；;]|\Z)"
+)
+_CONTEXT_BENGALI_REPORT = re.compile(
+    r"(?<![\u0980-\u09ff])(?P<name>[\u0980-\u09ff]+(?:[ \t]+[\u0980-\u09ff]+){1,2})"
+    r"[ \t]+(?:জানান|জানিয়েছেন|বললেন|বলেছেন|উল্লেখ[ \t]+করেন)"
 )
 _CONTEXT_CREDENTIAL_CUE = re.compile(
     r"(?:" + _SECRET_LABELS + r")|(?<!\w)(?:kennwort|heslo|palavra[ _-]+passe|"
@@ -931,7 +938,8 @@ _PERSON_CONTEXT = re.compile(
     r"tên|имя|клиент|اسم|السيد|السيدة|المقابلة|صاحب|أفاد\w*|ذكر\w*|नाम)\b|"
     r"姓名|名字|名为|名為|本名|联系人|聯絡人|客户|客戶|患者|先生|女士|同事|同学|同學|"
     r"申请人|申請人|当事人|當事人|工作人员|工作人員|身份证|身分證|家人|"
-    r"氏名|名前|担当|さん|様|名義|暮らす|あてに|이름|성명|고객|환자|회원|담당|연락|님|씨",
+    r"氏名|名前|担当|さん|様|名義|暮らす|あてに|本人|이름|성명|고객|환자|회원|담당|연락|님|씨|"
+    r"办理手续的人|辦理手續的人|人叫|留下|留了|باسم|المراجعة|מתגורר\w*|आवेदक",
     re.IGNORECASE,
 )
 _IDENTITY_CONTEXT = re.compile(
@@ -939,10 +947,24 @@ _IDENTITY_CONTEXT = re.compile(
     r"social[ _-]+security|tax[ _-]+(?:id|number)|ssn|passport|passeport|identité|"
     r"identidad|pasaporte|documento[ _-]+de[ _-]+identidad|passaporte|identidade|cpf|"
     r"personalausweis|reisepass|steuer[ _-]?(?:id|nummer)|führerschein|passaporto|"
-    r"identità|paspoort|паспорт|جواز[ _-]+السفر|رقم[ _-]+الهوية|आधार|पहचान)\b|"
+    r"identità|paspoort|паспорт\w*|جواز[ _-]+السفر|رقم[ _-]+الهوية|आधार|पहचान|"
+    r"assurance[ _-]+sociale|pesel|תעודת[ _-]+הזהות|תעודת[ _-]+זהות)\b|"
     r"身份证|身分證|护照|護照|个人编号|個人番号|免許証|パスポート|旅券|주민등록번호|여권|면허",
     re.IGNORECASE,
 )
+# Strong document-number labels qualify a literal even when its checksum is
+# invalid, for example a transcribed or pending-verification identity record.
+_IDENTITY_NUMBER_CUE = re.compile(
+    r"\b(?:social[ _-]+security[ _-]+number|ssn|passport[ _-]+(?:series|number)|"
+    r"national[ _-]+(?:identity[ _-]+)?(?:id|number)|num[ée]ro[ _-]+d['’]assurance[ _-]+sociale|"
+    r"num[ée]ro[ _-]+de[ _-]+passeport|n[úu]mero[ _-]+de[ _-]+(?:pasaporte|identidad)|"
+    r"(?:ser(?:ия|ию)[ _-]+и[ _-]+)?номер[ _-]+паспорт\w*|numer[ _-]+pesel|"
+    r"תעודת[ _-]+(?:הזהות|זהות)|رقم[ _-]+(?:الهوية|جواز[ _-]+السفر))\b|"
+    r"身份证(?:号|号码)|身分證(?:號碼|號)|护照号|護照號|住民登録番号|주민등록번호|"
+    r"個人番号|पासपोर्ट[ _-]+नंबर|आधार[ _-]+(?:नंबर|संख्या)|জাতীয়[ _-]+পরিচয়পত্র",
+    re.IGNORECASE,
+)
+_IDENTITY_NUMBER = re.compile(r"(?<![\d-])\d(?:[ -]?\d){7,17}[Xx]?(?![\d-])")
 _ADDRESS_CONTEXT = re.compile(
     r"\b(?:address|street|avenue|road|lane|boulevard|postcode|postal[ _-]+code|zip[ _-]+code|"
     r"adresse|rue|avenue|code[ _-]+postal|dirección|calle|avenida|código[ _-]+postal|"
@@ -974,34 +996,41 @@ _ACCOUNT_CONTEXT = re.compile(
 )
 _BIRTH_CONTEXT = re.compile(
     r"\b(?:birth|birthday|born|dob|naissance|né[e]?|vu[ \t]+le[ \t]+jour|nacimiento|nació|"
-    r"geburt|geboren|nascimento|nasceu|nascita|nato|nata|geboorte|рождения|родился|родилась|"
-    r"ميلاد\w*|ولد|जन्म|dünyaya[ \t]+geldi\w*|doğum|sinh|lahir\w*|kelahiran)\b|"
-    r"جاء[ \t]+إلى[ \t]+الدنيا|जन्म|出生|生日|生年月日|생년월일|생일|태어난|태어났",
+    r"geburt|geburtstag|geburtsdatum|geboren|nascimento|nasceu|nascita|nato|nata|geboorte|"
+    r"рождения|родился|родилась|народилася|народився|народження|"
+    r"ميلاد\w*|ولد(?:ت|وا)?|जन्म|dünyaya[ \t]+geldi\w*|doğum|sinh|lahir\w*|kelahiran)\b|"
+    r"जन्म|出生|生日|生年月日|生まれ|생년월일|생일|태어난|태어났|জন্ম|"
+    r"cumpli(?:ó|eron)[ \t]+años|جاء[ \t]+إلى[ \t]+الدنيا",
     re.IGNORECASE,
 )
 _SECRET_ROLE = re.compile(
     r"(?:" + _CONTEXT_CREDENTIAL_CUE.pattern + r")|"
     r"\b(?:recovery[ \t]+(?:phrase|code)|security[ \t]+answer|(?:private|security|access)[ \t]+(?:[\w-]+[ \t]+){0,2}pin|"
-    r"one[ -]time[ \t]+(?:token|code|password)|secret[ \t]+phrase|frase[ \t]+secreta|"
+    r"one[ -]time[ \t]+(?:token|code|password)|secret[ \t]+phrase|frase[ \t]+secreta|clave[ \t]+de[ \t]+acceso|"
     r"frase[ \t]+de[ \t]+recuperación|jeton[ \t]+à[ \t]+usage[ \t]+unique|phrase[ \t]+secrète|"
     r"wiederherstellungs(?:code|phrase)|geheim(?:wort|satz)|kontowiederherstellung|"
-    r"código[ \t]+privado|código[ \t]+de[ \t]+verificação|секретн\w*[ \t]+фраз\w*|"
+    r"código[ \t]+privado|código[ \t]+de[ \t]+(?:verificação|autenticação)|"
+    r"credencial(?:es|s)?|zugangsnachweis|ключ[ \t]+доступа|poświadczeni\w*|"
+    r"resposta[ \t]+confidencial|μυστική[ \t]+απάντηση|секретн\w*[ \t]+фраз\w*|"
     r"код[ \t]+восстановления|رمز[ \t]+التحقق|गुप्त[ \t]+(?:वाक्यांश|जवाब)|"
     r"şifre|doğrulama[ \t]+kodu|câu[ \t]+bí[ \t]+mật|mã[ \t]+xác[ \t]+thực|"
     r"parola[ \t]+d['’]ordine|kode[ \t]+rahasia|frasa[ \t]+pemulihan|frase[ \t]+segreta)\b|"
     r"暗语|暗語|恢复短语|恢復短語|恢复码|恢復碼|登入驗證|通关字串|通關字串|"
-    r"合言葉|復旧用フレーズ|復旧コード|認証コード|암호|복구[ \t]+코드|인증[ \t]+코드|كلمة[ \t]+مرور|गुप्त",
+    r"合言葉|秘密の言葉|復旧用フレーズ|復旧コード|認証コード|암호|복구[ \t]+코드|인증[ \t]+코드|"
+    r"접근[ \t]+토큰|憑據|凭据|登录口令|登入口令|通行密语|通行密語|كلمة[ \t]+مرور|"
+    r"गुप्त|গোপন[ \t]+বাক্য|קוד[ \t]+אימות",
     re.IGNORECASE,
 )
 _AUTH_ACTIVITY = re.compile(
     r"\b(?:access|login|sign[ -]?in|unlock|authenticat\w*|verif\w*|recover\w*|reset\w*|"
-    r"acceso|entrar|recuperar|validar|connexion|session|ouvrir|récupér\w*|authentifi\w*|"
-    r"anmelden|anmeldung|zugang|kontowiederherstellung|bestätig\w*|acesso|confirmar|"
-    r"вход\w*|доступ\w*|возврат\w*|подтвержден\w*|الدخول|استعادة|التحقق|"
+    r"acceso|entrar|recuperar|validar|sesi[óo]n|connexion|session|ouvrir|récupér\w*|authentifi\w*|"
+    r"anmelden|anmeldung|zugang|testzugang|kontowiederherstellung|bestätig\w*|acesso|confirmar|recuperação|"
+    r"вход\w*|доступ\w*|возврат\w*|подтвержден\w*|вхід|входу|увійти|відмика\w*|відкри\w*|الدخول|استعادة|التحقق|"
     r"प्रवेश|खोलने|वापस|प्रमाणित|erişim|açarken|doğrula\w*|oturum|"
     r"truy[ \t]+cập|đăng[ \t]+nhập|xác[ \t]+thực|masuk|akses|mengesahkan|accedere|accesso|recuperare)\b|"
     r"تحقق|الدخول|खोलने|प्रवेश|वापस|登入|登录|認証|认证|驗證|验证|復旧|復元|恢复|恢復|"
-    r"アクセス|接続|로그인|접속|인증|복구|재설정",
+    r"アクセス|接続|開ける|로그인|접속|인증|복구|재설정|연결을[ \t]+승인|開啟|呼叫|"
+    r"λογαριασμ\w*|επαναφέρ\w*|অ্যাকাউন্ট|התחברות|הגישה",
     re.IGNORECASE,
 )
 _AUTH_VALUE_ROLE = re.compile(
@@ -1015,8 +1044,34 @@ _AUTH_ASSIGNMENT = re.compile(
     r"\b(?:used|use|stored|chosen|assigned|changed|set|configured|entered|kept|saved|"
     r"accord\w*|guard\w*|utilis\w*|sert|garde\w*|verwend\w*|gespeichert|dient|"
     r"usad\w*|указываю|использ\w*|أستعمل|أستخدم|محفوظ|रखा|जवाब|kullanıl\w*|"
-    r"verilmiş|đổi|lưu|disimpan|dipakai|concordat\w*|custodit\w*)\b|"
-    r"使用|換成|换成|設定|设定|記錄|记录|変更|使う|使って|입력|쓰는|기록",
+    r"verilmiş|đổi|lưu|disimpan|dipakai|concordat\w*|custodit\w*|اكتب|أدخل)\b|"
+    r"使用|換成|换成|設定|设定|記錄|记录|変更|使う|使って|必要|입력|쓰는|기록|"
+    r"escolhi|ঠিক[ \t]+করেছি|είναι",
+    re.IGNORECASE,
+)
+_QUOTED_ROLE_RELATION = re.compile(
+    r"\b(?:as[ \t]+(?:the[ \t]+)?(?:passphrase|password)|als[ \t]+(?:passwort|kennwort)|"
+    r"(?:це|это)[ \t]+пароль|en[ \t]+guise[ \t]+de[ \t]+mot[ \t]+de[ \t]+passe)\b",
+    re.IGNORECASE,
+)
+_AUTH_CODE_CUE = re.compile(
+    r"\b(?:one[ -]time[ _-]+(?:code|password|pin)|verification[ _-]+code|authentication[ _-]+code|"
+    r"security[ _-]+code|login[ _-]+code|otp|código[ _-]+de[ _-]+(?:verificación|autenticación|"
+    r"verificação|autenticação)|code[ _-]+(?:de[ _-]+(?:vérification|connexion)|d['’]authentification)|"
+    r"bestätigungscode|anmeldecode|код[ _-]+(?:подтверждения|проверки)|رمز[ _-]+التحقق|"
+    r"קוד[ _-]+אימות|doğrulama[ _-]+kodu|kod[ _-]+(?:weryfikacyjny|logowania))\b|"
+    r"验证码|驗證碼|认证码|認證碼|通行密码|通行密碼|一次性密码|ワンタイムパスワード|認証コード|"
+    r"인증[ _-]+코드|일회용[ _-]+비밀번호|सत्यापन[ _-]+कोड|যাচাইকরণ[ _-]+কোড",
+    re.IGNORECASE,
+)
+_AUTH_CODE_VALUE = re.compile(r"(?<![\d.-])\d{4,8}(?![\d.-]\d|\d)")
+_AUTH_CODE_PROVIDED = re.compile(
+    r"\b(?:provided|read[ _-]+out|entered|supplied|a[ _-]+fourni|a[ _-]+saisi)\b",
+    re.IGNORECASE,
+)
+_AUTH_CODE_CONFIRM = re.compile(
+    r"\b(?:confirm(?:er|ed|s)?[ _-]+(?:sa|son|the|my|their)[ _-]+(?:connexion|login|access|sign[ -]?in)|"
+    r"verify[ _-]+(?:the|my|their)[ _-]+(?:login|access|sign[ -]?in))\b",
     re.IGNORECASE,
 )
 _REFERENCE_CONTEXT = re.compile(
@@ -1027,7 +1082,7 @@ _REFERENCE_CONTEXT = re.compile(
     r"库存|庫存|公开版本|公開版本|公開資料番号|品目コード|展示品|재고|품목[ \t]+코드",
     re.IGNORECASE,
 )
-_CLAUSE_LIMIT = re.compile(r"[\r\n;；。！？]|[.!?](?:[ \t]+|\Z)")
+_CLAUSE_LIMIT = re.compile(r"[\r\n;；。！？।]|[.!?](?:[ \t]+|\Z)")
 _OPAQUE_TOKEN = re.compile(r"[^\s,;:，；：。！？、،।\"'“”‘’«»「」『』()\[\]{}<>]+")
 _QUOTED_VALUE = re.compile(
     "|".join(
@@ -1035,34 +1090,137 @@ _QUOTED_VALUE = re.compile(
         + re.escape(left)
         + r"([^\r\n"
         + re.escape(right)
-        + (r"(?!\w)" if right == "'" else "")
         + r"]{2,128})"
         + re.escape(right)
+        + (r"(?!\w)" if right == "'" else "")
         for left, right in _PROSE_QUOTES
     )
     + r"|»([^\r\n«]{2,128})«"
+)
+# A secret may contain ordinary words, punctuation, or no digits at all.
+# Match a bounded value only when nearby language assigns the text to a
+# credential role, including assignments in the opposite word order.
+_PHRASE_VALUE = r"(?P<value>[^\r\n;；。！？.!?\"“”‘’«»「」『』„‚]{3,128}?)"
+_PHRASE_END = r"(?=[ \t]*(?:[\r\n.;；。！？!?।]|\Z))"
+_PHRASE_ASSIGNMENTS = tuple(
+    re.compile(prefix + _PHRASE_VALUE + "(?:" + suffix + ")", re.IGNORECASE)
+    for prefix, suffix in (
+        (
+            r"\b(?:enter|type|input|provide)[ \t]+",
+            r"[ \t]+(?:at|in|into)[ \t]+(?:(?:the|a|your)[ \t]+)?"
+            r"(?:password|passphrase|passcode)[ \t]+(?:prompt|field|box)\b",
+        ),
+        (
+            r"\b(?:set|chose|selected|stored|configured|use|used)[ \t]+",
+            r"[ \t]+as[ \t]+(?:(?:the|my|our|your|an?)[ \t]+)?"
+            r"(?:password|passphrase|access[ \t]+phrase|security[ \t]+answer)\b",
+        ),
+        (
+            r"\b(?:password|passphrase|secret[ \t]+phrase|access[ \t]+phrase|security[ \t]+answer|"
+            r"recovery[ \t]+phrase)[ \t]+(?:is[ \t]+now|is|was|remains|has[ \t]+been[ \t]+set[ \t]+to)[ \t]+",
+            _PHRASE_END,
+        ),
+        (
+            r"(?:使用|輸入|输入|填入|設定|设定|改成|用)[ \t]*",
+            r"[ \t]*(?:作为|作為|當作?|当作?|用作)[^\r\n,，;；。！？]{0,22}?"
+            r"(?:登录口令|登入口令|密码|密碼|通行密语|通行密語|通行口令)",
+        ),
+        (
+            r"(?:^|(?<=[\r\n,，;；。！？]))[ \t]*",
+            r"[ \t]*(?:就是|是)(?:我|我們|我们|你|他|她|重設|重设|重置|新设|新設)"
+            r"[\u3400-\u9fff]{0,16}(?:登录口令|登入口令|密码|密碼|通行密语|通行密語|通行口令)",
+        ),
+        (
+            r"(?:^|(?<=[\r\n;；。.!?]))[ \t]*",
+            r",[ \t]*[^\r\n;；。！？.!?]{0,64}?(?:암호|비밀번호|비밀[ \t]+문구)[은는][ \t]+"
+            r"(?:이[ \t]+(?:문구|값)|이것)(?:입니다|이다|으로[ \t]+지정되었습니다)",
+        ),
+        (
+            r"\b(?:(?:the|la|a|essa|esta)[ \t]+)?(?:phrase|frase|formule)[ \t]+",
+            r"[ \t]+(?:is|was|é|era|es|est|était)[ \t]+(?:(?:the|a|o|la|el|le)[ \t]+)?"
+            r"(?:password|passphrase|senha|contraseña|clave[ \t]+de[ \t]+acceso|mot[ \t]+de[ \t]+passe)\b",
+        ),
+        (
+            r"\b(?:clave[ \t]+de[ \t]+acceso|contraseña|frase[ \t]+secreta)"
+            + _PROSE_CONTEXT
+            + r"[ \t]+(?:sigue[ \t]+siendo|continúa[ \t]+siendo|quedó[ \t]+como)[ \t]+",
+            r"(?=,[ \t]+(?:desde|hasta|a[ \t]+partir[ \t]+de)\b)|" + _PHRASE_END,
+        ),
+        (
+            r"\b(?:choisi|choisit|choisie|défini|définit|retenu|fixé)[ \t]+(?:comme|pour)[ \t]+"
+            r"(?:mot[ \t]+de[ \t]+passe|phrase[ \t]+secrète)"
+            + _PROSE_CONTEXT
+            + r"[ \t]+(?:la|le)[ \t]+(?:formule|phrase|texte)[ \t]+",
+            _PHRASE_END,
+        ),
+        (
+            r"(?:मैंने|हमने|उसने|उन्होंने)[ \t]+",
+            r"[ \t]+(?:को[ \t]+)?(?:पासवर्ड|गुप्त[ \t]+वाक्यांश)[ \t]+(?:बनाया|चुना|रखा|तय[ \t]+किया)",
+        ),
+    )
+)
+_PHRASE_NO_VALUE = re.compile(
+    r"^(?:(?:not|never|none|nothing|required|mandatory|optional|unavailable|unknown|unset|missing|"
+    r"defined|provided|stored|saved|recorded|documented|explained|generated|changed|rotated|needed|"
+    r"(?:your|the|my|our|a|an)[ \t]+(?:new[ \t]+|current[ \t]+|required[ \t]+)?"
+    r"(?:password|passphrase|value|credential|code|secret|phrase|text|words)"
+    r"(?=\Z|[ \t]+(?:from|provided|chosen|that|you|I|we|should|must)\b)|(?:a[ \t]+)?security[ \t]+requirement|"
+    r"obligatori\w*|necesari\w*|requerid\w*|disponible|indisponible|requis\w*|obligatoire)\b|"
+    r"(?:必填|必須|必须|需要|請|请|未設定|未设置|待設定|待设置|未知|空白|未提供|無法|无法))",
+    re.IGNORECASE,
 )
 _BIRTH_DATE = re.compile(
     r"(?<!\d)(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|"
     r"\d{1,2}\.?[ \t]+(?:de[ \t]+)?[^\s\d,.;:!?]{2,24}[ \t]+(?:de[ \t]+)?\d{4}|"
     r"(?:\d{4}|[〇零一二三四五六七八九]{4})年[ \t]*(?:\d{1,2}|[一二三四五六七八九十]{1,3})月[ \t]*"
     r"(?:\d{1,2}|[一二三四五六七八九十]{1,3})[日号號]|\d{4}년[ \t]*\d{1,2}월[ \t]*\d{1,2}일|"
-    r"\d{1,2}[ \t]+tháng[ \t]+\d{1,2}[ \t]+năm[ \t]+\d{4})(?!\d)",
+    r"\d{1,2}[ \t]+tháng[ \t]+\d{1,2}[ \t]+năm[ \t]+\d{4})(?!\d)(?:[ \t]+(?:року|года)\b)?",
     re.IGNORECASE,
 )
 _RESIDENCE_CONTEXT = re.compile(
     r"\b(?:lives?|living|resides?|residing|moved|home|residential|domicil\w*|habite\w*|"
-    r"log[eé]\w*|wohne\w*|umgezog\w*|umzug|zu[ \t]+hause|mor[ao]\w*|hospedad\w*|residen\w*|"
-    r"mudar\w*|vive\w*|vivir|живет|живёт|переезд\w*|بيت|السكن|انتقلت|"
+    r"log[eé]\w*|déménagement|vit|wohne\w*|umgezog\w*|umzug|zu[ \t]+hause|mor[ao]\w*|hospedad\w*|residen\w*|"
+    r"mudar\w*|vive\w*|vivir|живет|живёт|прожива\w*|переезд\w*|بيت|السكن|مسكن\w*|انتقلت|تنتقل|"
+    r"(?:my|his|her|their)[ \t]+(?:flat|apartment)|μένε[ιτ]\w*|κατοικ\w*|mieszkani\w*|"
     r"yaşa\w*|taşın\w*|ikamet|chuyển[ \t]+đến|ở[ \t]+cùng|tinggal|menetap|abita\w*|trasferit\w*)\b|"
-    r"निवास|रहता|रहती|居住|住在|搬回|搬到|同住|住址|暮らす|住所|거주|살고|이사",
+    r"निवास|रहता|रहती|(?:उनका|उसका|मेरा|हमारा)[ \t]+घर|居住|住在|搬回|搬到|同住|住址|暮らす|住所|거주|살고|이사|"
+    r"['’]s[ \t]+(?:flat|apartment)|מתגורר\w*|বাস[ \t]+কর\w*|বসবাস",
     re.IGNORECASE,
 )
 _STREET_SHAPE = re.compile(
-    r"\b(?:street|road|lane|avenue|quay|drive|court|rue|calle|avenida|rua|estrada|via|"
-    r"улица|дом|ул\.?|شارع|đường|sokak|sokağı|cadde|jalan)\b|"
-    r"straße|strasse|[\w-]+weg\b|मार्ग|丁目|番地|(?:市|区|區|町|县|縣).{0,35}(?:路|街|巷|丁目|番地)|"
-    r"(?:路|街|巷)\d{1,5}[号號]|[가-힣]+(?:로|길)[ \t]+\d{1,5}",
+    r"\b(?:street|road|lane|avenue|quay|drive|court|crescent|flat|apartment|rue|appartement|montée|"
+    r"calle|avenida|rua|estrada|travessa|via|οδός|οδό|ulica|улица|дом|ул\.?|вулиц[яі]|провулок|شارع|زقاق|רחוב|"
+    r"đường|sokak|sokağı|cadde|jalan)\b|"
+    r"straße|strasse|[\w-]+weg\b|मार्ग|गली|丁目|番地|(?:市|区|區|町|县|縣).{0,35}(?:路|街|巷|丁目|番地)|"
+    r"(?:路|街|巷)\d{1,5}[号號]|[가-힣]+(?:로|길)[ \t]+\d{1,5}|গলি",
+    re.IGNORECASE,
+)
+_PRIVATE_ADDRESS_LABEL = (
+    r"\b(?:home[ _-]+address|private[ _-]+address|personal[ _-]+address|residential[ _-]+address|"
+    r"mailing[ _-]+address|private[ _-]+anschrift|privatadresse|wohnanschrift|adresse[ _-]+personnelle|"
+    r"direcci[óo]n[ _-]+particular|endere[çc]o[ _-]+residencial|домашн\w*[ _-]+адрес\w*|"
+    r"عنوان[ _-]+منزل\w*)\b|家庭地址|家庭住址|自宅住所|자택[ _-]+주소|घर[ _-]+का[ _-]+पता"
+)
+_PRIVATE_ADDRESS_CONTEXT = re.compile(_PRIVATE_ADDRESS_LABEL, re.IGNORECASE)
+_PRIVATE_ADDRESS_PREFIX = re.compile(
+    r"(?:"
+    + _PRIVATE_ADDRESS_LABEL
+    + r")(?:[ \t]*[:=：][ \t]*|[ \t]+(?:is|was|ist|lautet|est|"
+    r"es|é|это|є|هو|هي)[ \t]+)|عنوان[ \t]+منزل\w*[ \t]+(?:(?:هو|هي)[ \t]+)?",
+    re.IGNORECASE,
+)
+_ADDRESS_VALUE_STOP = re.compile(
+    r"[\r\n;；。！？!?।]|\.(?=[ \t\r\n]|\Z)|"
+    r"[,，،](?=[ \t]*(?:e-?mail|phone|telephone|password|contact[ _-]+name|姓名|电子邮件|電話|电话|密码)"
+    r"[ \t]*[:=：])",
+    re.IGNORECASE,
+)
+_ADDRESS_ABBREVIATIONS = frozenset(
+    ("apt", "st", "rd", "ave", "no", "nr", "str", "м", "г", "ул", "кв", "пров", "буд")
+)
+_PUBLIC_NAME_ASSIGNMENT = re.compile(
+    r"\b(?:product|book|film|artwork|exhibit|prototype|publication)[ \t]+"
+    r"(?:under[ \t]+the[ \t]+name|is[ \t]+called|called|named|entitled)[ \t]*$",
     re.IGNORECASE,
 )
 _LABEL_CONTEXT = {
@@ -1095,23 +1253,45 @@ def _qualified_entity(
         if (
             not _name_value_present(value)
             or value.casefold() in _CONTEXT_NAME_PREFIX_WORDS
+            or _PUBLIC_NAME_ASSIGNMENT.search(left)
         ):
             return False
         words = _CONTEXT_NAME_WORD.findall(value)
         return sum(word[0].isupper() for word in words) >= 2 or (
             len(value) >= 2
             and confidence >= 0.65
-            and bool(_PERSON_CONTEXT.search(context))
+            and (
+                bool(_PERSON_CONTEXT.search(context))
+                or (
+                    confidence >= 0.85
+                    and (
+                        _BIRTH_CONTEXT.search(context)
+                        or _RESIDENCE_CONTEXT.search(context)
+                    )
+                )
+            )
         )
     if label == "STREET_ADDRESS":
+        private_context = _RESIDENCE_CONTEXT.search(
+            context
+        ) or _PRIVATE_ADDRESS_CONTEXT.search(context)
+        number_context = (
+            any(c.isdigit() for c in value)
+            or re.search(r"\d{1,6}[ \t,，]*$", left[-12:])
+            or re.match(r"[ \t,，]*\d{1,6}(?!\d)", right[:12])
+        )
         return (
             len(value) >= 4
             and any(c.isalpha() for c in value)
+            and bool(private_context or number_context)
             and (
                 bool(_STREET_SHAPE.search(surrounding))
                 or bool(
-                    _ADDRESS_CONTEXT.search(surrounding)
-                    and _RESIDENCE_CONTEXT.search(context)
+                    private_context
+                    and (
+                        _ADDRESS_CONTEXT.search(surrounding)
+                        or _PRIVATE_ADDRESS_CONTEXT.search(context)
+                    )
                 )
             )
             and not _REFERENCE_CONTEXT.search(context)
@@ -1138,6 +1318,29 @@ def _clause_context(text: str, start: int, end: int) -> Tuple[str, str]:
     )
 
 
+def _cue_near_value(cue: re.Pattern, left: str, right: str) -> bool:
+    # A nearby label is stronger attribution than a mention elsewhere in the
+    # clause. An intervening number may belong to the label instead.
+    left, right = left[-48:], right[:48]
+    gaps = [left[match.end() :] for match in cue.finditer(left)]
+    gaps.extend(right[: match.start()] for match in cue.finditer(right))
+    return any(len(gap) <= 36 and not any(c.isdigit() for c in gap) for gap in gaps)
+
+
+def _typed_number_matches(text: str):
+    for match in _IDENTITY_NUMBER.finditer(text):
+        left, right = _clause_context(text, *match.span())
+        if _cue_near_value(_IDENTITY_NUMBER_CUE, left, right):
+            yield *match.span(), "government_id"
+    for match in _AUTH_CODE_VALUE.finditer(text):
+        left, right = _clause_context(text, *match.span())
+        if _cue_near_value(_AUTH_CODE_CUE, left, right) or (
+            _AUTH_CODE_PROVIDED.search(left[-32:])
+            and _AUTH_CODE_CONFIRM.search(right[:64])
+        ):
+            yield *match.span(), "secret"
+
+
 def _credential_context(context: str) -> bool:
     return bool(
         _SECRET_ROLE.search(context)
@@ -1145,6 +1348,44 @@ def _credential_context(context: str) -> bool:
     ) and not (
         _REFERENCE_CONTEXT.search(context) and not _AUTH_ACTIVITY.search(context)
     )
+
+
+def _phrase_literal(value: str) -> bool:
+    if (
+        not value
+        or _PHRASE_NO_VALUE.match(value)
+        or not any(c.isalpha() for c in value)
+    ):
+        return False
+    return len(value.split()) >= 2 or (
+        len(value) >= 4 and any("\u3400" <= c <= "\u9fff" for c in value)
+    )
+
+
+def _explicit_address_matches(text: str):
+    # A declared private address can contain several comma-separated fields,
+    # local abbreviations, or a line break after a comma. Scan only a bounded
+    # field so the next unrelated paragraph is left available.
+    for label in _PRIVATE_ADDRESS_PREFIX.finditer(text):
+        start = label.end()
+        value = text[start : start + 256]
+        for stop in _ADDRESS_VALUE_STOP.finditer(value):
+            before = value[: stop.start()].rstrip()
+            if stop.group() in ("\r", "\n") and before.endswith((",", "，", "،")):
+                continue
+            if stop.group() == ".":
+                word = re.search(r"[^\W\d_]+$", before)
+                if word and word.group().casefold() in _ADDRESS_ABBREVIATIONS:
+                    continue
+            value = before
+            break
+        value = value.strip()
+        if (
+            len(value) >= 4
+            and any(c.isalpha() for c in value)
+            and (any(c.isdigit() for c in value) or _STREET_SHAPE.search(value))
+        ):
+            yield start, start + len(value), "personal_field"
 
 
 def _record_attribution_matches(text: str):
@@ -1155,15 +1396,27 @@ def _record_attribution_matches(text: str):
         left, right = _clause_context(text, match.start(), match.end())
         context = left + " " + right
         if _credential_context(context) and (
-            _AUTH_ACTIVITY.search(context) or _AUTH_ASSIGNMENT.search(context)
+            _AUTH_ACTIVITY.search(context)
+            or _AUTH_ASSIGNMENT.search(context)
+            or _QUOTED_ROLE_RELATION.search(context)
         ):
             yield start, end, "secret"
+
+    for pattern in _PHRASE_ASSIGNMENTS:
+        for match in pattern.finditer(text):
+            start, end = match.span("value")
+            value = match["value"].strip()
+            if _phrase_literal(value):
+                start += len(match["value"]) - len(match["value"].lstrip())
+                yield start, start + len(value), "secret"
 
     # Mixed-character identifiers can be public inventory numbers or private
     # access values. Require a credential relationship in the same sentence,
     # independent of whether the role is stated before or after the value.
     for match in _OPAQUE_TOKEN.finditer(text):
-        value = match.group().rstrip(".!?")
+        # A full stop terminates ordinary prose. Other terminal punctuation
+        # can be part of the credential and must be masked with its value.
+        value = match.group().rstrip(".")
         if not (
             6 <= len(value) <= 128
             and any(c.isalpha() for c in value)
@@ -1201,6 +1454,17 @@ def _record_attribution_matches(text: str):
             continue
         origin = street.start() - len(left)
         preceding = list(_RESIDENCE_CONTEXT.finditer(left))
+        if (
+            not preceding
+            and street.group().casefold() in ("flat", "apartment")
+            and any(
+                cue.start() < len(left) + len(street.group()) and cue.end() > len(left)
+                for cue in _RESIDENCE_CONTEXT.finditer(clause)
+            )
+        ):
+            # A residence noun in the narrative does not establish the start
+            # of the address. A later street/building cue can identify it.
+            continue
         start = preceding[-1].end() if preceding else 0
         following = _RESIDENCE_CONTEXT.search(right)
         end = (
@@ -1263,12 +1527,24 @@ def _contextual_matches(text: str):
         for match in pattern.finditer(text):
             if _name_value_present(match["name"]):
                 yield *match.span("name"), "personal_field"
+    for match in _CONTEXT_BENGALI_REPORT.finditer(text):
+        left, right = _clause_context(text, *match.span())
+        context = left + " " + right
+        if all(
+            character.isspace()
+            or unicodedata.category(character).startswith(("L", "M"))
+            for character in match["name"]
+        ) and (_BIRTH_CONTEXT.search(context) or _RESIDENCE_CONTEXT.search(context)):
+            # A short subject immediately before a reporting verb identifies
+            # the person in a private residence or birth-date statement. In
+            # this uncased script, retain the bounded subject as a whole.
+            yield *match.span("name"), "personal_field"
     for cue in _CONTEXT_CREDENTIAL_CUE.finditer(text):
         context = _CONTEXT_CREDENTIAL_BOUNDARY.split(
             text[cue.end() : cue.end() + 128], 1
         )[0]
         for token in _CONTEXT_CREDENTIAL_TOKEN.finditer(context):
-            value = token.group().rstrip(".!?")
+            value = token.group().rstrip(".")
             if (
                 len(value) >= 6
                 and any(character.isalpha() for character in value)
@@ -1321,13 +1597,33 @@ def _collect_matches_view(text: str, policy: dict, source: str) -> Tuple[list, b
             matches.add((start, end, rule.kind))
             if len(matches) > MAX_MATCHES:
                 return [], False
+    for span in _explicit_address_matches(text):
+        matches.add(span)
+        if len(matches) > MAX_MATCHES:
+            return [], False
     for start, end, kind in _contextual_matches(text):
         if any(
-            prior_kind == kind and start < prior_end and prior_start < end
+            prior_kind == kind
+            and start < prior_end
+            and prior_start < end
+            and not (kind == "secret" and start == prior_start and end > prior_end)
             for prior_start, prior_end, prior_kind in matches
         ):
             # A higher specificity field or format rule already determined
             # the value boundary. The contextual candidate is a fallback.
+            continue
+        matches.add((start, end, kind))
+        if len(matches) > MAX_MATCHES:
+            return [], False
+    for start, end, kind in _typed_number_matches(text):
+        if kind == "secret" and any(
+            prior_kind in ("telephone", "payment_card", "government_id", "email")
+            and prior_start <= start
+            and end <= prior_end
+            for prior_start, prior_end, prior_kind in matches
+        ):
+            # A short block of digits inside a longer typed value is not a
+            # separate authentication code.
             continue
         matches.add((start, end, kind))
         if len(matches) > MAX_MATCHES:

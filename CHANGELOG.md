@@ -14,11 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pinned semantic policy controls in the nine-locale workbench, API contracts and SDKs.
 - Additional disclosed 1.4 and 1.5 independent corpora with their original failed reports as regression gates.
 - Supplemental research diagnostics measuring full and partial masking of labeled source spans, with reproducible character-level coverage receipts.
+- Paired regression gates for two further disclosed corpora, retaining their originally observed failures. CI now also requires zero uncovered source characters in released annotated spans and preserves the diagnostic report on failure.
 
 ### Fixed
 
 - Imported quality reports reject inconsistent decision, status and category combinations.
 - Python SDK saves initial service policy revision zero and verifies the normalized returned policy and required semantic coverage.
+- Task recovery now requires field-and-scope-specific readback from every declared relevant memory store for revoked, expired or session-inapplicable memory. The existing UI, API and SDK expose coverage counts and unknown status where evidence is incomplete.
+- Expanded contextual identity-number, authentication-code and private-field recognition and improved sensitive span boundaries in the shared content collector.
 
 ## Protection workbench 1.4
 

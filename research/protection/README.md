@@ -17,6 +17,10 @@ For the rules-only policy use the frozen rules corpus `dist/flywheel/next-holdou
 
 ## Measurements
 
+Add `--require-complete-release` to the diagnostic command to enforce zero uncovered annotated source characters in cases that return a release string. The command writes its report before returning a failing exit status, including when the corpus has no annotated occurrences. The existing case-level quality and paired regression gates still apply. CI now runs both checks on the frozen regression datasets.
+
+添加 `--require-complete-release` 可验证所有返回放行文本的样本中，标注敏感值的原始字符是否被完整覆盖。无标注或存在未覆盖字符时，命令先保存报告，再返回失败状态。CI 同时保留原有案例级质量门禁和配对回归门禁。
+
 Each aggregate has three partitions (`all`, `released`, and `withheld`). `released` contains cases whose `release_text` is a string; `withheld` contains cases returning `None`, including hold and block decisions. Each partition reports the union coverage of original finding offsets, regardless of category or release status.
 
 | Field | Meaning |

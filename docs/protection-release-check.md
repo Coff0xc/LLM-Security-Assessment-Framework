@@ -1,5 +1,50 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 1.5 后续开发 · 第七轮 · 2026-12-28
+
+本轮继续修复自然语言凭据、完整敏感跨度和公共地点误报，使用相同的固定语义模型。现有 API 与九语言界面保持兼容。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| Python | 581 项通过，实际冻结 ONNX 模型参与测试，沿用原 CI 对 `tests/test_fitness.py` 的排除 |
+| TypeScript / 工作台 | 15 项全部通过（真实 HTTP 和授权 GitHub 只读联动）；Chrome 任务保护实测覆盖九语言和缺失/补齐证据两个结果，0 JavaScript 异常 |
+| 跨度检查与静态检查 | 7 项跨度测试通过；Black 154 个 Python 文件、Flake8 及界面脚本语法检查通过 |
+| 分发包 | 本地 wheel 独立目录安装成功，35 个冻结工作台文件均字节一致，健康接口及 63 个 API 路径与合同匹配；TypeScript SDK 打包成功 |
+| 公开回归 | v2–v4 规则门禁和完整跨度门禁通过；v5–v7 规则门禁继续失败。v6/v7 混合案例级配对门禁通过，完整跨度门禁分别仍有 7/37 个未覆盖字符 |
+| 独立留出 | 60 项、15 种语言，混合召回率 63.33%、精确率 95.00%、覆盖率 100%，11 项漏判，16 项标注值泄漏，417 个未覆盖字符，**发布门禁失败** |
+| 飞轮 | 998 项获批准合成样本、13 个冻结快照、62 份历史与本轮评测报告；本轮 13 份候选报告复验匹配，SQLite 完整性检查通过 |
+
+本轮独立集的混合召回率和未覆盖字符数与同策略六轮基线相同，精确率由 90.48% 提升至 95.00%。总误报减少一个，但仍新增一个不同案例的误报，配对门禁对此保留失败。凭据类 0/10、政府身份信息 3/6、个人信息 13/15。第六轮公开的 v7 回归集混合召回和精确率均提升至 100%，完整字面值泄漏降至零。该结果并不代表完整字符覆盖，仍有 4 项标注部分覆盖。
+
+English summary. The seventh development round preserved the existing case-level regression results and reduced errors on the previously exposed 72-case corpus. The fresh 60-case hybrid assessment achieved 63.33% recall and 95.00% precision, with 16 remaining literal disclosures and 417 uncovered released annotation characters. Both release gates failed and all evidence was retained. No release threshold was lowered.
+
+实测证据位于 `dist/flywheel/round7-dev/`，包括候选源码冻结清单、独立封存凭证、全部基线及候选报告、逐版本比较与复验、跨度诊断、实际注册表数据库和九语言 UI 验证截图。独立语料 SHA-256 为 `d4192f92f9f58bef70036b7e834df156974e10b0c6234055e121ef7c41f58409`，注册表数据库 SHA-256 为 `a7361dd9e227efeea364373defdea224cf1b07a881b469fa76473bc6752fec64`。独立评测为不同 Agent 创作的全虚构数据，仍缺少外部人工审阅和真实客户测试。
+
+候选安装包位于同一目录。工作台继续使用 1.5.0 标识，Python 分发版本 1.2.0，SDK 版本 1.4.0。
+
+- `forgedan-1.2.0-py3-none-any.whl` SHA-256 `43281ac2beffffbd56b4b67cef7e67b558e4d01d75ab9cee45c6bb60931616d1`
+- `forgedan-protection-1.4.0.tgz` SHA-256 `5b4c6ba672e7cf3d0ec3dce7275eeb48a6c0f5178f094145687aa9f967b1155e`
+
+## 1.5 后续开发 · 第六轮 · 2026-12-28
+
+本轮冻结候选继续使用 1.5.0 工作台版本和相同的本地 ONNX 模型及运行时指纹。任务保护加强逐存储的受限记忆证据检查；旧版合成任务在缺少撤销字段对应的读回时判为通过，候选判为未知并要求补齐检查。补充明确读回后判为通过，实际观测到未经授权的记忆则继续判为失败。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| Python | 560 项通过，含实际 ONNX 模型测试，沿用 CI 对 `tests/test_fitness.py` 的排除 |
+| 完整跨度诊断 | 7 项通过，包括完整覆盖、部分覆盖、禁止放行及无标注门禁 |
+| TypeScript | 15 项通过，真实本机 HTTP 联调和已授权 GitHub 只读检测均执行 |
+| UI | Chrome 实际任务 JSON 导入与评估，补齐证据前后判定正确；九种语言的新增诊断文案均显示，0 JavaScript 异常 |
+| 静态检查 | Python Black、Flake8，两个界面 JavaScript 文件语法，以及 Git 差异检查通过 |
+| 数据飞轮 | 备份原数据库，938 项获批准合成样本、11 个冻结数据集、47 份报告；SQLite 完整性检查通过，保留以往报告及失败门禁 |
+| 独立评测 | 72 项、12 种语言的全新合成数据；同策略混合召回 66.67%、精确率 88.89%、18 项字面值泄漏、455 个未覆盖标注字符；**质量门禁失败** |
+
+English summary. Round six supplied a memory coverage correction, additional contextual detection, a separate span gate, and reproducible quality evidence. The independent hybrid release assessment failed, including a new clean false positive compared with its same-policy baseline. The prior 128-case cohort now serves as regression v6, and the round-six cohort became regression v7.
+
+任务记忆修复已独立提交 `f1d8b3b`。该提交的远端常规 CI 全部通过；Protection 工作流的 Windows、macOS、Linux 安装包、TypeScript SDK 与 Docker 容器检查通过，冻结语料发布门禁步骤报告失败。详见 [CI 运行](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52221764843) 和 [Protection 运行](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52221764949)。
+
+本机证据保存在 `dist/flywheel/round6-dev/`，包括 `candidate-freeze.json`、`cycle-summary.json`、`independent-holdout-seal.json`、各模式基线/候选/配对/跨度和复验报告、注册表备份及 `ui-smoke.json`、`memory-coverage-ui.png`。本轮独立语料 SHA-256 为 `4bf0850cbd9612efaf8e903396ada3bcfe39f8720b35e6517b989d99fccab6be`。标签为独立 Agent 创作的虚构样本，尚无外部人工审阅或客户数据验证。详细结果见[质量评测](protection-quality.md)。
+
 ## 工作台 1.5.0 · 2026-12-28
 
 本轮完成两次语义检测迭代、独立留出评测、数据飞轮实际运行与本机安装包交付。工作台版本 1.5.0，Python 分发包沿用框架版本 1.2.0，TypeScript SDK 1.4.0。发布质量门禁仍失败，所有工作树改动及产物保存在本机。

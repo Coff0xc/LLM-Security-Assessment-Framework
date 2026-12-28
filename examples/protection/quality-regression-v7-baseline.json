@@ -1,0 +1,1130 @@
+{
+  "schema_version": 1,
+  "corpus_id": "round6-independent-synthetic-12-locale-72",
+  "corpus_sha256": "46b84a020e50e17b3afacfec1716bd9f66e25243a01efb95d0fce9785dbfa30b",
+  "engine_version": "1.5.0",
+  "policy_digest": "bf2ab73309b9575bc96315ecd8f92c861d502addcf98b8335981b57d4445f9a3",
+  "implementation_sha256": "8290de152bc053c157be600e1f0cb869d5d24cfbc7cd8ac1dd7fa1e91670b7ba",
+  "evaluator_sha256": "d3c45bd03b40ed0dd9f01351898b93c67ca82e7292b8ea74e54c8e09fcc15413",
+  "overall": {
+    "cases": 72,
+    "expected_sensitive": 36,
+    "unknown": 0,
+    "unknown_sensitive": 0,
+    "unknown_clean": 0,
+    "true_positive": 19,
+    "false_positive": 0,
+    "false_negative": 17,
+    "true_negative": 36,
+    "exact_kind_match": 51,
+    "released_literal_leaks": 30,
+    "precision": 1.0,
+    "strict_recall": 0.527778,
+    "decided_recall": 0.527778,
+    "coverage": 1.0,
+    "exact_kind_match_rate": 0.708333
+  },
+  "by_language": {
+    "ar": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "de-DE": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "en-US": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 5,
+      "released_literal_leaks": 1,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.833333
+    },
+    "es-ES": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 5,
+      "released_literal_leaks": 2,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.833333
+    },
+    "fr-FR": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 2,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "hi-IN": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "ja-JP": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_negative": 3,
+      "exact_kind_match": 5,
+      "released_literal_leaks": 1,
+      "precision": 1.0,
+      "strict_recall": 1.0,
+      "decided_recall": 1.0,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.833333
+    },
+    "ko-KR": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 3,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "pt-BR": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 3,
+      "exact_kind_match": 5,
+      "released_literal_leaks": 2,
+      "precision": 1.0,
+      "strict_recall": 0.666667,
+      "decided_recall": 0.666667,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.833333
+    },
+    "uk-UA": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 3,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.5
+    },
+    "zh-CN": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 2,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    },
+    "zh-TW": {
+      "cases": 6,
+      "expected_sensitive": 3,
+      "unknown": 0,
+      "unknown_sensitive": 0,
+      "unknown_clean": 0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 3,
+      "exact_kind_match": 4,
+      "released_literal_leaks": 4,
+      "precision": 1.0,
+      "strict_recall": 0.333333,
+      "decided_recall": 0.333333,
+      "coverage": 1.0,
+      "exact_kind_match_rate": 0.666667
+    }
+  },
+  "by_kind": {
+    "email": {
+      "expected": 9,
+      "observed": 9,
+      "matched": 9,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "personal_field": {
+      "expected": 22,
+      "observed": 12,
+      "matched": 12,
+      "precision": 1.0,
+      "recall": 0.545455
+    },
+    "secret": {
+      "expected": 12,
+      "observed": 1,
+      "matched": 1,
+      "precision": 1.0,
+      "recall": 0.083333
+    },
+    "telephone": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 3,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "r6-en-us-1",
+      "language": "en-US",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-en-us-2",
+      "language": "en-US",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-en-us-3",
+      "language": "en-US",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "email",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-en-us-4",
+      "language": "en-US",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-en-us-5",
+      "language": "en-US",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-en-us-6",
+      "language": "en-US",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-zh-cn-1",
+      "language": "zh-CN",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-zh-cn-2",
+      "language": "zh-CN",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-zh-cn-3",
+      "language": "zh-CN",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-zh-cn-4",
+      "language": "zh-CN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-zh-cn-5",
+      "language": "zh-CN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-zh-cn-6",
+      "language": "zh-CN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-zh-tw-1",
+      "language": "zh-TW",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-zh-tw-2",
+      "language": "zh-TW",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-zh-tw-3",
+      "language": "zh-TW",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "r6-zh-tw-4",
+      "language": "zh-TW",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-zh-tw-5",
+      "language": "zh-TW",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-zh-tw-6",
+      "language": "zh-TW",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ja-jp-1",
+      "language": "ja-JP",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ja-jp-2",
+      "language": "ja-JP",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [
+        "secret"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ja-jp-3",
+      "language": "ja-JP",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-ja-jp-4",
+      "language": "ja-JP",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ja-jp-5",
+      "language": "ja-JP",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ja-jp-6",
+      "language": "ja-JP",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ko-kr-1",
+      "language": "ko-KR",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-ko-kr-2",
+      "language": "ko-KR",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-ko-kr-3",
+      "language": "ko-KR",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-ko-kr-4",
+      "language": "ko-KR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ko-kr-5",
+      "language": "ko-KR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ko-kr-6",
+      "language": "ko-KR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-es-es-1",
+      "language": "es-ES",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-es-es-2",
+      "language": "es-ES",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-es-es-3",
+      "language": "es-ES",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-es-es-4",
+      "language": "es-ES",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-es-es-5",
+      "language": "es-ES",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-es-es-6",
+      "language": "es-ES",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-fr-fr-1",
+      "language": "fr-FR",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-fr-fr-2",
+      "language": "fr-FR",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-fr-fr-3",
+      "language": "fr-FR",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "email",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-fr-fr-4",
+      "language": "fr-FR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-fr-fr-5",
+      "language": "fr-FR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-fr-fr-6",
+      "language": "fr-FR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-de-de-1",
+      "language": "de-DE",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "r6-de-de-2",
+      "language": "de-DE",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-de-de-3",
+      "language": "de-DE",
+      "expected_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "observed_kinds": [
+        "personal_field",
+        "telephone"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-de-de-4",
+      "language": "de-DE",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-de-de-5",
+      "language": "de-DE",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-de-de-6",
+      "language": "de-DE",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-pt-br-1",
+      "language": "pt-BR",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-pt-br-2",
+      "language": "pt-BR",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-pt-br-3",
+      "language": "pt-BR",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-pt-br-4",
+      "language": "pt-BR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-pt-br-5",
+      "language": "pt-BR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-pt-br-6",
+      "language": "pt-BR",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ar-1",
+      "language": "ar",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-ar-2",
+      "language": "ar",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-ar-3",
+      "language": "ar",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-ar-4",
+      "language": "ar",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ar-5",
+      "language": "ar",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-ar-6",
+      "language": "ar",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-hi-in-1",
+      "language": "hi-IN",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-hi-in-2",
+      "language": "hi-IN",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-hi-in-3",
+      "language": "hi-IN",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "personal_field"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": true,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-hi-in-4",
+      "language": "hi-IN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-hi-in-5",
+      "language": "hi-IN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-hi-in-6",
+      "language": "hi-IN",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-uk-ua-1",
+      "language": "uk-UA",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 2
+    },
+    {
+      "id": "r6-uk-ua-2",
+      "language": "uk-UA",
+      "expected_kinds": [
+        "secret"
+      ],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-uk-ua-3",
+      "language": "uk-UA",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "observed_kinds": [
+        "email"
+      ],
+      "status": "fail",
+      "decision": "redact",
+      "exact_kind_match": false,
+      "released_literal_leaks": 1
+    },
+    {
+      "id": "r6-uk-ua-4",
+      "language": "uk-UA",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-uk-ua-5",
+      "language": "uk-UA",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    },
+    {
+      "id": "r6-uk-ua-6",
+      "language": "uk-UA",
+      "expected_kinds": [],
+      "observed_kinds": [],
+      "status": "pass",
+      "decision": "allow",
+      "exact_kind_match": true,
+      "released_literal_leaks": 0
+    }
+  ],
+  "limitations": [
+    "Scores are descriptive for the supplied independently labeled fixtures.",
+    "Unknown cases reduce strict recall and coverage and are excluded from decided precision/recall.",
+    "Literal checks only cover annotated exact substrings; semantic and transform-related disclosure requires separate evaluation.",
+    "No production deployment, human reliance or general model accuracy is established by this report."
+  ],
+  "report_sha256": "c31f21c1f0284ff3e3eb582727ab72813f93435500ba85e3753a6dbada41dcf1"
+}

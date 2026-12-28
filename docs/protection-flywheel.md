@@ -38,16 +38,32 @@ Workbench 1.5 extended the actual registry through two additional cycles. Each u
 | Workbench 1.4 | 546 | 5 | 15 |
 | 1.5 round four | 738 | 7 | 23 |
 | 1.5 round five | 866 | 9 | 34 |
+| Subsequent round six | 938 | 11 | 47 |
+| Subsequent round seven | 998 | 13 | 62 |
 
-The final registry has 426 development cases and 440 holdout cases, including previously exposed regression material. All 440 holdout exposures are recorded and all 866 cases are approved. No duplicate conflicts occurred during either addition. Nine final candidate registry reports and both archived baselines imported in round five were independently replayed and matched. The copied SQLite database passed integrity checking; the original workspace and round-four backup retained their evidence. Reports retain failed gates and prior implementation and evaluator fingerprints.
+The round-five registry has 426 development cases and 440 holdout cases, including previously exposed regression material. All 440 holdout exposures are recorded and all 866 cases are approved. No duplicate conflicts occurred during either addition. Nine final candidate registry reports and both archived baselines imported in round five were independently replayed and matched. The copied SQLite database passed integrity checking; the original workspace and round-four backup retained their evidence. Reports retain failed gates and prior implementation and evaluator fingerprints.
 
 Pin the hybrid model in the content policy when freezing a hybrid snapshot. Model and backend SHA-256 values become part of the normalized policy digest and frozen corpus; comparisons require the exact same pins. A separate rule-only snapshot can reference the same approved case identities. Use the [local model provisioning guide](protection-semantic.md) to obtain pins from the target runtime. On the newest independent corpus the hybrid gate failed even though precision and coverage thresholds passed; the exact findings and partial masking counts appear in [quality measurements](protection-quality.md).
 
 The recorded registries, synthetic exports, same-policy comparison receipts, independent replays and integrity manifests are retained locally under `dist/flywheel/round4-1.5.0/` and `dist/flywheel/round5-1.5.0/`, including `registry-round5-summary.json` and `registry-round5-manifest.json`. Use a working copy of the final registry when continuing the evaluation process.
 
+Round six continued from a SQLite backup of round five. It re-evaluated all nine prior snapshots and approved 72 newly authored fictional cases, freezing them under the existing rules and pinned hybrid policies. The registry retained all old evaluations and added nine candidate evaluations plus two new candidate and two prior-version imported reports. The workbench recorded exposure for the new holdout and retained its failed release decisions. The backup passed SQLite integrity checking, and the 11 new candidate reports matched their independent replays. Local evidence is in `dist/flywheel/round6-dev/`, including `cycle-summary.json`, `candidate-freeze.json`, `manifest.json` and the original registry backup.
+
+第六轮从上一轮评估库备份继续，复评 9 个历史快照，新增 72 项独立虚构样本及两套固定策略快照。全部历史报告和新失败报告均保留，最终共 938 个样本、11 个快照、47 份报告，数据库完整性检查及本轮候选复验通过。
+
+Round seven backed up the sixth-round registry, repeated all eleven frozen snapshots and admitted 60 separately sealed synthetic holdout cases. It retained all prior reports and added eleven candidate evaluations, two further candidate evaluations and two imported baseline reports on the new rules and hybrid snapshots. All thirteen new candidate reports matched their replays, and the copied SQLite database passed integrity checking. The newest held-out corpus failed both the paired and span release gates. Evidence is retained in `dist/flywheel/round7-dev/`, including the cycle and regression summaries, SHA-256 seals, original reports and replay results. The registry is now at 998 of its 1,000 case limit, so the next independent collection needs a new versioned workspace that preserves this archive.
+
+第七轮从第六轮备份复评 11 个历史快照，新增 60 项独立合成样本和两个固定策略快照。最终有 998 个已批准样本、13 个快照、62 份报告。本轮 13 份候选报告复验匹配，数据库完整性检查通过，最新独立门禁仍失败。当前评估库已接近 1,000 项容量上限，下一轮须保留本期归档并使用新的版本化评估库。
+
 ![Local seeded development registry](protection-feedback-seeded.png)
 
 ![Actual independent holdout gate comparison](protection-feedback-holdout-comparison.png)
+
+## Independent evaluation design
+
+Recent research on [REDACT](https://aclanthology.org/2026.emnlp-industry.204/) describes systematic multilingual sampling across language, format, difficulty, density, adjacency and co-occurrence. These dimensions can guide the next collection cycle and help expose correlated fixture coverage gaps. [GLiNER2-PII](https://arxiv.org/abs/2605.09973) is a candidate for a separate, locally pinned character-span backend evaluation. [Microsoft Presidio Analyzer](https://microsoft.github.io/presidio/analyzer/) provides reference patterns for combining contextual phrases, language-specific recognizers and model candidates. Evaluate these approaches against the same frozen labels before adopting a replacement or additional backend. Published model measurements are separate from FORGEDAN's local measurements.
+
+后续采样按语种、书写体系、文档形式、隐私类别、语境歧义及相邻实体组合分层。每轮保存实际分母、完整及部分跨度覆盖、漏判、误报和失败门禁。采用新的本地模型前，应固定模型及运行时，在同一独立语料上测量实际质量与 CPU 运行行为。
 
 ## Privacy, retention and local deployment
 

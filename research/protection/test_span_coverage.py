@@ -2,6 +2,11 @@
 
 from hashlib import sha256
 import json
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
 
 from research.protection.span_coverage import (
     _case_counts,
@@ -77,3 +82,59 @@ def test_actual_content_review_report_is_minimized_and_digest_is_reproducible():
     assert saved.pop("report_sha256") == _digest(saved)
     assert literal not in json.dumps(report)
     assert "test-case" not in json.dumps(report)
+
+
+@pytest.mark.parametrize(
+    ("protected_literals", "expected_kinds", "policy", "returncode"),
+    [
+        (["sample@example.invalid"], ["email"], {"mode": "redact"}, 0),
+        (["sample@example.invalid extra"], ["email"], {"mode": "redact"}, 1),
+        (["sample@example.invalid extra"], ["email"], {"mode": "block"}, 0),
+        ([], [], {"mode": "redact"}, 1),
+    ],
+)
+def test_complete_release_gate_preserves_report(
+    tmp_path, protected_literals, expected_kinds, policy, returncode
+):
+    corpus = tmp_path / "corpus.json"
+    output = tmp_path / "report.json"
+    text = "sample@example.invalid extra" if protected_literals else "ordinary note"
+    corpus.write_text(
+        json.dumps(
+            {
+                "id": "gate-test",
+                "policy": policy,
+                "cases": [
+                    {
+                        "id": "one",
+                        "language": "en-US",
+                        "text": text,
+                        "expected_kinds": expected_kinds,
+                        "protected_literals": protected_literals,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    script = Path(__file__).with_name("span_coverage.py")
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            str(corpus),
+            "--out",
+            str(output),
+            "--require-complete-release",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == returncode, result.stderr
+    report = json.loads(output.read_text(encoding="utf-8"))
+    counts = report["overall"]["all"]
+    assert bool(counts["annotation_occurrences"]) == bool(protected_literals)
+    assert bool(counts["released_uncovered_characters"]) == bool(
+        returncode and protected_literals
+    )

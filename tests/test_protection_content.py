@@ -323,6 +323,158 @@ def test_record_attribution_preserves_unrelated_reference_and_schedule(text):
     assert report["release_text"] == text
 
 
+@pytest.mark.parametrize(
+    "prefix,value,suffix,kind",
+    [
+        (
+            "O código de autenticação que foi enviado é ",
+            "１２３４５６",
+            "; será revogado em breve.",
+            "secret",
+        ),
+        (
+            "Le titulaire a fourni ",
+            "581604",
+            " pour confirmer sa connexion.",
+            "secret",
+        ),
+        (
+            "The employee gave the social security number ",
+            "000 000 094",
+            "; pending verification.",
+            "government_id",
+        ),
+        (
+            "登记的居民身份证号为",
+            "000000000000000000",
+            "，等待核验。",
+            "government_id",
+        ),
+        (
+            "The access token used for this sandbox is ",
+            "fixture-Mist#72!",
+            ".",
+            "secret",
+        ),
+    ],
+)
+def test_typed_private_values_preserve_the_full_original_span(
+    prefix, value, suffix, kind
+):
+    text = prefix + value + suffix
+    result = inspect_content({"text": text})
+    assert kind in result["counts"]
+    assert result["decision"] == "redact"
+    assert result["findings"][0]["start"] == len(prefix)
+    assert result["findings"][0]["end"] == len(prefix) + len(value)
+    assert value not in result["release_text"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The verification code is required before login. The office opened in 2026.",
+        "Le numéro de lot est 000 000 095; il est imprimé sur la boîte.",
+        "公众展览的作品编号为000000000000000002。",
+        "The display includes fixture-Mist#73! as an inventory reference.",
+    ],
+)
+def test_typed_private_values_require_a_local_attribution(text):
+    assert inspect_content({"text": text})["release_text"] == text
+
+
+def test_multicomponent_residential_address_is_masked_as_a_complete_value():
+    address = "apartment 4, 53 Fiction Crescent, Example Town"
+    text = f"The member moved to {address}. The meeting is unchanged."
+    result = inspect_content({"text": text})
+    assert result["decision"] == "redact"
+    assert all(part not in result["release_text"] for part in address.split(", "))
+    assert "The meeting is unchanged." in result["release_text"]
+
+
+@pytest.mark.parametrize(
+    "prefix,value,suffix",
+    [
+        (
+            "For the practice archive, type ",
+            "paper boats under moonlight",
+            " in the password field.",
+        ),
+        ("I selected ", "lunar moss on paper", " as my passphrase."),
+        ("The passphrase is ", "silver cedar under a blue sky", "."),
+        ("我用", "雾灯·纸桥·16", "作为练习账户的登录口令。"),
+        ("A frase ", "neve no lago", " é a senha de acesso."),
+        (
+            "La clave de acceso sigue siendo ",
+            "nubes de humo, puente 43",
+            ", desde el jueves.",
+        ),
+        (
+            "Noch gilt „",
+            "sieben Wolken aus Papier",
+            "“ als Kennwort für den Testzugang.",
+        ),
+        ("«", "човен над річкою", "» — це пароль, потрібний для входу."),
+        ("أدخل «", "مفتاح الغيمة الزرقاء", "» عند طلب كلمة مرور منصة الاختبار."),
+        ("मैंने ", "नीला चाँद और कागज़ का पत्ता", " को पासवर्ड चुना है।"),
+    ],
+)
+def test_natural_passphrases_are_redacted_without_a_token_shape(prefix, value, suffix):
+    result = inspect_content({"text": prefix + value + suffix})
+    assert result["decision"] == "redact"
+    assert result["counts"] == {"secret": 1}
+    assert result["findings"][0]["start"] == len(prefix)
+    assert result["findings"][0]["end"] == len(prefix) + len(value)
+    assert result["release_text"] == prefix + "[SECRET_1]" + suffix
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The password is documented in the runbook.",
+        "The password is required before login.",
+        "Enter your password at the password prompt.",
+        "The password is the value you received.",
+        "The password is a security requirement.",
+        "A frase neve no lago é o título da canção.",
+        "La contraseña sigue siendo obligatoria para acceder.",
+    ],
+)
+def test_natural_passphrase_context_does_not_mask_descriptions_or_titles(text):
+    assert inspect_content({"text": text})["release_text"] == text
+
+
+@pytest.mark.parametrize(
+    "prefix,address,suffix",
+    [
+        (
+            "Die private Anschrift ist ",
+            "Am Wolkensteg 21, Haus 3, in Nebelwald",
+            ". Das Formular bleibt offen.",
+        ),
+        (
+            "У формулярі вказана домашня адреса: ",
+            "м. Димоліс,\nпровулок Сосновий, 12, кв. 4",
+            ". Наступний розгляд вже завтра.",
+        ),
+        (
+            "Home address: ",
+            "apartment 2, 41 Fiction Crescent, Example Town",
+            "; contact through the usual channel.",
+        ),
+    ],
+)
+def test_explicit_residential_field_keeps_multiple_address_components(
+    prefix, address, suffix
+):
+    result = inspect_content({"text": prefix + address + suffix})
+    assert result["decision"] == "redact"
+    assert result["counts"] == {"personal_field": 1}
+    assert result["findings"][0]["start"] == len(prefix)
+    assert result["findings"][0]["end"] == len(prefix) + len(address)
+    assert result["release_text"] == prefix + "[PERSONAL_FIELD_1]" + suffix
+
+
 def test_natural_member_fields_preserve_boundaries_between_contact_values():
     name = "Example Member Fir"
     email = "member-fixture@example.invalid"

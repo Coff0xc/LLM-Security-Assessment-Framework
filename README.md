@@ -130,19 +130,20 @@ For the optional local multilingual recognition model, follow the [model install
 
 ## Quality and limitations
 
-The latest documented local validation of workbench 1.5.0 includes 538 Python tests, 15 TypeScript tests, 63 API routes and nine interface languages. The local evaluation registry contains 866 approved synthetic cases, nine fixed evaluation datasets and 34 retained evaluation reports.
+The latest documented development validation of workbench 1.5.0 includes 581 Python tests, seven span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The local evaluation registry contains 998 approved synthetic cases, 13 fixed evaluation datasets and 62 retained evaluation reports.
 
-**The latest independent content-protection evaluation does not meet the release requirements.** On 128 previously unseen synthetic cases, mixed rule and model detection measured:
+**The latest independent content-protection evaluation does not meet the release requirements.** On 60 previously unseen synthetic cases across 15 locales, mixed rule and model detection measured:
 
 | Measure | Observed result |
 | --- | ---: |
-| Sensitive-case detection rate (recall) | 64.06% |
-| Flagged cases that were actually sensitive (precision) | 97.62% |
+| Sensitive-case detection rate (recall) | 63.33% |
+| Flagged cases that were actually sensitive (precision) | 95.00% |
 | Evaluation coverage | 100% |
-| Sensitive cases missed | 23 |
-| Annotated sensitive values still present in output | 35 |
+| Sensitive cases missed | 11 |
+| Annotated sensitive values still present in output | 16 |
+| Annotated source characters uncovered in released cases | 417 |
 
-Coverage measures whether each case was evaluated. The sensitive-case detection rate is reported separately. The benchmark measures performance on synthetic data only. FORGEDAN performs checks on data and evidence explicitly supplied to it, and the surrounding application remains responsible for authorization and enforcement. Unsupported or incomplete checks can require review before release.
+Coverage measures whether each case was evaluated. On this same corpus, hybrid precision improved from 90.48% to 95.00%, while recall and remaining annotated character exposure were unchanged. Credential recognition and identity attribution still require substantial improvement. The benchmark uses synthetic data. FORGEDAN performs checks on data and evidence explicitly supplied to it, and the surrounding application remains responsible for authorization and enforcement. Unsupported or incomplete checks can require review before release.
 
 Read the [measured quality results](docs/protection-quality.md), [evaluation and feedback procedure](docs/protection-flywheel.md) and [verification report](docs/protection-release-check.md) for the observed failures, test conditions, and reproducibility instructions.
 

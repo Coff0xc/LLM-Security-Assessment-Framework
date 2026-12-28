@@ -203,6 +203,11 @@ def main():
     parser.add_argument("corpus", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument(
+        "--require-complete-release",
+        action="store_true",
+        help="Fail if any annotated source character remains uncovered in released cases.",
+    )
+    parser.add_argument(
         "--implementation-root", type=Path, default=Path(__file__).resolve().parents[2]
     )
     args = parser.parse_args()
@@ -226,6 +231,12 @@ def main():
             print(output, end="")
     except (OSError, ValueError, TypeError, KeyError, RuntimeError):
         parser.exit(1, "Span coverage evaluation could not complete.\n")
+    if args.require_complete_release:
+        counts = report["overall"]["all"]
+        if not counts["annotation_occurrences"]:
+            parser.exit(1, "Complete release gate requires annotated occurrences.\n")
+        if counts["released_uncovered_characters"]:
+            parser.exit(1, "Complete release gate failed.\n")
 
 
 if __name__ == "__main__":

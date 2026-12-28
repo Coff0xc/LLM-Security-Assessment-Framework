@@ -108,3 +108,51 @@ For a new hybrid policy, provision the model locally and use the exact report co
 forgedan-protect quality hybrid-corpus.json --min-recall 0.9 --min-precision 0.95 --min-coverage 0.95 --max-literal-leaks 0 --out hybrid-report.json
 forgedan-protect quality-verify hybrid-corpus.json hybrid-report.json
 ```
+
+### Complete annotated spans
+
+Once a holdout is disclosed for implementation work, retain its source bytes and actual prior report as a regression benchmark. [Regression v6](../examples/protection/quality-regression-v6.json) preserves the second 1.5 independent corpus and its final rule-only report. The original 1.5 implementation independently reproduced that report before it was added to CI.
+
+The CI regression workflow also runs the annotation span diagnostic with an additional strict release criterion. A released case must have zero uncovered annotated source characters. A corpus without annotated occurrences fails this check. The diagnostic writes its report even on a failed gate, so the existing quality report, paired comparison and character-level evidence remain available together.
+
+```sh
+python research/protection/span_coverage.py examples/protection/quality-regression-v6.json --require-complete-release --out span-regression-v6.json
+```
+
+The span gate uses original source-character coverage and does not infer semantic disclosure or establish accuracy on unannotated text. The schema and evaluator of the original case-level report remain compatible with retained historical results.
+
+### 完整跨度检查
+
+第二个 1.5 独立留出集现已公开用于回归。v6 数据集与规则模式的原始基线报告保留原始字节，加入 CI 前已使用归档的 1.5 实现复验匹配。新增跨度门禁要求返回放行文本的样本中，未覆盖的标注敏感字符为零，无标注样本集则不能通过该门禁。失败时仍保留跨度报告、案例级评测报告和配对比较。该指标以合成样本的标注字符为依据，语义泄漏及未标注内容仍需独立评估。
+
+## Workbench 1.5 development, round six
+
+The candidate expanded contextual identity and authentication-code recognition, multilingual personal attribution, and the handling of complete sensitive spans. The pinned semantic backend and original case-level quality evaluator stayed the same. The 128-case disclosed regression v6 rose from 64.06% to 100% hybrid strict recall, with 98.46% precision and zero exact annotated-literal disclosures. The span diagnostic still found one partial annotation with seven uncovered released characters (83/84 fully covered). Rules-only recall rose from 46.88% to 98.44%, with ten remaining literal disclosures. Earlier v2–v4 rules gates passed, and v5 retained three rules-only disclosures and zero hybrid disclosures.
+
+A new authoring agent independently sealed 72 fictional cases in 12 locales (36 sensitive, 36 clean, 57 annotations). The detector author had no access to the new fixtures before the candidate freeze. The labels have no external human review. On this new corpus, the sixth-round candidate made only limited generalization improvements.
+
+| Mode | 1.5 baseline recall / precision / leaks | Round six recall / precision / leaks | Uncovered released annotation characters (baseline → candidate) |
+|---|---:|---:|---:|
+| Rules | 52.78% / 100% / 31 | 52.78% / 100% / 30 | 599 → 570 |
+| Hybrid | 66.67% / 92.31% / 20 | 66.67% / 88.89% / 18 | 471 → 455 |
+
+The hybrid candidate detected 24 of 36 sensitive cases, missed 12 and flagged three clean cases, including one new clean false positive relative to its same-policy baseline. Of 57 annotated occurrences, it fully covered 35, partially covered four and left 18 absent. Personal-field recall was 19/22 and credential recall was 1/12. The paired hybrid release and complete-span gates both failed. The 72-case corpus was therefore disclosed for subsequent implementation work and preserved as [regression v7](../examples/protection/quality-regression-v7.json) with its original sixth-round rules report. These improvements on exposed data do not establish accuracy on another independent cohort.
+
+第六轮在公开的 128 项 v6 回归集上获得混合召回率 100%、精确率 98.46% 和零完整标注值泄漏。跨度检查仍发现 1 项部分覆盖（83/84 项完整覆盖），有 7 个标注字符未覆盖。但全新的独立合成集仅有 66.67% 混合召回率，精确率从同一数据集基线的 92.31% 降至 88.89%，仍有 18 项字面值泄漏及 455 个未覆盖的放行字符。凭据类仅识别 1/12 项，新增 1 项正常样本误报。保留所有失败结果，门禁继续失败。该独立集现转为 v7 回归集。
+
+## Workbench 1.5 development, round seven
+
+The seventh-round candidate addressed the disclosed regression by recognizing nearby natural-language credential assignments and private-address relationships, and by requiring stronger personal context or identifying details for ambiguous model street-address candidates. The model and backend pins remained unchanged. On regression v7 the hybrid detector correctly classified all 72 cases, up from 55/72 exact-category matches, and reduced exact literal disclosures from 18 to zero. The character diagnostic still found four partial annotations and 37 uncovered released characters. Rules-only recall increased to 88.89%, with 12 literal disclosures. The 12 credential cases in v7 had their annotated credentials detected. Earlier v2–v6 paired results were maintained. The rule-only v5–v7 paired and span gates and the v6–v7 hybrid span checks still fail.
+
+The candidate was frozen before evaluating a second newly sealed cohort of 60 fictional cases across 15 locales, with 30 sensitive and 30 clean cases and 47 literal annotations. The independent author had no access to the candidate or sixth-round case outcomes and did not run either detector. The labels have no external human review. Results below use the same pinned policy for each baseline and candidate pair.
+
+| Mode | Round six baseline recall / precision / leaks | Round seven recall / precision / leaks | Uncovered released annotation characters (baseline → candidate) |
+|---|---:|---:|---:|
+| Rules | 46.67% / 100% / 28 | 46.67% / 100% / 28 | 549 → 549 |
+| Hybrid | 63.33% / 90.48% / 16 | 63.33% / 95.00% / 16 | 417 → 417 |
+
+The hybrid candidate had 19 true positives, 11 false negatives and one clean false positive. Total clean false positives fell from two to one, while the new false positive on a different case violates the paired no-new-false-positive requirement. The case-level recall threshold and the exact-literal and complete-span gates also failed. Of 47 annotations, 27 were fully covered, four partially covered and 16 absent. Hybrid credential recall was 0/10, government identity recall 3/6, personal-field recall 13/15 and email, telephone and payment-card recall 5/5, 4/4 and 2/2, respectively. Both independent rounds show that stronger regression scores and extra contextual rules have not yet delivered adequate generalization to new credential formulations.
+
+All previous and new reports remain retained. Round seven evidence is in `dist/flywheel/round7-dev/`, including `candidate-freeze.json`, `cycle-summary.json`, `regressions-summary.json`, `independent-holdout-seal.json` and the registry backup. The independent corpus is sealed under SHA-256 `d4192f92f9f58bef70036b7e834df156974e10b0c6234055e121ef7c41f58409` and remains separate from the published regressions.
+
+第七轮对第六轮已曝光的 v7 回归集完善了自然语言凭据赋值、私人住址检测和公共地点误报判定。混合召回、精确率均达 100%，字面值泄漏为零；完整跨度检查仍发现 4 项部分覆盖、37 个未覆盖的放行字符。规则召回率为 88.89%，仍有 12 项字面值泄漏。既有 v2–v6 回归水平保持不变。随后在 15 种语言、60 项全新独立合成样本上，混合召回率为 63.33%、精确率为 95.00%，较同一数据基线减少一个总体误报，但另有一个新增误报。仍有 11 个敏感案例漏判、16 项字面值泄漏、417 个未覆盖的标注字符；凭据类 0/10、政府身份信息 3/6、个人信息 13/15。配对和完整跨度门禁均未通过，需进一步评估不同语义模型及新的上下文识别方法。

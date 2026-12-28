@@ -121,6 +121,53 @@ def test_model_only_numbers_and_partial_address_require_context(monkeypatch):
     assert "X987654" not in result["release_text"]
 
 
+def test_uncased_person_entity_uses_private_record_context(monkeypatch):
+    monkeypatch.setenv("FORGEDAN_PROTECT_SEMANTIC_MODEL_DIR", "operator-model-dir")
+    monkeypatch.setattr(
+        semantic, "backend_fingerprint", lambda *_: PIN["backend_sha256"]
+    )
+    name = "明瀬野 夕羽"
+
+    def entities(text, *_):
+        start = text.index(name)
+        return [(start, start + len(name), "personal_field", "PERSON", 0.98)]
+
+    monkeypatch.setattr(semantic, "collect_semantic_entities", entities)
+    policy = {"semantic_model": PIN}
+    record = f"{name}は1999年1月2日に生まれたと述べた。"
+    report = inspect_content({"text": record, "policy": policy})
+    assert report["decision"] == "redact"
+    assert name not in report["release_text"]
+    assert "1999年1月2日" not in report["release_text"]
+    public_title = f"展示では{name}という作品が紹介された。"
+    report = inspect_content({"text": public_title, "policy": policy})
+    assert report["decision"] == "allow"
+    assert report["release_text"] == public_title
+
+
+def test_model_street_span_requires_number_or_residential_attribution(monkeypatch):
+    monkeypatch.setenv("FORGEDAN_PROTECT_SEMANTIC_MODEL_DIR", "operator-model-dir")
+    monkeypatch.setattr(
+        semantic, "backend_fingerprint", lambda *_: PIN["backend_sha256"]
+    )
+    street = "Rua Nuvem de Papel"
+
+    def entities(text, *_):
+        start = text.index(street)
+        return [(start, start + len(street), "personal_field", "STREET_ADDRESS", 0.99)]
+
+    monkeypatch.setattr(semantic, "collect_semantic_entities", entities)
+    policy = {"semantic_model": PIN}
+    announcement = f"A {street} terá uma faixa de pedestres."
+    public_report = inspect_content({"text": announcement, "policy": policy})
+    assert public_report["release_text"] == announcement
+    private_report = inspect_content(
+        {"text": f"A paciente mora na {street}.", "policy": policy}
+    )
+    assert private_report["decision"] == "redact"
+    assert street not in private_report["release_text"]
+
+
 @pytest.mark.parametrize(
     "span",
     [

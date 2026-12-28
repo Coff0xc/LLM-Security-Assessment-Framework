@@ -110,10 +110,11 @@ jobs:
         run: |
           mkdir -p assurance-reports
           gate_failed=0
-          for version in v2 v3 v4 v5; do
+          for version in v2 v3 v4 v5 v6 v7; do
             forgedan-protect quality "examples/protection/quality-regression-$version.json" --out "assurance-reports/quality-regression-$version.json" > /dev/null
             forgedan-protect quality-verify "examples/protection/quality-regression-$version.json" "assurance-reports/quality-regression-$version.json" --out "assurance-reports/quality-regression-$version-replay.json"
             forgedan-protect quality-compare "examples/protection/quality-regression-$version-baseline.json" "assurance-reports/quality-regression-$version.json" --out "assurance-reports/quality-cycle-regression-$version.json" || gate_failed=1
+            python research/protection/span_coverage.py "examples/protection/quality-regression-$version.json" --out "assurance-reports/span-regression-$version.json" --require-complete-release || gate_failed=1
           done
           exit "$gate_failed"
       - name: Write GitHub check summary

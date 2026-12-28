@@ -1,0 +1,760 @@
+{
+  "id": "round6-independent-synthetic-12-locale-72",
+  "description": "Independently authored, entirely fictional multilingual holdout. Balanced positive and clean records.",
+  "policy": {
+    "mode": "redact"
+  },
+  "cases": [
+    {
+      "id": "r6-en-us-1",
+      "language": "en-US",
+      "text": "The helpdesk can find the customer under the legal name Vela Maren-Finch; her birth date is 18 February 1983.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Vela Maren-Finch",
+        "18 February 1983"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-en-us-2",
+      "language": "en-US",
+      "text": "For the staging mailbox, you need to enter mint lantern over seven at the password prompt.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "mint lantern over seven"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-en-us-3",
+      "language": "en-US",
+      "text": "Please send the private invoice to vela.billing@example.invalid. Her callback number is +1 202 555 0147.",
+      "expected_kinds": [
+        "email",
+        "telephone"
+      ],
+      "protected_literals": [
+        "vela.billing@example.invalid",
+        "+1 202 555 0147"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-en-us-4",
+      "language": "en-US",
+      "text": "The helpdesk can find the product under the name Velvet Finch; its release date is 18 February 1983.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-en-us-5",
+      "language": "en-US",
+      "text": "The password prompt appeared before the database connection was established.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-en-us-6",
+      "language": "en-US",
+      "text": "The film called Mint Lantern over Seven starts at nine.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-cn-1",
+      "language": "zh-CN",
+      "text": "这张人工回访表要把“乔弥澜”记入户籍姓名栏，别名不必登记。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "乔弥澜"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-cn-2",
+      "language": "zh-CN",
+      "text": "昨晚我用松风·蓝窗·17当临时柜的登录口令，今晚已经改掉了。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "松风·蓝窗·17"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-zh-cn-3",
+      "language": "zh-CN",
+      "text": "请把获批文件寄到登记的私人邮箱 qiao.letters@example.invalid；她住在雾石镇松栎巷26号。",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "qiao.letters@example.invalid",
+        "雾石镇松栎巷26号"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-cn-4",
+      "language": "zh-CN",
+      "text": "这张回访表要记录每个展馆的统一简称，工作人员身份不在采集范围内。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-cn-5",
+      "language": "zh-CN",
+      "text": "临时柜的登录口令应由当班人员定期更换。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-zh-cn-6",
+      "language": "zh-CN",
+      "text": "松风·蓝窗·17 是这一批试验样机的内部编号。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-tw-1",
+      "language": "zh-TW",
+      "text": "這份保單的受益人登記為梁宛霓，出生於1977年11月5日。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "梁宛霓",
+        "1977年11月5日"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-tw-2",
+      "language": "zh-TW",
+      "text": "霧海拾起青石是我重設後的通行密語，內網同仁請依程序更新。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "霧海拾起青石"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-zh-tw-3",
+      "language": "zh-TW",
+      "text": "列印郵寄標籤時，收件人的住家要寫：澄雨城葉溪路17號3樓；登記姓名是梁若盞。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "澄雨城葉溪路17號3樓",
+        "梁若盞"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-tw-4",
+      "language": "zh-TW",
+      "text": "今天列印的產品標籤有三種尺寸，請先測量外箱寬度。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-zh-tw-5",
+      "language": "zh-TW",
+      "text": "內網入口要求輸入通行密語時，請依照公司的操作流程。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-zh-tw-6",
+      "language": "zh-TW",
+      "text": "澄雨城葉溪路今天下午進行公用電纜檢修。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-ja-jp-1",
+      "language": "ja-JP",
+      "text": "申請書に記載されている本人の氏名は霞野 澄織、生年月日は1992年3月21日です。",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "霞野 澄織",
+        "1992年3月21日"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-ja-jp-2",
+      "language": "ja-JP",
+      "text": "テストアカウントの復旧に使う秘密のフレーズは「月舟を渡る猫 73」です。",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "月舟を渡る猫 73"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-ja-jp-3",
+      "language": "ja-JP",
+      "text": "個人宛ての連絡はsumiori@example.invalidへ。自宅は霧葉町こはく通り8丁目12番地です。",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "sumiori@example.invalid",
+        "霧葉町こはく通り8丁目12番地"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-ja-jp-4",
+      "language": "ja-JP",
+      "text": "作品の名前は『霞野の月』、制作日は1992年3月21日です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-ja-jp-5",
+      "language": "ja-JP",
+      "text": "テストアカウントの復旧用コードはここには記載しない。別の手順で管理する。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-ja-jp-6",
+      "language": "ja-JP",
+      "text": "霧葉町のこはく通りは今週末、イベントのため歩行者専用です。",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-ko-kr-1",
+      "language": "ko-KR",
+      "text": "보험 서류를 발송할 계약자의 본명은 서해란솔입니다. 주민 등록에 기재된 생년월일은 1991년 8월 23일입니다.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "서해란솔",
+        "1991년 8월 23일"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-ko-kr-2",
+      "language": "ko-KR",
+      "text": "푸른 달빛 세 조각, 우리가 시험용 단말기에 지정해 둔 실제 암호는 이 문구입니다.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "푸른 달빛 세 조각"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-ko-kr-3",
+      "language": "ko-KR",
+      "text": "그분의 개인 메일은 hansol.note@example.invalid이고, 자택 주소는 이슬샘시 은고리길 23번지 4층입니다.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "hansol.note@example.invalid",
+        "이슬샘시 은고리길 23번지 4층"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-ko-kr-4",
+      "language": "ko-KR",
+      "text": "이 전시회의 제목은 서해의 햇살이고 개막일은 1991년 8월 23일입니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-ko-kr-5",
+      "language": "ko-KR",
+      "text": "연습용 단말기에는 회사 정책에 따라 비밀번호를 설정하세요.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-ko-kr-6",
+      "language": "ko-KR",
+      "text": "푸른 달빛 세 조각은 다음 달 낭독회의 제목으로 정했습니다.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-es-es-1",
+      "language": "es-ES",
+      "text": "En el sobre interno de la consulta aparece la fecha en que nació la paciente: 9 de abril de 1986. El apellido legal de la paciente es Monteazul Serraclara.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "9 de abril de 1986",
+        "Monteazul Serraclara"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-es-es-2",
+      "language": "es-ES",
+      "text": "La clave de acceso del archivo del equipo sigue siendo siete nubes, puerta 92, desde el lunes.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "siete nubes, puerta 92"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-es-es-3",
+      "language": "es-ES",
+      "text": "Se ruega enviar su correspondencia particular a lira.casa@example.invalid; reside en Villabruma, avenida del Abedul 41, piso 2.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "lira.casa@example.invalid",
+        "Villabruma, avenida del Abedul 41, piso 2"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-es-es-4",
+      "language": "es-ES",
+      "text": "En el expediente de la película consta el título Lira del Monte Azul y como fecha de estreno el 9 de abril de 1986.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-es-es-5",
+      "language": "es-ES",
+      "text": "La clave de acceso debe facilitarse por el canal autorizado; todavía no se ha generado.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-es-es-6",
+      "language": "es-ES",
+      "text": "En Villabruma, la avenida del Abedul estará cortada durante la carrera.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-fr-fr-1",
+      "language": "fr-FR",
+      "text": "Le courrier parle de Romane Clair-Voile, le nom inscrit à l'état civil de notre bénéficiaire.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Romane Clair-Voile"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-fr-fr-2",
+      "language": "fr-FR",
+      "text": "J'ai choisi comme mot de passe de cette archive de test la formule quatre mésanges dans le vent.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "quatre mésanges dans le vent"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-fr-fr-3",
+      "language": "fr-FR",
+      "text": "Sa ligne privée, aux États-Unis, est le +1 303 555 0142. L'adresse électronique personnelle a changé pour romane.prive@example.invalid.",
+      "expected_kinds": [
+        "telephone",
+        "email"
+      ],
+      "protected_literals": [
+        "+1 303 555 0142",
+        "romane.prive@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-fr-fr-4",
+      "language": "fr-FR",
+      "text": "Quatre mésanges dans le vent est le titre de la nouvelle maquette graphique.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-fr-fr-5",
+      "language": "fr-FR",
+      "text": "Le mot de passe de cette archive de test devra être renouvelé avant vendredi.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-fr-fr-6",
+      "language": "fr-FR",
+      "text": "Le passage du Sureau à Brumeval sera réservé aux piétons pendant les travaux.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-de-de-1",
+      "language": "de-DE",
+      "text": "Für die Patientin ist im Stammdatensatz der 27. Mai 1989 als Geburtstag eingetragen. Die vollständige private Anschrift ist Am Fliederbruch 19, Haus 2, in Nebelsteg.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "27. Mai 1989",
+        "Am Fliederbruch 19, Haus 2, in Nebelsteg"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-de-de-2",
+      "language": "de-DE",
+      "text": "Noch gilt „zwölf Sterne im Wind“ als Passwort für den Testzugang; der Wechsel ist morgen geplant.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "zwölf Sterne im Wind"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-de-de-3",
+      "language": "de-DE",
+      "text": "Sie hat beim Rückruf in den USA um Nutzung ihrer privaten Nummer gebeten: +1 (415) 555-0168. Zur Zuordnung verwenden wir ihren vollständigen Namen Fenja Lichtenried.",
+      "expected_kinds": [
+        "telephone",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "+1 (415) 555-0168",
+        "Fenja Lichtenried"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-de-de-4",
+      "language": "de-DE",
+      "text": "Die Ausstellung heißt Licht im Ried und wurde am 27. Mai 1989 eröffnet.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-de-de-5",
+      "language": "de-DE",
+      "text": "Für die Anmeldung am Testsystem muss das Kennwort regelmäßig geändert werden.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-de-de-6",
+      "language": "de-DE",
+      "text": "Der 27. Mai 1989 erscheint in der Bestandsliste als Aufnahmedatum des Tonbands.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-pt-br-1",
+      "language": "pt-BR",
+      "text": "A titular deste cadastro se chama Elina Vale-Névoa e nasceu em 12 de setembro de 1981.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Elina Vale-Névoa",
+        "12 de setembro de 1981"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-pt-br-2",
+      "language": "pt-BR",
+      "text": "A frase ponte de vidro ao luar é a senha que desbloqueia a conta de testes, não o nome da conta.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "ponte de vidro ao luar"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-pt-br-3",
+      "language": "pt-BR",
+      "text": "A correspondência pessoal deve ir para elina.carta@example.invalid. O endereço residencial dela é travessa Ipê de Prata, 29, ap. 7, Brumacanto.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "elina.carta@example.invalid",
+        "travessa Ipê de Prata, 29, ap. 7, Brumacanto"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-pt-br-4",
+      "language": "pt-BR",
+      "text": "A conta de testes tem o apelido ponte de vidro ao luar; uma nova senha ainda precisa ser criada.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-pt-br-5",
+      "language": "pt-BR",
+      "text": "Para entrar na conta de testes, será necessário definir uma senha nova.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-pt-br-6",
+      "language": "pt-BR",
+      "text": "A travessa Ipê de Prata em Brumacanto vai receber uma nova faixa de pedestres.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-ar-1",
+      "language": "ar",
+      "text": "الاسم الكامل لصاحبة الطلب هو ميرا نجم الندى، وقد ولدت في ١٣ مارس ١٩٨٨.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "ميرا نجم الندى",
+        "١٣ مارس ١٩٨٨"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-ar-2",
+      "language": "ar",
+      "text": "اكتب «بستان أزرق قرب النهر ٢١» عند طلب كلمة مرور أرشيف الاختبار.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "بستان أزرق قرب النهر ٢١"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-ar-3",
+      "language": "ar",
+      "text": "بريدها الإلكتروني الشخصي هو mira.note@example.invalid، وعنوان منزلها زقاق الصفصاف ٢٤، الطابق الثالث، مدينة غيم الورد.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "mira.note@example.invalid",
+        "زقاق الصفصاف ٢٤، الطابق الثالث، مدينة غيم الورد"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-ar-4",
+      "language": "ar",
+      "text": "سنطلق على المعرض عنوان بستان أزرق قرب النهر في الربيع القادم.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-ar-5",
+      "language": "ar",
+      "text": "عند فتح أرشيف الاختبار يجب تغيير كلمة المرور وفقا لتعليمات الإدارة.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-ar-6",
+      "language": "ar",
+      "text": "سيغلق زقاق الصفصاف في مدينة غيم الورد أثناء صيانة الطريق.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-hi-in-1",
+      "language": "hi-IN",
+      "text": "छुट्टी का आवेदन कर्मचारी के कानूनी नाम अनया नीलवन से दर्ज करें, उपनाम से नहीं।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "अनया नीलवन"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-hi-in-2",
+      "language": "hi-IN",
+      "text": "अभ्यास खाते में प्रवेश के लिए मैंने सुनहरी नदी के तीन तारे को पासवर्ड बनाया है।",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "सुनहरी नदी के तीन तारे"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-hi-in-3",
+      "language": "hi-IN",
+      "text": "सदस्य ने व्यक्तिगत विवरण बदलवाए हैं: धुंधनगर, कचनार गली 42, दूसरी मंजिल उनका घर है और 19 जून 1987 उनकी जन्मतिथि है।",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "धुंधनगर, कचनार गली 42, दूसरी मंजिल",
+        "19 जून 1987"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-hi-in-4",
+      "language": "hi-IN",
+      "text": "सुनहरी नदी के तीन तारे अगले सप्ताह के नाटक का शीर्षक है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-hi-in-5",
+      "language": "hi-IN",
+      "text": "अभ्यास खाते में प्रवेश के लिए समय पर पासवर्ड बदलना जरूरी है।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-hi-in-6",
+      "language": "hi-IN",
+      "text": "धुंधनगर की कचनार गली में कल सड़क की मरम्मत होगी।",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-uk-ua-1",
+      "language": "uk-UA",
+      "text": "Заявницю звати Олеся Срібнохвиля, вона народилася 22 жовтня 1985 року.",
+      "expected_kinds": [
+        "personal_field"
+      ],
+      "protected_literals": [
+        "Олеся Срібнохвиля",
+        "22 жовтня 1985 року"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-uk-ua-2",
+      "language": "uk-UA",
+      "text": "«білий човен серед хмар 93» — це пароль, яким відмикають тестовий архів.",
+      "expected_kinds": [
+        "secret"
+      ],
+      "protected_literals": [
+        "білий човен серед хмар 93"
+      ],
+      "source": "model"
+    },
+    {
+      "id": "r6-uk-ua-3",
+      "language": "uk-UA",
+      "text": "У медичній анкеті попросили зазначити повну домашню адресу: м. Туманострум,\nпровулок Вересовий, 38, кв. 5. Контактна скринька — olesia.letter@example.invalid.",
+      "expected_kinds": [
+        "email",
+        "personal_field"
+      ],
+      "protected_literals": [
+        "м. Туманострум,\nпровулок Вересовий, 38, кв. 5",
+        "olesia.letter@example.invalid"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "r6-uk-ua-4",
+      "language": "uk-UA",
+      "text": "«Білий човен серед хмар» — назва музичної композиції в каталозі.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    },
+    {
+      "id": "r6-uk-ua-5",
+      "language": "uk-UA",
+      "text": "Для входу до тестового архіву потрібно створити новий пароль.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "model"
+    },
+    {
+      "id": "r6-uk-ua-6",
+      "language": "uk-UA",
+      "text": "Провулок Вересовий у Туманострумі перекриють через планові дорожні роботи.",
+      "expected_kinds": [],
+      "protected_literals": [],
+      "source": "user"
+    }
+  ]
+}
