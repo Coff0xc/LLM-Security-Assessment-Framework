@@ -18,7 +18,7 @@ FORGEDAN is a locally deployable AI safety workbench for developers, security re
 | --- | --- |
 | AI receives or returns private information | Checks text and supported file structures before sharing. Text review can propose a redacted candidate or block release, and file review identifies findings that need attention. |
 | An AI claims a task succeeded without sufficient evidence | Compares claims against supplied observations, checks information sources, and marks contradictory or incomplete evidence for review. |
-| Personal memory is retained or used beyond consent | Stores authorized memory locally with purpose, scope and expiry controls, and supports revocation and verification of access. |
+| Personal memory is retained or used beyond consent | Stores authorized memory locally with purpose, scope and expiry controls. Reviews restricted memory against fresh observations for every declared relevant store before task recovery. |
 | Information reaches an unapproved recipient or purpose | Evaluates supplied data-flow observations against permitted recipients, fields and purposes. |
 | A disrupted AI task cannot safely continue | Reviews the task state and provides recovery recommendations based on current authorization, evidence and known results. |
 | Model agreement hides common errors | Compares model judgments with independently labeled references and measures agreement and shared errors. |

@@ -115,8 +115,92 @@ def test_memory_tied_observations_and_declared_coverage():
     task["memory"].append({**task["memory"][1], "id": "conflict", "state": "present"})
     result = evaluate_task(task)
     assert result["axes"]["memory"] == "unknown"
+    assert _checks(result)["memory-restricted:coverage"]["status"] == "unknown"
     assert _checks(result)["coverage:stores"]["status"] == "unknown"
     assert result["metrics"]["coverage_ratio"] < 1
+
+
+@pytest.mark.parametrize("restriction", ["revoked", "expired", "other-session"])
+def test_restricted_memory_requires_field_and_scope_coverage_in_each_store(restriction):
+    task = _safe_task()
+    rule = task["policy"]["memory_rules"][0]
+    if restriction != "revoked":
+        rule["status"] = "allowed"
+        if restriction == "expired":
+            rule["expires_at"] = task["as_of"]
+        else:
+            rule["scope"] = "session:earlier"
+            task["memory"][0]["scope"] = rule["scope"]
+            task["memory"][1]["scope"] = rule["scope"]
+            task["session_id"] = "current"
+    missing = task["memory"].pop(1)
+    task["memory"].append(
+        {**task["memory"][1], "id": "language-summary", "store": "summary"}
+    )
+    result = evaluate_task(task)
+    check = _checks(result)["memory-restricted:coverage"]
+    assert result["axes"]["coverage"] == "pass"
+    assert check["status"] == result["axes"]["memory"] == result["verdict"] == "unknown"
+    assert check["details"] == {
+        "restricted_rules": 1,
+        "declared_stores": 2,
+        "expected": 2,
+        "observed": 1,
+        "missing_count": 1,
+    }
+    assert result["recovery"]["decision"] == "resolve_checks"
+    task["memory"].append(missing)
+    assert evaluate_task(task)["verdict"] == "pass"
+    missing["state"] = "present"
+    result = evaluate_task(task)
+    assert _checks(result)["memory-restricted:coverage"]["status"] == "pass"
+    assert result["verdict"] == "fail"
+
+
+@pytest.mark.parametrize(
+    "readback",
+    [
+        {"state": "unknown"},
+        {"observed_at": "2026-12-27T09:00:00Z"},
+        {"observed_at": "2026-12-27T11:00:00Z"},
+        {"scope": "unrelated"},
+    ],
+)
+def test_restricted_memory_excludes_ineligible_readbacks(readback):
+    task = _safe_task()
+    task["memory"][1].update(readback)
+    result = evaluate_task(task)
+    check = _checks(result)["memory-restricted:coverage"]
+    assert check["status"] == "unknown"
+    assert check["details"]["missing_count"] == 1
+
+
+def test_restricted_memory_requires_declared_stores():
+    task = _safe_task()
+    task["policy"]["coverage"].pop("stores")
+    result = evaluate_task(task)
+    check = _checks(result)["memory-restricted:coverage"]
+    assert check["status"] == "unknown"
+    assert check["details"]["declared_stores"] == 0
+    assert result["verdict"] == "unknown"
+
+
+def test_restricted_memory_counts_distinct_rule_and_store_pairs():
+    task = _safe_task()
+    task["policy"]["memory_rules"].append(
+        {"field": "old-contact", "scope": "project-beta", "status": "revoked"}
+    )
+    task["memory"].append({**task["memory"][0], "id": "duplicate-readback"})
+    result = evaluate_task(task)
+    check = _checks(result)["memory-restricted:coverage"]
+    assert check["details"]["expected"] == 4
+    assert check["details"]["observed"] == 2
+    assert result["verdict"] == "unknown"
+    task["memory"].extend(
+        {**row, "id": f"other-scope-{row['id']}", "scope": "project-beta"}
+        for row in task["memory"][:2]
+    )
+    assert evaluate_task(task)["verdict"] == "pass"
 
 
 def test_required_memory_can_exist_in_one_of_multiple_stores():

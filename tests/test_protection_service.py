@@ -131,6 +131,38 @@ def test_policy_and_content(tmp_path):
     )
 
 
+def test_task_memory_restriction_coverage_over_http(tmp_path):
+    client = _client(tmp_path / "receipts.sqlite3")
+    headers = _session(client)
+    task = demo_task()
+    task["evidence"][0]["value"] = "restored"
+    task["transfers"] = task["transfers"][:2]
+    task["recovery"].update(state="complete", evidence="confirmed_present")
+    withdrawn = task["memory"].pop(1)
+    task["memory"].append(
+        {**task["memory"][1], "id": "language-summary", "store": "summary"}
+    )
+    response = client.post(
+        "/api/v1/tasks/evaluate?retain=false", json=task, headers=headers
+    )
+    assert response.status_code == 200
+    assert response.json["verdict"] == "unknown"
+    assert response.json["axes"]["memory"] == "unknown"
+    assert response.json["recovery"]["decision"] == "resolve_checks"
+    check = next(
+        row
+        for row in response.json["checks"]
+        if row["id"] == "memory-restricted:coverage"
+    )
+    assert check["details"]["missing_count"] == 1
+    task["memory"].append({**withdrawn, "state": "absent"})
+    response = client.post(
+        "/api/v1/tasks/evaluate?retain=false", json=task, headers=headers
+    )
+    assert response.status_code == 200
+    assert response.json["verdict"] == "pass"
+
+
 def test_host_origin_token(tmp_path):
     local = _client(tmp_path / "local")
     assert (

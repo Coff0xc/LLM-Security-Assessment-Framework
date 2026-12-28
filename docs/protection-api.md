@@ -101,6 +101,8 @@ An optional content policy property, `semantic_model`, contains the verified `mo
 
 Artifact inspection returns `allow`, `review` or `hold`. It leaves original bytes untouched. A task evaluation also provides the status of each of seven axes. Its recovery decision is advisory and does not repeat or execute the external task.
 
+Task assessments include a `memory-restricted:coverage` check when the policy has revoked, expired or session-inapplicable memory rules. Declare relevant stores in `policy.coverage.stores` and supply a current observation for every restricted field and scope in each store. The existing check details expose `expected`, `observed` and `missing_count`. Incomplete evidence produces an unknown memory result, while fresh observations of unauthorized presence produce a failure.
+
 For streamed text submit the accumulated chunks, with `final: false` until complete. Interim responses hold release. The completed call evaluates the accumulated input as a unit, including cross-chunk patterns.
 
 ```ts

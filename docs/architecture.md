@@ -192,6 +192,8 @@ flowchart TD
 
 Task evidence can also describe customer-managed memory stores and their observed state. That observer receives the application's evidence. It has no authority over a third-party provider's internal storage. Revocation inside the local vault is enforced by its own read interface.
 
+For revoked, expired or session-inapplicable memory rules, the task assessment requires fresh, conclusive observations of each restricted field and scope in every declared relevant memory store. Missing or inconclusive observations leave the memory axis unknown and require resolution before a recovery can proceed. Unauthorized presence remains a failure. The assessment is limited to declared stores and supplied observations.
+
 ## 5. Feedback, independent evaluation and release
 
 The quality process lets a team retain authorized, labeled cases, review their labels, freeze a dataset and compare implementations under controlled conditions. A development record may guide improvement. Newly authored holdouts support independent evaluation until they are exposed.

@@ -436,6 +436,7 @@ def _memory_checks(payload, as_of, rules, conflicts):
     # Evaluate the latest observed state for a field, scope and store.
     observations, conflicted = _current_memory(payload["memory"], as_of)
     current = {}
+    known = set()
     for row in observations:
         key = (row["field"], row["scope"])
         store_key = (*key, row["store"])
@@ -480,6 +481,41 @@ def _memory_checks(payload, as_of, rules, conflicts):
         )
         current.setdefault(key, []).append(
             row["state"] if status == "pass" else "unknown"
+        )
+        if status != "unknown":
+            known.add(store_key)
+    # An unrelated read from a store does not establish the state of a restricted
+    # field. Require coverage of each inactive rule across the declared stores.
+    restricted = {key for key, (allowed, _) in rules.items() if not allowed} - conflicts
+    if restricted:
+        stores = set(policy.get("coverage", {}).get("stores", []))
+        expected = len(restricted) * len(stores)
+        observed = sum(
+            (field, scope) in restricted and store in stores
+            for field, scope, store in known
+        )
+        complete = bool(stores) and observed == expected
+        checks.append(
+            _check(
+                "memory-restricted:coverage",
+                "memory",
+                "pass" if complete else "unknown",
+                (
+                    "Restricted memory observations cover all declared stores."
+                    if complete
+                    else "Restricted memory coverage is incomplete or undeclared."
+                ),
+                (
+                    ""
+                    if complete
+                    else "Declare relevant memory stores and obtain fresh observations of each restricted field and scope."
+                ),
+                restricted_rules=len(restricted),
+                declared_stores=len(stores),
+                expected=expected,
+                observed=observed,
+                missing_count=expected - observed,
+            )
         )
     # Authorized required facts need a positive observation, even with an empty inventory.
     for key, (_, required) in rules.items():
