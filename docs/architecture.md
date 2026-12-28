@@ -40,6 +40,30 @@ The workbench and HTTP integrations share the same service logic. The offline co
 | Model research | Analyze model judgments against reference labels | `study.py` |
 | Development evidence | Review authorized repositories, commit and CI evidence | `workspace.py`, `github_workflow.py`, `source_audit.py`, `assurance.py` |
 
+## Authorized repository review and automatic application protection
+
+Repository review begins with an operator-selected authorized project. It resolves an exact commit and builds a report from read-only Git objects and existing static protection control evidence. The report prioritizes review items, available evidence locations and recommended actions. Automatic application protection uses a reviewed, fixed policy profile. The application supplying its existing model callback checks input and complete output through the same SDK boundary.
+
+```mermaid
+flowchart LR
+  G["Select authorized GitHub repository"] --> S["Resolve exact revision"]
+  S --> R["Static AI protection control review"]
+  R --> Q["Readable report and recommended actions"]
+  Q --> F["Developer review and remediation"]
+  F --> P["Pinned application policy"]
+  P --> A["Application uses SDK guard"]
+  A --> I["Input inspection"]
+  I -->|Allow| M["Application-owned model call"]
+  M --> O["Complete output inspection"]
+  O -->|Allow| D["Application releases output"]
+  I -->|Hold or block| H["Withhold exchange"]
+  O -->|Hold or block| H
+```
+
+An observed result identifies a control signal within the inspected scope. A missing signal is an improvement item for verification against the application, and incomplete coverage remains unknown. The host application owns business authorization, purpose constraints and evidence of external effects.
+
+[Repository review](protection-repository-risk.md) · [Automatic application protection](automatic-protection.md).
+
 ## 2. Content and document protection
 
 The content check is designed for application inputs, AI outputs and material intended for sharing. It returns the proposed decision, categories, positions, coverage and any allowed release candidate. The operator can inspect the result before using it.

@@ -1,5 +1,23 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 授权仓库 AI 安全分析与自动防护 · 2026-12-29
+
+工作台支持从已授权 GitHub 账户直接导入并分析仓库，按 12 项静态 AI 安全控制输出已观察、需要核实及证据不足状态。报告包含已解析的提交、覆盖范围、定位证据和修复建议。SDK 在宿主实际模型调用前后采用固定策略配置，校验配置 ID、版本、摘要及处置结果；支持显式来源和完整流缓冲，不能交付未经检查的响应。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| 真实公开项目 | 提交 `315c8de8fb861850e7176edbc1bcdcefc7367735`，295 文件已检查、164 排除、0 文件未知；5 项已观察、7 项需要核实，非已证实漏洞 |
+| 精确复验 | 首次成功分析 30.36 秒，复验 24.23 秒；相同提交的源码报告摘要及检查完全一致，Python/TypeScript 均复算报告摘要 |
+| 修复旧问题 | Windows 深路径下原真实分析返回 fetch_unavailable；仅补充专用 Git 命令的长路径配置后成功获取对象并复验 |
+| 自动防护 | 独立真实 HTTP 和合成模型回调验证安全交换、敏感输入暂停、敏感输出暂停、分块及不完整流、明确授权脱敏、版本变化、文档来源与未知来源处理 |
+| 浏览器与软件 | 625 项 Python、19 项 TypeScript（含真实 HTTP 与授权公开仓库）、47 项研究测试通过；84 个视口组合无横向溢出，桌面和移动端真实分析、中文报告复制、固定配置代码生成验证通过 |
+| 独立安装 | 7 个界面资源逐字节一致，64 个 OpenAPI 路径；未登记仓库请求实际被拒绝 |
+
+首次成功报告 SHA-256 `d1952970cbaa0cf878aecf1e889a77bbbb48c39e933b838d7d90862744686b2f`，源码报告摘要 `a456b478d5fd22e881faf8441ab8baa8c95d75fdca55851aa98041d0986ce213`。安装包 SHA-256 `204bb383f23cbf404d9c997669d2a89d5ec86e1ad5844e47f5f96fe016674e85`。真实公开截图见[AI 安全分析与自动防护](screenshots/ai-safety-review/README.md)，原始失败报告、复验及 SDK/浏览器日志保留于 `dist/frontend-craft-v3/ai-safety-delivery/`。模型检测判定及发布质量门禁沿用原要求。
+
+English summary. The direct repository review inspected 295 files on the selected public commit and reported five observed controls and seven controls to verify. The immutable-commit replay reproduces the source digest and checks. The Windows long-path cache failure was reproduced before repair. Both SDKs check fixed profiles and complete input/output before release, with explicit input-source support and no premature streamed output. All 625 Python, 19 TypeScript and 47 research tests passed. The installed wheel serves seven matching workbench assets and exposes 64 API paths.
+
+
 ## 面向操作人员的工作流程 · 2026-12-29
 
 新版首页提供真实的一键隐私检测和任务审查样例，日常功能直接进入，专业配置通过高级工具展开。GitHub 支持从已授权账号筛选仓库、显式导入、选中仓库并检查实际默认分支，失败的工作流及提交检查记录可直接打开原始 GitHub 页面。

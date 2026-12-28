@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Added direct authorized repository AI safety control assessment with readable, prioritized findings, evidence locations and recommendations, asynchronous progress, and localized report copying.
+- Added Python and TypeScript application guards using fixed profile identifiers, revisions and digests, explicit input sources, bounded complete-stream inspection, and fail-closed release handling. The integration workbench generates real pinned SDK configurations.
+- Corrected Windows long-path handling in the dedicated immutable Git source cache and source audit commands using local Git invocation settings.
 - Introduced operator-focused navigation, one-click local privacy and task demonstrations, text-first inspection and optional advanced settings.
 - Exposed authenticated GitHub repository search, explicit import and selection in a dedicated chooser, with direct default-branch review and links to observed negative CI conclusions.
 - Explained returned content and repository decisions in operational terms across all nine supported languages.

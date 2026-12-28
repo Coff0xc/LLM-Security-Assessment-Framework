@@ -2,6 +2,7 @@
 
 import base64
 import http.client
+import hashlib
 from http.cookies import SimpleCookie
 import ipaddress
 import json
@@ -14,6 +15,145 @@ from .workspace import normalize_repository
 
 class ProtectionError(RuntimeError):
     """The protection service did not produce a usable decision."""
+
+
+def _ai_safety_report(report, repo, ref):
+    statuses = ("observed", "needs_review", "unknown")
+
+    def digest(value, length=64):
+        return isinstance(value, str) and re.fullmatch(
+            r"[0-9a-f]{" + str(length) + "}", value
+        )
+
+    def count(value):
+        return type(value) is int and value >= 0
+
+    if (
+        not isinstance(report, dict)
+        or report.get("kind") != "github_ai_safety_review"
+        or report.get("schema_version") != 1
+        or not isinstance(report.get("repo"), str)
+        or report["repo"].lower() != repo.lower()
+        or (report.get("ref") is not None and not isinstance(report["ref"], str))
+        or (
+            ref is not None
+            and (
+                (
+                    re.fullmatch(r"[0-9a-fA-F]{40}", ref)
+                    and (
+                        not isinstance(report.get("ref"), str)
+                        or report["ref"].lower() != ref.lower()
+                        or report.get("commit_sha") not in (None, ref.lower())
+                    )
+                )
+                or (
+                    not re.fullmatch(r"[0-9a-fA-F]{40}", ref)
+                    and report.get("ref") != ref
+                )
+            )
+        )
+        or report.get("status") not in ("observed", "unknown")
+        or not digest(report.get("report_sha256"))
+        or (
+            report.get("commit_sha") is not None
+            and not digest(report["commit_sha"], 40)
+        )
+        or (
+            report.get("source_report_sha256") is not None
+            and not digest(report["source_report_sha256"])
+        )
+        or (
+            report["status"] == "observed"
+            and (
+                report.get("commit_sha") is None
+                or report.get("source_report_sha256") is None
+            )
+        )
+        or not isinstance(report.get("limitations"), list)
+        or not all(isinstance(item, str) for item in report["limitations"])
+        or (report.get("reason") is not None and not isinstance(report["reason"], str))
+    ):
+        raise ProtectionError("Invalid or mismatched GitHub AI safety report")
+    coverage, checks, summary = (
+        report.get("coverage"),
+        report.get("checks"),
+        report.get("summary"),
+    )
+    if (
+        not isinstance(coverage, dict)
+        or type(coverage.get("complete")) is not bool
+        or not all(
+            count(coverage.get(key))
+            for key in ("inspected_files", "unknown_files", "excluded_files")
+        )
+        or not isinstance(checks, list)
+        or not isinstance(summary, dict)
+    ):
+        raise ProtectionError("Invalid GitHub AI safety report coverage")
+    totals = {status: 0 for status in statuses}
+    identifiers = set()
+    for check in checks:
+        if (
+            not isinstance(check, dict)
+            or not all(
+                isinstance(check.get(key), str) and check[key]
+                for key in ("id", "title", "area", "explanation", "recommendation")
+            )
+            or check["id"] in identifiers
+            or check.get("status") not in statuses
+            or check.get("priority") not in ("high", "medium", "low")
+            or type(check.get("coverage_complete")) is not bool
+            or not isinstance(check.get("evidence"), list)
+            or not count(check.get("evidence_count"))
+            or check["evidence_count"] < len(check["evidence"])
+        ):
+            raise ProtectionError("Invalid GitHub AI safety check")
+        for item in check["evidence"]:
+            if (
+                not isinstance(item, dict)
+                or not all(
+                    isinstance(item.get(key), str)
+                    for key in ("path", "context", "observation")
+                )
+                or not item["path"]
+                or not count(item.get("line"))
+                or item["line"] < 1
+                or not digest(item.get("sha256"))
+            ):
+                raise ProtectionError("Invalid GitHub AI safety evidence")
+        totals[check["status"]] += 1
+        identifiers.add(check["id"])
+    if any(
+        not count(summary.get(key)) or summary[key] != value
+        for key, value in totals.items()
+    ):
+        raise ProtectionError("Inconsistent GitHub AI safety summary")
+    body = {key: value for key, value in report.items() if key != "report_sha256"}
+    try:
+        encoded = json.dumps(
+            body,
+            ensure_ascii=True,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        ).encode("ascii")
+    except (TypeError, ValueError, UnicodeError) as exc:
+        raise ProtectionError("Invalid GitHub AI safety report digest") from exc
+    if hashlib.sha256(encoded).hexdigest() != report["report_sha256"]:
+        raise ProtectionError("GitHub AI safety report digest differs from its content")
+    return report
+
+
+def _ai_safety_ref(ref):
+    if ref is not None and (
+        not isinstance(ref, str)
+        or not ref
+        or len(ref) > 200
+        or ref != ref.strip()
+        or any(ord(char) < 32 for char in ref)
+    ):
+        raise ValueError("Provide a valid GitHub revision")
+    return ref
 
 
 class ProtectionClient:
@@ -201,15 +341,68 @@ class ProtectionClient:
             },
         )
 
+    def github_ai_safety_review(self, repo, *, ref=None, asynchronous=True):
+        """Review one explicitly selected, authorized repository revision."""
+        repo, ref = normalize_repository(repo), _ai_safety_ref(ref)
+        if type(asynchronous) is not bool:
+            raise ValueError("Invalid GitHub review option")
+        payload = {"repo": repo, "async": asynchronous}
+        if ref is not None:
+            payload["ref"] = ref
+        value = self._post("github/ai-safety-review", payload)
+        if asynchronous:
+            if value.get("status") != "queued":
+                raise ProtectionError("Invalid GitHub AI safety job")
+            try:
+                self._identifier(value.get("job_id"))
+            except ValueError as exc:
+                raise ProtectionError("Invalid GitHub AI safety job") from exc
+            return value
+        return _ai_safety_report(value, repo, ref)
+
+    def github_ai_safety_job(self, job_id, *, repo, ref=None):
+        """Poll an AI safety review and verify its repository and revision."""
+        repo, ref = normalize_repository(repo), _ai_safety_ref(ref)
+        identifier = self._identifier(job_id)
+        value = self.github_review_job(identifier)
+        if value.get("job_id") != identifier or value.get("status") not in (
+            "queued",
+            "running",
+            "completed",
+            "failed",
+        ):
+            raise ProtectionError("Invalid GitHub AI safety job")
+        if value["status"] == "completed":
+            _ai_safety_report(value.get("result"), repo, ref)
+        elif value["status"] == "failed" and not isinstance(value.get("error"), str):
+            raise ProtectionError("Invalid GitHub AI safety job failure")
+        return value
+
     def github_review_job(self, job_id):
         return self._request("GET", "/api/v1/github/jobs/" + self._identifier(job_id))
 
     def wait_for_github_review(self, job_id, *, timeout=180, interval=1):
+        return self._wait_github_job(
+            lambda: self.github_review_job(job_id), timeout, interval
+        )
+
+    def wait_for_github_ai_safety(
+        self, job_id, *, repo, ref=None, timeout=180, interval=1
+    ):
+        """Wait for one selected repository's validated AI safety report."""
+        return self._wait_github_job(
+            lambda: self.github_ai_safety_job(job_id, repo=repo, ref=ref),
+            timeout,
+            interval,
+        )
+
+    @staticmethod
+    def _wait_github_job(poll, timeout, interval):
         if not 0 < timeout <= 600 or not 0.2 <= interval <= 10:
             raise ValueError("Invalid GitHub review polling interval or timeout")
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
-            job = self.github_review_job(job_id)
+            job = poll()
             if job.get("status") == "completed" and isinstance(job.get("result"), dict):
                 return job["result"]
             if job.get("status") == "failed":
@@ -522,16 +715,77 @@ class ProtectionClient:
             "profiles/" + self._identifier(profile_id) + "/check", payload
         )
 
-    def profile_inspector(self, profile_id, revision):
+    def profile_inspector(self, profile_id, revision, *, expected_digest=None):
         """Bind an application's GuardedTextExchange to a reviewed revision."""
         identifier, expected = self._identifier(profile_id), self._revision(revision)
+        if expected_digest is not None and (
+            not isinstance(expected_digest, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", expected_digest)
+        ):
+            raise ValueError("Invalid profile policy digest")
 
         def inspect(text, *, source):
-            return self.inspect_profile(
+            model = None
+            if expected_digest is not None:
+                from .profiles import policy_digest
+
+                profile = self.profile(identifier)
+                if (
+                    profile.get("id") != identifier
+                    or profile.get("revision") != expected
+                    or profile.get("digest") != expected_digest
+                    or not isinstance(profile.get("policy"), dict)
+                    or policy_digest(profile["policy"]) != expected_digest
+                ):
+                    raise ProtectionError(
+                        "Configured profile revision or digest changed"
+                    )
+                model = profile["policy"].get("semantic_model")
+            result = self.inspect_profile(
                 identifier, text, source=source, revision=expected
             )
+            reference = result.get("profile")
+            if (
+                not isinstance(reference, dict)
+                or reference.get("id") != identifier
+                or reference.get("revision") != expected
+                or not isinstance(reference.get("digest"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", reference["digest"])
+                or (
+                    expected_digest is not None
+                    and reference["digest"] != expected_digest
+                )
+            ):
+                raise ProtectionError("Service returned a different profile receipt")
+            if expected_digest is not None:
+                coverage = result.get("coverage")
+                if (
+                    not isinstance(coverage, dict)
+                    or coverage.get("semantic_model") != model
+                    or coverage.get("kind")
+                    != ("hybrid_local_entity" if model else "deterministic_patterns")
+                ):
+                    raise ProtectionError(
+                        "Service did not evaluate the configured profile model"
+                    )
+            return result
 
         return inspect
+
+    def guarded_text_exchange(
+        self, profile_id, revision, *, expected_digest, accept_redacted=False
+    ):
+        """Create an automatic application guard with one explicitly fixed profile."""
+        from .gateway import GuardedTextExchange
+
+        if not isinstance(expected_digest, str) or not re.fullmatch(
+            r"[0-9a-f]{64}", expected_digest
+        ):
+            raise ValueError("A reviewed profile digest is required")
+        inspector = self.profile_inspector(
+            profile_id, revision, expected_digest=expected_digest
+        )
+        return GuardedTextExchange(inspector, accept_redacted=accept_redacted)
 
     def gate(self, cases, *, profile_id=None, revision=None, unknown_is_failure=True):
         payload = {"cases": cases, "unknown_is_failure": unknown_is_failure}

@@ -6,8 +6,10 @@ from pathlib import Path
 
 from .assurance import _digest
 from .github_integration import GitHubIntegration
+from .github_link import _reference
 from .github_review import GitHubSourceCache
 from .quality_cycle import normalize_quality_report
+from .repository_safety import build_ai_safety_report
 from .workspace import normalize_repository
 
 _SHA = re.compile(r"[0-9a-f]{40}\Z")
@@ -197,6 +199,46 @@ class GitHubWorkflow:
             self.integration.pull_request(
                 repo, _positive(number, "pull request number")
             ),
+        )
+
+    def validate_ai_safety_input(self, data):
+        if not isinstance(data, dict) or set(data) - {"repo", "ref", "async"}:
+            raise ValueError("Provide a registered repository and optional ref")
+        repo = self.workspace.require_repo(data.get("repo"))
+        if not self.workspace.source_sync_allowed(repo):
+            raise ValueError("No source-review permission for this repository")
+        if data.get("ref") is not None:
+            _reference(data["ref"])
+        if type(data.get("async", False)) is not bool:
+            raise ValueError("async must be boolean")
+        return repo
+
+    def ai_safety_review(self, data):
+        repo = self.validate_ai_safety_input(data)
+        identity = self._fresh_source_permission(repo)
+        resolved = self._identity_check(
+            repo, self.integration.resolve_ref(repo, data.get("ref"))
+        )
+        remote = resolved.get("repository")
+        if remote and remote["id"] != identity["id"]:
+            raise ValueError("GitHub repository identity changed during review")
+        effective_ref = resolved.get("ref") or data.get("ref")
+        if resolved.get("status") != "known":
+            return build_ai_safety_report(
+                repo,
+                effective_ref,
+                None,
+                None,
+                reason=resolved.get("reason_code") or "metadata_unavailable",
+            )
+        sha = _exact_sha(resolved.get("sha"))
+        cache = self.cache_factory(self.cache_dir, allowed_repositories=[repo])
+        result = cache.audit_ai_controls(repo, sha, fetch=True)
+        report = result.get("report")
+        if report and (report["mode"] != "commit" or report["revision"] != sha):
+            raise ValueError("Source inventory did not match the selected commit")
+        return build_ai_safety_report(
+            repo, effective_ref, sha, report, reason=result.get("reason")
         )
 
     def validate_review_input(self, data):

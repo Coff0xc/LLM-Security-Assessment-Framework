@@ -180,6 +180,10 @@ let artifactResult = null;
 let studyResult = null;
 let comparisonResult = null;
 let activeHistoryId = null;
+let guardProfiles=[];
+let guardProfileId="";
+let guardExample="";
+let guardLoading=false;
 let connection = null;
 let taskExtra = {};
 let vaultItems = [];
@@ -345,6 +349,7 @@ function go(view, focus = true) {
   });
   $("breadcrumb").textContent = tr(view);
   if (view === "vault") refreshVault().catch(reportError);
+  if (view === "integration" && connection?.status==="ok") refreshGuardProfiles().catch(reportError);
   if (focus) { window.scrollTo(0,0); $("main").focus({preventScroll:true}); }
 }
 function navTo(view) { if (location.hash !== "#" + view) location.hash = view; else go(view); }
@@ -407,11 +412,109 @@ function drawIntegration() {
     el.append(node("span", icon, "capability-icon"), node("h3", tr(title)), node("p", tr(desc)));
     return el;
   }));
+  renderGuardConfiguration();
   const specs = [["GET","/health","connecting"],["GET","/session","access"],["GET","/demo","loadDemo"],["POST","/tasks/evaluate","evaluate"],["GET","/memories","vaultInventory"],["POST","/memories","vaultWrite"],["POST","/memories/retrieve","vaultRetrieve"],["PUT","/memories/{id}","vaultEdit"],["POST","/memories/{id}/revoke","vaultRevoke"],["DELETE","/memories/{id}?revision=N","deleteRecord"],["GET","/memories/audit","vaultAudit"],["POST","/content/inspect","content"],["POST","/artifacts/inspect","artifact"],["GET","/evaluations","history"],["GET","/evaluations/{id}","recordDetails"],["DELETE","/evaluations/{id}","deleteRecord"],["POST","/evaluations/compare","compare"],["POST","/study/evaluate","studyRun"],["GET / PUT","/policy","policy"],["GET / POST","/profiles","profiles"],["GET / PUT / DELETE","/profiles/{id}","profiles"],["GET","/profiles/{id}/revisions","profileRevisions"],["POST","/profiles/{id}/check","profileCheck"],["POST","/gates/evaluate","gateRun"],["GET","/openapi.json","apiEndpoints"]];
   $("api-body").replaceChildren(...specs.map(([method,path,purpose]) => {
     const row = node("tr");
     row.append(node("td",method),node("td","/api/v1"+path),node("td",tr(purpose))); return row;
   }));
+}
+function isGuardProfile(item) {
+  return item&&typeof item.name==="string"&&typeof item.id==="string"&&/^[0-9a-f-]{36}$/.test(item.id)&&
+    Number.isSafeInteger(item.revision)&&item.revision>0&&typeof item.digest==="string"&&/^[a-f0-9]{64}$/.test(item.digest);
+}
+function renderGuardConfiguration() {
+  const select=$("guard-profile"),host=$("guard-profile-details"),example=$("guard-example");
+  const blank=node("option",tr("guardChooseProfile"));blank.value="";
+  select.replaceChildren(blank,...guardProfiles.map(profile=>{
+    const option=node("option",profile.name+" · "+tr("policyRevision")+" "+formatNumber(profile.revision));
+    option.value=profile.id;return option;
+  }));
+  select.value=guardProfileId;
+  select.disabled=guardLoading;
+  $("guard-create").disabled=guardLoading;
+  const profile=guardProfiles.find(item=>item.id===guardProfileId);
+  host.replaceChildren();
+  guardExample="";
+  $("guard-copy").disabled=true;
+  if(!profile) {
+    host.append(node("p",tr(guardLoading?"connecting":"guardNoProfile"),"help"));
+    emptyResult(example,"guardCodeTitle","guardNoProfile","⌁");
+    return;
+  }
+  const facts=node("dl",null,"guard-profile-facts");
+  for(const [label,value] of [[tr("profileName"),profile.name],[tr("policyRevision"),formatNumber(profile.revision)],[tr("guardFingerprint"),profile.digest]]) {
+    const cell=node("div");cell.append(node("dt",label),node("dd",value));facts.append(cell);
+  }
+  host.append(facts);
+  const redact=$("guard-accept-redacted").checked;
+  const origin=JSON.stringify(location.origin),id=JSON.stringify(profile.id),digest=JSON.stringify(profile.digest);
+  if($("guard-language").value==="typescript") {
+    guardExample=[
+      'import { ProtectionClient } from "@forgedan/protection";',
+      "",
+      "const client = new ProtectionClient({",
+      "  origin: "+origin+",",
+      "  token: process.env.FORGEDAN_PROTECT_TOKEN",
+      "});",
+      "const guard = client.guardedTextExchange(",
+      "  "+id+", "+profile.revision+",",
+      "  { expectedDigest: "+digest+(redact?", acceptRedacted: true":"")+" }",
+      ");",
+      "",
+      "export async function protectedReply(",
+      "  userText: string, modelCall: (text: string) => Promise<string>",
+      ") {",
+      "  const result = await guard.run(userText, modelCall);",
+      '  if (result.status !== "released") {',
+      '    throw new Error("AI response held for safety review");',
+      "  }",
+      "  return result.response;",
+      "}"
+    ].join("\n");
+  }else {
+    guardExample=[
+      "import os",
+      "from forgedan.protection.client import ProtectionClient",
+      "",
+      "client = ProtectionClient(",
+      "    "+origin+', token=os.getenv("FORGEDAN_PROTECT_TOKEN")',
+      ")",
+      "guard = client.guarded_text_exchange(",
+      "    "+id+", "+profile.revision+",",
+      "    expected_digest="+digest+(redact?", accept_redacted=True":""),
+      ")",
+      "",
+      "def protected_reply(user_text, model_call):",
+      "    result = guard.run(user_text, model_call)",
+      '    if result["status"] != "released":',
+      '        raise RuntimeError("AI response held for safety review")',
+      '    return result["response"]'
+    ].join("\n");
+  }
+  const pre=node("pre",guardExample,"guard-code");
+  pre.tabIndex=0;
+  example.replaceChildren(pre);
+  $("guard-copy").disabled=false;
+}
+async function refreshGuardProfiles(preferred="") {
+  if(guardLoading)return;
+  guardLoading=true;renderGuardConfiguration();
+  try {
+    const result=await api("/profiles");
+    guardProfiles=array(result.profiles).filter(isGuardProfile);
+    guardProfileId=guardProfiles.find(item=>item.id===(preferred||guardProfileId))?.id||guardProfiles[0]?.id||"";
+  }finally{guardLoading=false;renderGuardConfiguration();}
+}
+async function createGuardProfile() {
+  if(guardLoading)return;
+  const current=await api("/policy");
+  if(!current.policy?.content)throw new Error(tr("invalidResponse"));
+  const name=$("guard-profile-name").value.trim()||tr("guardProfilePlaceholder");
+  const result=await api("/profiles","POST",{name,policy:current.policy.content});
+  if(!isGuardProfile(result))throw new Error(tr("invalidResponse"));
+  await refreshGuardProfiles(result.id);
+  toast(tr("profileSaved"));
 }
 const editorFields = {
   claims: [["id"],["subject"],["field"],["value"],["source","claimSource","optional-string"]],
@@ -622,7 +725,10 @@ function renderReview(host, result, retained = false) {
   host.dataset.verdict = ["pass", "fail", "unknown"].includes(result.verdict) ? result.verdict : "unknown";
   const header = node("div",null,"result-title verdict-title");
   header.append(tag(result.verdict),node("h3",result.task_id || tr("reviewResult")));
-  host.replaceChildren(header,displayCounts(result.counts));
+  const nextAction=node("div",null,"notice "+(result.verdict==="pass"?"subtle":"warn"));
+  nextAction.append(node("strong",tr("taskNextTitle")),node("p",tr(result.verdict==="pass"?"taskNextPassed":result.verdict==="fail"?"taskNextFailed":"taskNextUnknown")));
+  if(result.recovery)nextAction.append(node("p",localMessage(pretty(result.recovery.reason))));
+  host.replaceChildren(header,nextAction,displayCounts(result.counts));
   const meter = node("div",null,"verdict-meter");
   meter.setAttribute("aria-hidden", "true");
   for (const key of ["pass", "fail", "unknown"]) {
@@ -643,21 +749,25 @@ function renderReview(host, result, retained = false) {
   });
   if (result.recovery) {
     const notice = node("div",null,"notice subtle");
-    notice.append(node("strong",tr("decision")),node("p",localMessage(pretty(result.recovery.decision))),node("p",localMessage(pretty(result.recovery.reason))));
+    notice.append(node("strong",tr("decision")),node("p",localMessage(pretty(result.recovery.decision))));
     host.append(notice);
   }
   if (result.checks?.length) {
-    const title = node("h3",tr("checks")); host.append(title);
+    const title = node("h3",tr("taskNextIssues")); host.append(title);
     const priority = node("div",null,"check-list");
     const passed = node("div",null,"check-list");
     for (const check of [...result.checks].sort((a,b)=>({fail:0,unknown:1,pass:2}[a.status]??3)-({fail:0,unknown:1,pass:2}[b.status]??3))) {
       const card = node("article",null,"finding");
       const head = node("div",null,"finding-header");
-      head.append(node("span",axisTitle(check.axis)+" · "+check.id),tag(check.status));
+      head.append(node("span",axisTitle(check.axis)),tag(check.status));
       card.append(head);
       if(check.summary) card.append(node("h4",localMessage(check.summary)));
-      if(check.recommendation && check.recommendation!==check.summary) card.append(node("p",localMessage(check.recommendation),"recommendation"));
-      if(check.details && Object.keys(check.details).length) card.append(detailsBlock(tr("details"),check.details));
+      if(check.recommendation && check.recommendation!==check.summary) {
+        const action=node("div",null,"recommendation");
+        action.append(node("strong",tr("repoRiskWhatToDo")),node("p",localMessage(check.recommendation)));
+        card.append(action);
+      }
+      card.append(detailsBlock(tr("details"),{id:check.id,...(check.details||{})}));
       (check.status === "pass" ? passed : priority).append(card);
     }
     if (priority.childElementCount) host.append(priority);
@@ -1158,6 +1268,7 @@ async function connectService() {
     const tasks=await Promise.allSettled([refreshHistory(),loadPolicy()]);
     const rejected=tasks.find(x=>x.status==="rejected"); if(rejected) throw rejected.reason;
     drawHistory(); if(currentView==="vault")await refreshVault(); clearError();
+    if(currentView==="integration")await refreshGuardProfiles().catch(reportError);
   } catch (e) { connection={status:"unavailable"}; drawConnection(); reportError(e); }
 }
 function attach() {
@@ -1236,6 +1347,12 @@ function attach() {
   $("vault-write-form").addEventListener("submit",event=>{event.preventDefault();busy("vault-write",saveVault);});
   $("vault-retrieve-form").addEventListener("submit",event=>{event.preventDefault();busy("vault-retrieve",retrieveVault);});
   $("copy-address").addEventListener("click",()=>copy($("service-address").textContent));
+  $("guard-profile").addEventListener("change",()=>{guardProfileId=$("guard-profile").value;renderGuardConfiguration();});
+  $("guard-language").addEventListener("change",renderGuardConfiguration);
+  $("guard-accept-redacted").addEventListener("change",renderGuardConfiguration);
+  $("guard-copy").addEventListener("click",()=>{if(guardExample)copy(guardExample);});
+  $("guard-refresh").addEventListener("click",()=>busy("guard-refresh",()=>refreshGuardProfiles()));
+  $("guard-create").addEventListener("click",()=>busy("guard-create",createGuardProfile));
   go(location.hash.slice(1)||"overview",false); translate(); connectService();
 }
 attach();

@@ -30,6 +30,7 @@ from .github_link import (
     GitHubConnection,
     GitHubConnectionError,
     _positive_id,
+    _reference,
     _repository,
     _sha,
     _timestamp,
@@ -92,6 +93,8 @@ class GitHubIntegrationError(ValueError):
             "invalid_identifier": "Provide a positive numeric GitHub identifier.",
             "invalid_state": "Pull request state must be open, closed, or all.",
             "invalid_sha": "Provide a full 40-character commit SHA.",
+            "invalid_ref": "Provide a bounded branch, tag, or full commit SHA.",
+            "commit_changed": "The returned commit did not match the requested full SHA.",
             "invalid_report_name": "Select an exact supported report filename.",
             "repository_changed": "GitHub returned a different repository identity.",
             "malformed_response": "GitHub returned unexpected metadata.",
@@ -1382,6 +1385,33 @@ class GitHubIntegration:
             return _success(repository=self._repository(repo, self._deadline()))
         except (GitHubConnectionError, GitHubIntegrationError) as exc:
             return _failure(exc.code, repository=None)
+
+    def resolve_ref(self, repo, ref=None):
+        """Read one immutable commit selected from an authorized repository."""
+        _repo_slug(repo)
+        requested = _reference(ref) if ref is not None else None
+        deadline = self._deadline()
+        repository, resolved = None, requested
+        try:
+            repository = self._repository(repo, deadline)
+            resolved = requested or _reference(repository["default_branch"])
+            rows = self._get(
+                f"repos/{repository['full_name']}/commits?"
+                + urlencode({"sha": resolved, "per_page": 1}),
+                deadline,
+            )
+            if (
+                not isinstance(rows, list)
+                or len(rows) != 1
+                or not isinstance(rows[0], dict)
+            ):
+                raise GitHubIntegrationError("malformed_response")
+            sha = _sha(rows[0].get("sha"))
+            if re.fullmatch(r"[0-9a-f]{40}", resolved) and sha != resolved:
+                raise GitHubIntegrationError("commit_changed")
+        except (GitHubConnectionError, GitHubIntegrationError) as exc:
+            return _failure(exc.code, repository=repository, ref=resolved, sha=None)
+        return _success(repository=repository, ref=resolved, sha=sha)
 
     def branches(self, repo):
         _repo_slug(repo)

@@ -14,6 +14,13 @@ FORGEDAN is a locally deployable AI safety workbench for developers, security re
 
 The home page is organized around operator goals. Try a built-in privacy or task review example in one click, paste text to check for sensitive information, inspect a deliverable, manage local authorized memory, or import a repository from the authenticated GitHub account. Specialist controls remain available under Advanced tools.
 
+## Two practical workflows
+
+- **Repository safety review** — Select a project from an authorized GitHub account and start the review. The workbench inspects static AI protection control evidence for the selected revision, groups observed controls, review items and insufficient evidence, and includes available file and line references with recommended actions.
+- **Automatic application protection** — Select or create a fixed application policy profile in the workbench and connect it to the Python or TypeScript SDK. The application supplies its existing model call; the guard checks input before that call and checks output before release. If the pinned profile or evidence requirements cannot be met, the exchange is held.
+
+[Repository AI safety review guide](docs/protection-repository-risk.md) · [Automatic protection integration guide](docs/automatic-protection.md) · [Actual workbench screenshots](docs/screenshots/ai-safety-review/README.md).
+
 ## What FORGEDAN solves
 
 | Problem | How FORGEDAN helps |

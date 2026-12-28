@@ -32,6 +32,10 @@ forgedan-protect serve --source-root /absolute/authorized/checkout \
 
 The configured checkout supports working-tree inspection. Other selected repositories use the immutable Git object cache. Dynamic registrations and retained reviews are stored in the workspace's local GitHub registry. Disconnecting a dynamic registration removes its local authorization. Previously retained receipts and cached objects remain subject to the operator's retention policy.
 
+## Direct AI safety assessment
+
+The repository view now supports a direct static AI protection control assessment of an explicitly selected authorized repository. It resolves the target commit, presents a prioritized operator report and provides available evidence locations and recommended control improvements. See the [repository AI safety review guide](protection-repository-risk.md).
+
 ## Developer workflow
 
 | Step | Developer action | Evidence produced |

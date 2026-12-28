@@ -247,6 +247,27 @@
   }
   let githubConnection=null;
   let githubSnapshot=null;
+  let riskReport=null;
+  let riskRunning=false;
+  let riskState="";
+  let riskFailed=false;
+  const riskJobStorage="forgedan-github-ai-risk-job";
+  function restoreRiskJob() {
+    try {
+      const item=JSON.parse(sessionStorage.getItem(riskJobStorage)||"null");
+      if(!item||typeof item.id!=="string"||!/^[0-9a-f-]{36}$/.test(item.id)||
+         typeof item.repo!=="string"||!item.repo.includes("/")||typeof item.ref!=="string")return null;
+      return item;
+    }catch(_){return null;}
+  }
+  let riskJob=restoreRiskJob();
+  function rememberRiskJob(value) {
+    riskJob=value;
+    try {
+      if(value)sessionStorage.setItem(riskJobStorage,JSON.stringify(value));
+      else sessionStorage.removeItem(riskJobStorage);
+    }catch(_){}
+  }
   let sourceConnection=null;
   let sourceReport=null;
   let verification=null;
@@ -383,9 +404,16 @@
   }
   async function refreshGithub() {
     githubConnection=await api("/github/status");
-    if(!$("github-repository").value)$("github-repository").value=githubConnection.repository||registeredNames()[0]||"";
+    if(riskJob&&registeredRepo(riskJob.repo)) {
+      $("github-repository").value=riskJob.repo;
+      $("github-ref").value=riskJob.ref;
+    } else {
+      if(riskJob&&!riskRunning)rememberRiskJob(null);
+      if(!$("github-repository").value||!registeredRepo())$("github-repository").value=githubConnection.repository||registeredNames()[0]||"";
+    }
     if(!$("source-linked-repository").value&&githubConnection.repository)$("source-linked-repository").value=githubConnection.repository;
     if(!repoContext)repoContext=$("github-repository").value.trim();
+    if(riskReport&&riskReport.repo.toLowerCase()!==repoValue().toLowerCase()){riskReport=null;riskState="";renderRiskReview();}
     renderGithubConnection();renderSourceConnection();renderDiscovery();
   }
   function registeredNames() {
@@ -416,6 +444,8 @@
   }
   function clearRepoContext() {
     branchCollection=null;pullCollection=null;resolvedPull=null;githubSnapshot=null;
+    if(!riskRunning&&!riskJob){riskReport=null;riskFailed=false;riskState="";}
+    renderRiskReview();
     artifactCollection=null;importedArtifact=null;artifactVerification=null;artifactRepo=null;artifactRunId=null;
     selectedArtifact=null;eventInbox=null;renderWebhookEvents();
     if(!reviewRunning&&!reviewJobId) {
@@ -427,6 +457,7 @@
   }
   function chooseRepository(value) {
     const next=value.trim();
+    if((riskRunning||riskJob)&&next.toLowerCase()!==repoContext.toLowerCase())return;
     if(next.toLowerCase()!==repoContext.toLowerCase()) {
       repoContext=next;
       $("github-repository").value=next;
@@ -437,7 +468,22 @@
   function updateGithubControls() {
     const allowed=registeredRepo()&&githubConnection?.available===true;
     for(const id of ["github-inspect","github-load-branches","github-load-pulls"])$(id).disabled=!allowed;
-    $("github-load-pull").disabled=!allowed||!$("github-pull-select").value;
+    const pending=riskRunning||Boolean(riskJob);
+    $("github-risk-run").disabled=!allowed||!sourcePreparationPermitted()||pending;
+    $("github-risk-permission").hidden=!registeredRepo()||sourcePreparationPermitted();
+    $("github-registered-repo").disabled=pending;
+    $("github-ref").disabled=pending;
+    $("github-discover").disabled=pending;
+    $("github-import-home").disabled=pending;
+    $("github-load-branches").disabled=!allowed||pending;
+    $("github-load-pulls").disabled=!allowed||pending;
+    $("github-base-branch").disabled=pending;
+    $("github-head-branch").disabled=pending;
+    $("github-pull-select").disabled=pending;
+    $("github-pull-state").disabled=pending;
+    $("github-risk-resume").disabled=riskRunning;
+    $("github-risk-resume-row").hidden=!riskJob||riskRunning;
+    $("github-load-pull").disabled=!allowed||pending||!$("github-pull-select").value;
     $("github-artifacts-load").disabled=!allowed||!$("github-run-select").value;
     renderReviewSelection();
   }
@@ -508,10 +554,12 @@
       }
       info.append(name,badges,details);
       const actions=node("div",null,"github-picker-repo-actions");
-      const select=button(tr(registered?"githubSelect":"operatorGithubUse"),()=>registered?selectFromPicker(item.full_name):registerDiscovered(item),"button primary small");
-      select.disabled=working||!authenticated;
-      if(mutatingRepository===item.full_name.toLowerCase())select.dataset.busy="true";
-      actions.append(select);
+      const analyze=button(tr(registered?"repoRiskAnalyzeSelected":"repoRiskImport"),()=>registered?selectAndAnalyze(item.full_name):registerDiscovered(item,true),"button primary small");
+      analyze.disabled=working||!authenticated||riskRunning||Boolean(riskJob)||(registered&&item.source_sync_allowed===false);
+      if(mutatingRepository===item.full_name.toLowerCase())analyze.dataset.busy="true";
+      const select=button(tr(registered?"githubSelect":"repoRiskImportOnly"),()=>registered?selectFromPicker(item.full_name):registerDiscovered(item,false),"button secondary small");
+      select.disabled=working||!authenticated||riskRunning||Boolean(riskJob);
+      actions.append(analyze,select);
       if(registered&&item.full_name.toLowerCase()!==String(githubConnection?.repository||"").toLowerCase()) {
         const disconnect=button(tr("githubDisconnect"),()=>disconnectDiscovered(item),"button quiet small");
         disconnect.disabled=working;
@@ -552,7 +600,21 @@
     $("github-discovery-panel").close();
     $("github-registered-repo").focus();
   }
-  async function registerDiscovered(item) {
+  function startRiskFromSelection() {
+    if(currentView!=="github")navTo("github");
+    if(!sourcePreparationPermitted()) {
+      renderRiskReview();
+      toast(tr("repoRiskBlocked"));
+      return;
+    }
+    busy("github-risk-run",runRiskReview).finally(updateGithubControls);
+  }
+  function selectAndAnalyze(name) {
+    selectFromPicker(name);
+    $("github-ref").value="";
+    startRiskFromSelection();
+  }
+  async function registerDiscovered(item,analyze=false) {
     if(mutatingRepository||pickerLoading)return;
     const finish=beginOperation();
     mutatingRepository=item.full_name.toLowerCase();pickerError="";
@@ -563,7 +625,8 @@
       item.source_sync_allowed=registration.source_sync_allowed;
       await refreshGithub();
       selectFromPicker(item.full_name);
-      toast(tr("githubRegisterSuccess"));
+      if(analyze)startRiskFromSelection();
+      else toast(tr("githubRegisterSuccess"));
     } catch(error) {
       pickerError=localMessage(error.message);
     } finally {
@@ -641,13 +704,13 @@
     resolvedPull=result.pull_request||null;
     if(!resolvedPull)throw new Error(localMessage(result.reason||tr("githubSelectRefs")));
     $("github-base-branch").value="";$("github-head-branch").value="";
-    if(resolvedPull.head?.sha)$("github-ref").value=resolvedPull.head.sha;
+    if(resolvedPull.head?.sha){$("github-ref").value=resolvedPull.head.sha;invalidateRiskReport();}
     renderPulls();updateGithubControls();
   }
   function selectBranches() {
     resolvedPull=null;$("github-pull-select").value="";
     const head=array(branchCollection?.branches).find(item=>item.name===$("github-head-branch").value);
-    if(head?.sha)$("github-ref").value=head.sha;
+    if(head?.sha){$("github-ref").value=head.sha;invalidateRiskReport();}
     renderPulls();updateGithubControls();
   }
   function renderRuns(kind,collection) {
@@ -721,6 +784,232 @@
     githubSnapshot=result;artifactCollection=null;importedArtifact=null;artifactVerification=null;artifactRunId=null;selectedArtifact=null;
     $("github-allow-source").checked=false;
     renderGithubResult();renderArtifacts();renderArtifactImport();
+  }
+  const riskStatusKeys={needs_review:"repoRiskNeedsReview",unknown:"repoRiskUnknown",observed:"repoRiskObserved"};
+  const riskPriorityKeys={high:"repoRiskHigh",medium:"repoRiskMedium",low:"repoRiskLow"};
+  const riskAreaKeys={data:"repoRiskAreaData",task:"repoRiskAreaTask",authorization:"repoRiskAreaAuth",workflow:"repoRiskAreaWorkflow"};
+  function riskStatusKey(value) { return riskStatusKeys[value]||riskStatusKeys.unknown; }
+  function riskTitle(check) {
+    const key="repoRiskCheck_"+check.id;
+    return tr(key)===key?check.title||tr("unknown"):tr(key);
+  }
+  function riskSuggestion(check) {
+    const key="repoRiskAdvice_"+check.id;
+    return tr(key)===key?localMessage(check.recommendation||""):tr(key);
+  }
+  function riskExplanation(check) {
+    return tr(check.status==="observed"?"repoRiskObservedHelp":check.status==="needs_review"?"repoRiskNeedsReviewHelp":"repoRiskUnknownHelp");
+  }
+  function riskStatusTag(status) {
+    const style=status==="observed"?"pass":"unknown";
+    return node("span",tr(riskStatusKey(status)),"tag "+style);
+  }
+  function riskEvidenceLink(report,evidence) {
+    const path=typeof evidence.path==="string"?evidence.path:"";
+    const line=Number.isSafeInteger(evidence.line)&&evidence.line>0?evidence.line:null;
+    const label=path+(line?":"+formatNumber(line):"");
+    const repo=typeof report.repo==="string"?report.repo.split("/"):[];
+    if(repo.length!==2||repo.some(part=>!part||part==="."||part==="..")||
+       !/^[a-f0-9]{40}$/.test(report.commit_sha||"")||
+       !path||path.split("/").some(part=>!part||part==="."||part===".."))return node("span",label||"—","source-file-path");
+    const url="https://github.com/"+repo.map(encodeURIComponent).join("/")+"/blob/"+report.commit_sha+"/"+path.split("/").map(encodeURIComponent).join("/")+(line?"#L"+line:"");
+    return safeGithubLink(url,label);
+  }
+  function riskCheckCard(report,check) {
+    const card=node("article",null,"repo-risk-check");
+    card.dataset.status=check.status;
+    const title=node("div",null,"repo-risk-check-head");
+    title.append(node("h3",riskTitle(check)),riskStatusTag(check.status));
+    card.append(title);
+    const labels=node("div",null,"repo-risk-labels");
+    labels.append(node("span",tr(riskAreaKeys[check.area]||"unknown")));
+    if(check.status!=="observed")labels.append(node("span",tr("repoRiskPriority")+" · "+tr(riskPriorityKeys[check.priority]||"unknown")));
+    card.append(labels,node("p",riskExplanation(check),"repo-risk-explanation"));
+    if(riskSuggestion(check)) {
+      const action=node("div",null,"repo-risk-suggestion");
+      action.append(node("strong",tr("repoRiskWhatToDo")),node("p",riskSuggestion(check)));
+      card.append(action);
+    }
+    const evidence=array(check.evidence);
+    if(evidence.length) {
+      const locations=node("div",null,"repo-risk-locations");
+      locations.append(node("strong",tr("repoRiskEvidence")));
+      const list=node("ul");
+      for(const item of evidence.slice(0,5)) {
+        const row=node("li");row.append(riskEvidenceLink(report,item));list.append(row);
+      }
+      locations.append(list);
+      if(check.status!=="observed")locations.append(node("p",tr("repoRiskReviewLocations"),"help"));
+      if(Number.isSafeInteger(check.evidence_count)&&check.evidence_count>5)locations.append(node("p",tr("repoRiskEvidenceCount")+" "+formatNumber(check.evidence_count),"help"));
+      card.append(locations);
+    } else if(check.status!=="observed")card.append(node("p",tr("repoRiskNoEvidence"),"help"));
+    const detail=node("details",null,"result-detail");
+    detail.append(node("summary",tr("repoRiskTechnical")));
+    const context=node("div",null,"repo-risk-technical");
+    if(check.explanation)context.append(node("p",localMessage(check.explanation)));
+    if(check.recommendation)context.append(node("p",localMessage(check.recommendation)));
+    if(evidence.length) {
+      const list=node("ul");
+      for(const item of evidence) {
+        const row=node("li");row.append(riskEvidenceLink(report,item));
+        if(item.observation||item.context)row.append(node("p",localMessage(item.observation||item.context)));
+        list.append(row);
+      }
+      context.append(list);
+    }
+    detail.append(context);
+    card.append(detail);
+    return card;
+  }
+  function orderedRiskChecks(report) {
+    const statuses={needs_review:0,unknown:1,observed:2},priority={high:0,medium:1,low:2};
+    return [...array(report.checks)].sort((a,b)=>(statuses[a.status]??3)-(statuses[b.status]??3)||
+      (priority[a.priority]??3)-(priority[b.priority]??3));
+  }
+  function renderRiskReview() {
+    const host=$("github-risk-result"),badge=$("github-risk-state");
+    $("github-risk-copy").disabled=!riskReport;
+    if(riskRunning||riskJob) {
+      badge.className="tag unknown";
+      badge.textContent=tr(riskState==="running"?"repoRiskRunning":riskRunning?"repoRiskQueued":"repoRiskWaiting");
+      const pending=node("div",null,"repo-risk-pending empty-state");
+      pending.append(node("span","⌁","repo-risk-pulse"),node("strong",badge.textContent),node("p",tr("repoRiskWaitHelp")));
+      host.replaceChildren(pending);
+      return;
+    }
+    if(!riskReport) {
+      badge.className=riskFailed?"tag fail":"tag neutral";
+      badge.textContent=riskFailed?tr("repoRiskError"):"—";
+      emptyResult(host,riskFailed?"repoRiskError":"repoRiskIdle",riskFailed?"repoRiskErrorHelp":"repoRiskIdleHelp","⌁");
+      return;
+    }
+    const report=riskReport,coverage=report.coverage||{},summary=report.summary||{};
+    badge.className="tag "+(report.status==="observed"&&coverage.complete?"neutral":"unknown");
+    badge.textContent=tr(report.status==="observed"&&coverage.complete?"repoRiskReportReady":"repoRiskReportPartial");
+    host.replaceChildren();
+    const intro=node("div",null,"repo-risk-result-intro");
+    intro.append(node("strong",report.repo||"—"),node("p",tr("repoRiskReviewBoundary"),"help"));
+    const countWrap=node("div",null,"repo-risk-counts");
+    for(const key of ["needs_review","unknown","observed"]) {
+      const count=node("div",null,"repo-risk-count");
+      count.dataset.status=key;
+      count.append(node("strong",Number.isSafeInteger(summary[key])?summary[key]:"—"),node("span",tr(riskStatusKey(key))));
+      countWrap.append(count);
+    }
+    intro.append(countWrap);
+    host.append(intro);
+    const scope=node("div",null,"repo-risk-scope");
+    scope.append(node("strong",tr("repoRiskScopeTitle")));
+    scope.append(propertyList([
+      [tr("githubRef"),report.ref],
+      [tr("repoRiskCommit"),report.commit_sha?node("code",report.commit_sha,"hash-text"):"—"],
+      [tr("repoRiskFilesInspected"),coverage.inspected_files],
+      [tr("repoRiskFilesUnknown"),coverage.unknown_files],
+      [tr("repoRiskFilesExcluded"),coverage.excluded_files],
+    ],true));
+    if(!coverage.complete||report.status==="unknown")scope.append(node("p",tr("repoRiskCoverageUnknown"),"notice warn"));
+    if(report.reason) {
+      const reason=String(report.reason);
+      const key=reason==="source_audit_incomplete"?"repoRiskCoverageUnknown":
+        /(?:metadata|cli_unavailable|commit_changed|malformed_response|time_limit)/.test(reason)?"repoRiskReasonMetadata":
+        /(?:exact_commit|fetch_)/.test(reason)?"repoRiskReasonFetch":
+        /(?:cache_|git_|source_audit)/.test(reason)?"repoRiskReasonLocal":"repoRiskCoverageUnknown";
+      scope.append(node("p",tr(key),"help"),detailsBlock(tr("repoRiskTechnical"),report.reason));
+    }
+    host.append(scope);
+    const checks=orderedRiskChecks(report);
+    const focus=checks.filter(check=>check.status!=="observed");
+    if(focus.length) {
+      host.append(node("h3",tr("repoRiskNext")),node("div",null,"repo-risk-check-list"));
+      host.lastElementChild.append(...focus.map(check=>riskCheckCard(report,check)));
+    }else host.append(node("p",tr("repoRiskNoReview"),"notice subtle"));
+    const observed=checks.filter(check=>check.status==="observed");
+    if(observed.length) {
+      const detail=node("details",null,"result-detail repo-risk-observed");
+      const list=node("div",null,"repo-risk-check-list");
+      detail.append(node("summary",tr("repoRiskObserved")+" · "+formatNumber(observed.length)),list);
+      list.append(...observed.map(check=>riskCheckCard(report,check)));
+      host.append(detail);
+    }
+    const next=node("div",null,"repo-risk-next-action");
+    const link=node("a",tr("operatorProtection"),"button primary");link.href="#integration";
+    next.append(node("div",tr("repoRiskConnectNext")),link);
+    host.append(next);
+    limitations(host,report.limitations,true);
+    const technical=detailsBlock(tr("rawResult"),report);
+    host.append(technical,button(tr("sourceExport"),()=>downloadJson(report,"forgedan-ai-safety-review"),"button secondary small"));
+  }
+  function copyRiskReview() {
+    if(!riskReport)return;
+    const report=riskReport,scope=report.coverage||{},counts=report.summary||{};
+    const lines=[tr("repoRiskTitle")+" · "+report.repo,report.ref||"—",tr("repoRiskCommit")+" "+(report.commit_sha||"—"),
+      tr("repoRiskReviewBoundary"),
+      [tr("repoRiskNeedsReview")+" "+formatNumber(counts.needs_review??"—"),tr("repoRiskUnknown")+" "+formatNumber(counts.unknown??"—"),tr("repoRiskObserved")+" "+formatNumber(counts.observed??"—")].join(" · "),
+      [tr("repoRiskFilesInspected")+" "+formatNumber(scope.inspected_files??"—"),tr("repoRiskFilesUnknown")+" "+formatNumber(scope.unknown_files??"—"),tr("repoRiskFilesExcluded")+" "+formatNumber(scope.excluded_files??"—")].join(" · ")];
+    if(!scope.complete||report.status==="unknown")lines.push(tr("repoRiskCoverageUnknown"));
+    for(const check of orderedRiskChecks(report)) {
+      lines.push("",riskTitle(check)+" · "+tr(riskStatusKey(check.status)),riskExplanation(check),
+        tr("repoRiskWhatToDo")+" "+riskSuggestion(check));
+      if(array(check.evidence).length)lines.push(tr("repoRiskEvidence")+" "+check.evidence.map(item=>item.path+(item.line?":"+item.line:"")).join("; "));
+    }
+    copy(lines.join("\n"));
+  }
+  function acceptRiskReport(result,repo) {
+    const valid=result?.kind==="github_ai_safety_review"&&result.schema_version===1&&
+      typeof result.repo==="string"&&result.repo.toLowerCase()===repo.toLowerCase()&&
+      ["observed","unknown"].includes(result.status)&&
+      (result.commit_sha===null||/^[0-9a-f]{40}$/.test(result.commit_sha||""))&&
+      (result.status!=="observed"||Boolean(result.commit_sha))&&
+      result.coverage&&typeof result.coverage.complete==="boolean"&&
+      ["inspected_files","unknown_files","excluded_files"].every(key=>Number.isSafeInteger(result.coverage[key])&&result.coverage[key]>=0)&&
+      result.summary&&Array.isArray(result.checks)&&
+      result.checks.every(check=>check&&typeof check.id==="string"&&Object.hasOwn(riskStatusKeys,check.status)&&Array.isArray(check.evidence))&&
+      Object.keys(riskStatusKeys).every(key=>result.summary[key]===result.checks.filter(check=>check.status===key).length);
+    if(!valid){rememberRiskJob(null);throw new Error(tr("repoRiskError"));}
+    riskReport=result;rememberRiskJob(null);riskState="completed";riskFailed=false;
+    renderRiskReview();
+  }
+  async function pollRiskReview(item) {
+    const deadline=Date.now()+180000;
+    while(Date.now()<deadline) {
+      const job=await api("/github/jobs/"+encodeURIComponent(item.id));
+      riskState=job.status;
+      if(job.status==="completed") {acceptRiskReport(job.result,item.repo);return;}
+      if(job.status==="failed") {
+        rememberRiskJob(null);riskFailed=true;
+        throw new Error(localMessage(job.error||tr("repoRiskError")));
+      }
+      if(!["queued","running"].includes(job.status))throw new Error(tr("repoRiskError"));
+      renderRiskReview();
+      await new Promise(resolve=>window.setTimeout(resolve,1000));
+    }
+    toast(tr("repoRiskWaiting"));
+  }
+  async function runRiskReview(resume=false) {
+    if(riskRunning||(riskJob&&!resume))return;
+    const repo=ensureRegistered(),ref=$("github-ref").value.trim();
+    if(!resume&&!sourcePreparationPermitted())throw new Error(tr("repoRiskBlocked"));
+    riskRunning=true;riskFailed=false;riskReport=null;riskState="queued";renderRiskReview();updateGithubControls();
+    try {
+      if(resume&&riskJob)await pollRiskReview(riskJob);
+      else {
+        const response=await api("/github/ai-safety-review","POST",ref?{repo,ref,async:true}:{repo,async:true});
+        if(typeof response.job_id==="string"){
+          const item={id:response.job_id,repo,ref};rememberRiskJob(item);
+          await pollRiskReview(item);
+        }else acceptRiskReport(response,repo);
+      }
+    }catch(error) {
+      if(/(?:job not found|expired)/i.test(error?.message||""))rememberRiskJob(null);
+      riskFailed=!riskJob;
+      throw error;
+    }finally {
+      riskRunning=false;renderRiskReview();updateGithubControls();
+      if(currentView==="github"&&riskReport) $("repo-risk-title").scrollIntoView({block:"nearest"});
+    }
+  }
+  function invalidateRiskReport() {
+    if(!riskRunning&&!riskJob&&riskReport){riskReport=null;riskState="";renderRiskReview();}
   }
   function reviewSelection() {
     if(!registeredRepo())return null;
@@ -1264,24 +1553,24 @@
       ["GET","/api/v1/github/status","githubConnection"],["POST","/api/v1/github/inspect","githubInspect"],
       ["GET","/api/v1/github/account","githubAccount"],["GET / POST","/api/v1/github/repositories","githubRepoDiscovery"],
       ["GET","/api/v1/github/branches","githubLoadBranches"],["GET","/api/v1/github/pulls","githubLoadPulls"],["GET","/api/v1/github/pull","githubResolvePull"],
-      ["POST","/api/v1/github/review","githubPrepareReview"],["GET","/api/v1/github/jobs/{id}","githubResumeReview"],["POST","/api/v1/github/review/verify","sourceVerifyRun"],["GET","/api/v1/github/reviews","githubReviewHistory"],
+      ["POST","/api/v1/github/ai-safety-review","repoRiskRun"],["POST","/api/v1/github/review","githubPrepareReview"],["GET","/api/v1/github/jobs/{id}","githubResumeReview"],["POST","/api/v1/github/review/verify","sourceVerifyRun"],["GET","/api/v1/github/reviews","githubReviewHistory"],
       ["GET","/api/v1/github/artifacts","githubLoadArtifacts"],["POST","/api/v1/github/artifact/import","githubImport"],["POST","/api/v1/github/artifact/verify","githubArtifactVerify"],["GET","/api/v1/github/events","githubEvents"],
       ["GET","/api/v1/source/status","sourceWorkspace"],["POST","/api/v1/source/audit","sourceAudit"],["POST","/api/v1/source/verify","sourceVerify"],
       ["POST","/api/v1/assurance/collect","sourceLinked"],["POST","/api/v1/assurance/verify","sourceVerification"]
     ])if(!existing.has(path))body.append(tableRow([method,path,tr(label)]));
   }
   function localizeNewViews() {
-    document.querySelectorAll('#view-github [data-i18n],#view-source [data-i18n],#github-discovery-panel [data-i18n],[data-i18n="githubDiscover"],[data-i18n="githubWorkspace"],[data-i18n="sourceAssurance"]').forEach(el=>{el.textContent=tr(el.dataset.i18n);});
-    if(currentView==="github")$("breadcrumb").textContent=tr("githubWorkspace");
+    document.querySelectorAll('#view-github [data-i18n],#view-source [data-i18n],#github-discovery-panel [data-i18n],[data-i18n="githubDiscover"],[data-i18n="githubWorkspace"],[data-i18n="sourceAssurance"]').forEach(el=>{el.textContent=tr(el.dataset.busy?"busy":el.dataset.i18n);});
+    if(currentView==="github")$("breadcrumb").textContent=tr("operatorGithub");
     if(currentView==="source")$("breadcrumb").textContent=tr("sourceAssurance");
-    renderGithubConnection();renderGithubResult();renderDiscovery();renderBranches();renderPulls();renderReview();renderReviewHistory();
+    renderGithubConnection();renderGithubResult();renderRiskReview();renderDiscovery();renderBranches();renderPulls();renderReview();renderReviewHistory();
     renderGithubVerification($("github-review-verification"),reviewVerification);renderArtifacts();renderArtifactImport();renderWebhookEvents();
     renderSourceConnection();renderSourceReport();renderVerification();
     appendIntegrationEndpoints();
   }
   function assuranceNavigation() {
     const view=location.hash.slice(1);
-    if(view==="github"){$("breadcrumb").textContent=tr("githubWorkspace");refreshGithub().catch(reportError);}
+    if(view==="github"){$("breadcrumb").textContent=tr("operatorGithub");refreshGithub().then(renderRiskReview).catch(reportError);}
     if(view==="source"){$("breadcrumb").textContent=tr("sourceAssurance");refreshSource().catch(reportError);}
   }
   $("github-refresh").addEventListener("click",()=>busy("github-refresh",refreshGithub).finally(updateGithubControls));
@@ -1304,7 +1593,16 @@
   $("github-repositories-prev").addEventListener("click",()=>{repositoryPage--;renderDiscovery();});
   $("github-repositories-next").addEventListener("click",()=>{repositoryPage++;renderDiscovery();});
   $("github-repo-filter").addEventListener("input",()=>{repositoryPage=0;renderDiscovery();});
-  $("github-form").addEventListener("submit",event=>{event.preventDefault();busy("github-inspect",inspectGithub).finally(updateGithubControls);});
+  $("github-form").addEventListener("submit",event=>{event.preventDefault();busy("github-risk-run",runRiskReview).finally(updateGithubControls);});
+  $("github-inspect").addEventListener("click",()=>busy("github-inspect",async()=>{await inspectGithub();$("github-ci-evidence").open=true;}).finally(updateGithubControls));
+  $("github-risk-resume").addEventListener("click",()=>busy("github-risk-resume",()=>runRiskReview(true)).finally(updateGithubControls));
+  $("github-risk-copy").addEventListener("click",copyRiskReview);
+  $("github-risk-forget").addEventListener("click",()=>{
+    if(!riskRunning&&riskJob&&window.confirm(tr("repoRiskForgetHelp"))) {
+      rememberRiskJob(null);riskState="";riskFailed=false;renderRiskReview();updateGithubControls();
+    }
+  });
+  $("github-ref").addEventListener("input",invalidateRiskReport);
   $("github-copy").addEventListener("click",()=>copy(pretty(array(githubSnapshot?.observations))));
   $("github-add-task").addEventListener("click",importGithubObservations);
   $("github-review-form").addEventListener("submit",event=>{event.preventDefault();busy("github-run-review",runReview).finally(updateGithubControls);});
@@ -1325,7 +1623,7 @@
     let target=$(element.dataset.scrollTarget);
     if(target?.hidden&&element.dataset.scrollTarget==="github-ci-panel")target=$("github-inspect-panel");
     if(target&&!target.hidden) {
-      const details=target.closest("#github-advanced");
+      const details=target.closest("#github-advanced,#github-ci-evidence");
       if(details)details.open=true;
       target.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     }

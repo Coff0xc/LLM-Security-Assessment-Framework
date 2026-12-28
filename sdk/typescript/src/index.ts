@@ -5,6 +5,8 @@ import type {
   GitHubPullDetail, GitHubReviewInput, GitHubReviewResult, GitHubReviewJob, GitHubReviewReport,
   GitHubReviewVerification, GitHubReviewSummary, GitHubReviewReceipt, GitHubArtifacts,
   GitHubArtifactImportInput, GitHubArtifactImport, GitHubArtifactVerification, GitHubEvents,
+  GitHubAiSafetyInput, GitHubAiSafetyJob, GitHubAiSafetyReport, GitHubAiSafetyCheckStatus,
+  GuardedTextOptions, GuardedTextResult, GuardedTextReview, TextChunk, Source,
   FeedbackCase, FeedbackCaseContent, FeedbackInput, FeedbackSplit, FeedbackStatus, FeedbackSnapshot,
   FeedbackRun, FeedbackRunSummary, QualityCorpus, QualityCycle, QualityEvaluation, QualityThresholds,
   MemoryEvent, MemoryFact, MemoryMetadata, MemoryRead, MemorySelector, OperationalMetrics, PolicyRecord,
@@ -43,6 +45,107 @@ export interface ProtectionClientOptions {
 
 function invalid(message: string): never { throw new ProtectionError(message, "input"); }
 function protocol(message: string): never { throw new ProtectionError(message, "protocol"); }
+function canonicalJson(value: unknown, ascii: boolean): string {
+  if (typeof value === "string") {
+    const encoded = JSON.stringify(value);
+    return ascii ? encoded.replace(/[\u007f-\uffff]/g,
+      char => "\\u" + char.charCodeAt(0).toString(16).padStart(4, "0")) : encoded;
+  }
+  if (value === null || typeof value === "boolean" || Number.isSafeInteger(value)) {
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) return "[" + value.map(item => canonicalJson(item, ascii)).join(",") + "]";
+  if (obj(value)) {
+    return "{" + Object.keys(value).sort().map(key =>
+      canonicalJson(key, ascii) + ":" + canonicalJson(value[key], ascii)).join(",") + "}";
+  }
+  return protocol("Invalid report digest data");
+}
+
+async function canonicalDigest(value: unknown, ascii: boolean): Promise<string> {
+  if (!globalThis.crypto?.subtle) protocol("SHA-256 verification is unavailable");
+  const bytes = new TextEncoder().encode(canonicalJson(value, ascii));
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function hash(value: unknown, exact: RegExp = /^[0-9a-f]{64}$/): value is string {
+  return typeof value === "string" && exact.test(value);
+}
+
+function nonnegative(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+
+function aiSafetyRef(ref: string | null | undefined): string | null | undefined {
+  if (ref != null && (typeof ref !== "string" || !ref || ref.length > 200 ||
+      ref !== ref.trim() || /[\u0000-\u001f]/.test(ref))) invalid("Provide a valid GitHub revision");
+  return ref;
+}
+
+async function aiSafetyReport(value: JsonObject, repo: string, ref?: string | null): Promise<GitHubAiSafetyReport> {
+  const { coverage, checks, summary } = value;
+  const explicitSha = typeof ref === "string" && /^[0-9a-fA-F]{40}$/.test(ref);
+  if (value.kind !== "github_ai_safety_review" || value.schema_version !== 1 ||
+      typeof value.repo !== "string" || value.repo.toLowerCase() !== repo.toLowerCase() ||
+      !(value.ref === null || typeof value.ref === "string") ||
+      (ref != null && (explicitSha
+        ? typeof value.ref !== "string" || value.ref.toLowerCase() !== ref.toLowerCase() ||
+          (value.commit_sha !== null && value.commit_sha !== ref.toLowerCase())
+        : value.ref !== ref)) ||
+      (value.commit_sha !== null && !hash(value.commit_sha, /^[0-9a-f]{40}$/)) ||
+      (value.source_report_sha256 !== null && !hash(value.source_report_sha256)) ||
+      !["observed", "unknown"].includes(String(value.status)) ||
+      (value.status === "observed" && (value.commit_sha === null || value.source_report_sha256 === null)) ||
+      !hash(value.report_sha256) || !Array.isArray(value.limitations) ||
+      !value.limitations.every(item => typeof item === "string") ||
+      (value.reason !== null && typeof value.reason !== "string") ||
+      !obj(coverage) || typeof coverage.complete !== "boolean" ||
+      !["inspected_files", "unknown_files", "excluded_files"].every(key => nonnegative(coverage[key])) ||
+      !Array.isArray(checks) || !obj(summary)) protocol("Invalid or mismatched GitHub AI safety report");
+
+  const counts: Record<GitHubAiSafetyCheckStatus, number> = { observed: 0, needs_review: 0, unknown: 0 };
+  const identifiers = new Set<string>();
+  for (const check of checks) {
+    if (!obj(check) || typeof check.id !== "string" || !check.id || identifiers.has(check.id) ||
+        !["title", "area", "explanation", "recommendation"].every(key => typeof check[key] === "string" && check[key]) ||
+        !["observed", "needs_review", "unknown"].includes(String(check.status)) ||
+        !["high", "medium", "low"].includes(String(check.priority)) || typeof check.coverage_complete !== "boolean" ||
+        !Array.isArray(check.evidence) || !nonnegative(check.evidence_count) ||
+        check.evidence_count < check.evidence.length) protocol("Invalid GitHub AI safety check");
+    for (const item of check.evidence) {
+      if (!obj(item) || typeof item.path !== "string" || !item.path || typeof item.context !== "string" ||
+          typeof item.observation !== "string" || !nonnegative(item.line) || item.line < 1 ||
+          !hash(item.sha256)) protocol("Invalid GitHub AI safety evidence");
+    }
+    identifiers.add(check.id);
+    counts[check.status as GitHubAiSafetyCheckStatus]++;
+  }
+  for (const status of Object.keys(counts) as GitHubAiSafetyCheckStatus[]) {
+    if (!nonnegative(summary[status]) || summary[status] !== counts[status]) {
+      protocol("Inconsistent GitHub AI safety summary");
+    }
+  }
+  const { report_sha256, ...body } = value;
+  if (await canonicalDigest(body, true) !== report_sha256) {
+    protocol("GitHub AI safety report digest differs from its content");
+  }
+  return value as unknown as GitHubAiSafetyReport;
+}
+
+async function aiSafetyJob(value: JsonObject, repo: string, ref?: string | null): Promise<GitHubAiSafetyJob> {
+  if (typeof value.job_id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value.job_id) ||
+      !["queued", "running", "completed", "failed"].includes(String(value.status))) {
+    protocol("Invalid GitHub AI safety job");
+  }
+  if (value.status === "completed") {
+    if (!obj(value.result)) protocol("Completed review job has no AI safety report");
+    await aiSafetyReport(value.result, repo, ref);
+  }
+  if (value.status === "failed" && typeof value.error !== "string") protocol("Invalid review job failure");
+  return value as unknown as GitHubAiSafetyJob;
+}
+
 function obj(value: unknown): value is JsonObject {
   return !!value && typeof value === "object" && !Array.isArray(value);
 }
@@ -304,6 +407,103 @@ function base64(bytes: Uint8Array): string {
   return result;
 }
 
+const MAX_GUARDED_TEXT_CHARS = 100_000;
+const MAX_GUARDED_CHUNKS = 1024;
+type TextInspector = (text: string, source: Source) => Promise<ProfileCheckResult>;
+
+function hold(reason: string): GuardedTextReview {
+  return { status: "unknown", decision: "hold", reason };
+}
+
+function boundedText(value: unknown): value is string {
+  return typeof value === "string" && value.length <= MAX_GUARDED_TEXT_CHARS * 2 &&
+    Array.from(value).length <= MAX_GUARDED_TEXT_CHARS;
+}
+
+async function completeStream(stream: AsyncIterable<TextChunk> | Iterable<TextChunk>): Promise<string | null> {
+  const chunks: string[] = [];
+  let size = 0, final = false, previousLast = "";
+  for await (const event of stream) {
+    if (final || !obj(event) || typeof event.text !== "string" || typeof event.final !== "boolean" ||
+        chunks.length === MAX_GUARDED_CHUNKS || event.text.length > MAX_GUARDED_TEXT_CHARS * 2) return null;
+    if (event.text.length) {
+      // Provider events may split a UTF-16 surrogate pair across two chunks.
+      const joinedPair = /[\uD800-\uDBFF]/.test(previousLast) && /[\uDC00-\uDFFF]/.test(event.text[0]);
+      size += Array.from(event.text).length - Number(joinedPair);
+      previousLast = event.text.at(-1)!;
+    }
+    if (size > MAX_GUARDED_TEXT_CHARS) return null;
+    chunks.push(event.text);
+    final = event.final;
+  }
+  const output = chunks.join("");
+  return final && boundedText(output) ? output : null;
+}
+
+/** Application-owned text calls protected before invocation and before delivery. */
+export class GuardedTextExchange {
+  constructor(private readonly inspector: TextInspector, private readonly acceptRedacted = false) {}
+
+  private async check(text: unknown, source: Source): Promise<{
+    review: GuardedTextReview; candidate: string | null;
+  }> {
+    if (!["user", "model", "external", "tool", "document"].includes(source)) {
+      return { review: hold("Invalid content source"), candidate: null };
+    }
+    if (!boundedText(text)) return { review: hold("Invalid or oversized content"), candidate: null };
+    try {
+      const report = await this.inspector(text, source);
+      const value = contentResult(report as unknown as JsonObject);
+      if ((value.decision === "allow" || value.decision === "redact") &&
+          (value.coverage.source !== source || value.input_chars !== Array.from(text).length ||
+           (value.decision === "allow" && value.release_text !== text))) {
+        protocol("Incomplete or inconsistent content review");
+      }
+      const review: GuardedTextReview = {
+        status: value.status, decision: value.decision, counts: value.counts, coverage: value.coverage,
+        limitations: value.limitations, profile: report.profile,
+      };
+      const candidate = value.decision === "allow" || (value.decision === "redact" && this.acceptRedacted === true)
+        ? value.release_text : null;
+      return { review, candidate };
+    } catch {
+      return { review: hold("Content review unavailable or inconsistent"), candidate: null };
+    }
+  }
+
+  private async exchange(text: string, source: Source, invoke: (outbound: string) => Promise<string | null>):
+    Promise<GuardedTextResult> {
+    const before = await this.check(text, source);
+    const summary = { input_review: before.review, model_invoked: false, output_review: null };
+    if (before.candidate === null) return { ...summary, response: null, status: "review_required" };
+    let output: string | null;
+    try { output = await invoke(before.candidate); } catch { output = null; }
+    if (output === null) {
+      return { ...summary, model_invoked: true, output_review: hold("Model output did not complete normally"),
+        response: null, status: "model_result_unknown" };
+    }
+    const after = await this.check(output, "model");
+    const reviewed = { ...summary, model_invoked: true, output_review: after.review };
+    return after.candidate === null ? { ...reviewed, response: null, status: "review_required" } :
+      { ...reviewed, response: after.candidate, status: "released" };
+  }
+
+  run(text: string, model: (outbound: string) => string | Promise<string>,
+    { source = "user" }: { source?: Source } = {}): Promise<GuardedTextResult> {
+    return this.exchange(text, source, async outbound => {
+      const output = await model(outbound);
+      return boundedText(output) ? output : null;
+    });
+  }
+
+  /** The host maps normal provider completion to one explicit final text event. */
+  runStream(text: string, model: (outbound: string) =>
+    Iterable<TextChunk> | AsyncIterable<TextChunk> | Promise<Iterable<TextChunk> | AsyncIterable<TextChunk>>,
+    { source = "user" }: { source?: Source } = {}): Promise<GuardedTextResult> {
+    return this.exchange(text, source, async outbound => completeStream(await model(outbound)));
+  }
+}
+
 export class ProtectionClient {
   private readonly origin: string;
   private readonly token?: string;
@@ -523,6 +723,30 @@ export class ProtectionClient {
     }
     return result;
   }
+  /** Use a reviewed profile for every automatic input and output decision. */
+  guardedTextExchange(id: string, expectedRevision: number, options: GuardedTextOptions): GuardedTextExchange {
+    uuid(id); revision(expectedRevision);
+    if (!options || typeof options.expectedDigest !== "string" || !/^[0-9a-f]{64}$/.test(options.expectedDigest)) {
+      invalid("A reviewed profile digest is required");
+    }
+    const expectedDigest = options.expectedDigest;
+    return new GuardedTextExchange(async (text, source) => {
+      const profile = await this.profile(id);
+      if (!obj(profile) || profile.id !== id || profile.revision !== expectedRevision ||
+          profile.digest !== expectedDigest || !obj(profile.policy) ||
+          await canonicalDigest(profile.policy, false) !== expectedDigest) {
+        protocol("Configured profile revision or digest changed");
+      }
+      const model = validatePolicyPin(profile.policy);
+      const result = await this.checkProfile(id, { text, source, expected_revision: expectedRevision });
+      if (result.profile.digest !== expectedDigest ||
+          result.coverage.kind !== (model ? "hybrid_local_entity" : "deterministic_patterns")) {
+        protocol("Service did not evaluate the configured profile");
+      }
+      validateResponsePin(result.coverage.semantic_model, model);
+      return result;
+    }, options.acceptRedacted === true);
+  }
   async gate(input: GateInput): Promise<GateResult> {
     const value = await this.mutate("POST", "/api/v1/gates/evaluate", input);
     if (!["pass", "fail"].includes(String(value.verdict)) || value.passed !== (value.verdict === "pass") ||
@@ -626,6 +850,29 @@ export class ProtectionClient {
     }
     return result;
   }
+  async reviewGitHubAiSafety(input: GitHubAiSafetyInput & { async: true }): Promise<GitHubAiSafetyJob>;
+  async reviewGitHubAiSafety(input: GitHubAiSafetyInput & { async?: false }): Promise<GitHubAiSafetyReport>;
+  async reviewGitHubAiSafety(input: GitHubAiSafetyInput): Promise<GitHubAiSafetyReport | GitHubAiSafetyJob>;
+  async reviewGitHubAiSafety(input: GitHubAiSafetyInput): Promise<GitHubAiSafetyReport | GitHubAiSafetyJob> {
+    const repo = repository(input.repo), ref = aiSafetyRef(input.ref);
+    if (input.async !== undefined && typeof input.async !== "boolean") invalid("Invalid review option");
+    const value = await this.mutate("POST", "/api/v1/github/ai-safety-review", {
+      repo, ...(ref == null ? {} : { ref }), async: input.async === true,
+    }, input.async === true ? 202 : 200);
+    if (input.async === true) {
+      const job = await aiSafetyJob(value, repo, ref);
+      if (job.status !== "queued") protocol("Invalid initial GitHub AI safety job");
+      return job;
+    }
+    return aiSafetyReport(value, repo, ref);
+  }
+  async githubAiSafetyJob(id: string, repo: string, ref?: string | null): Promise<GitHubAiSafetyJob> {
+    const selected = repository(repo), requested = aiSafetyRef(ref);
+    const job = await aiSafetyJob(await this.get<JsonObject>("/api/v1/github/jobs/" + uuid(id)),
+      selected, requested);
+    if (job.job_id !== id) protocol("Unexpected GitHub AI safety job identity");
+    return job;
+  }
   async githubReviewJob(id: string): Promise<GitHubReviewJob> {
     const job = reviewJob(await this.get<JsonObject>("/api/v1/github/jobs/" + uuid(id)));
     if (job.job_id !== id) protocol("Unexpected GitHub review job identity");
@@ -633,6 +880,18 @@ export class ProtectionClient {
   }
   async waitGitHubReview(id: string, options: { timeoutMs?: number; pollIntervalMs?: number; signal?: AbortSignal } = {}):
     Promise<GitHubReviewJob> {
+    return this.waitGitHubJob(id, () => this.githubReviewJob(id), options);
+  }
+  async waitGitHubAiSafety(id: string, repo: string, options: {
+    ref?: string | null; timeoutMs?: number; pollIntervalMs?: number; signal?: AbortSignal;
+  } = {}): Promise<GitHubAiSafetyJob> {
+    repository(repo); aiSafetyRef(options.ref);
+    return this.waitGitHubJob(id, () => this.githubAiSafetyJob(id, repo, options.ref), options);
+  }
+  private async waitGitHubJob<T extends GitHubReviewJob | GitHubAiSafetyJob>(
+    id: string, poll: () => Promise<T>,
+    options: { timeoutMs?: number; pollIntervalMs?: number; signal?: AbortSignal },
+  ): Promise<T> {
     uuid(id);
     const timeout = options.timeoutMs ?? 120_000;
     const interval = options.pollIntervalMs ?? 1000;
@@ -642,7 +901,7 @@ export class ProtectionClient {
     for (;;) {
       if (options.signal?.aborted) throw new ProtectionError("Review polling cancelled; the job may still run", "network");
       if (Date.now() >= deadline) throw new ProtectionError("Review polling timed out; the job may still run", "network");
-      const job = await this.githubReviewJob(id);
+      const job = await poll();
       if (job.status === "completed" || job.status === "failed") return job;
       const wait = Math.min(interval, Math.max(0, deadline - Date.now()));
       await new Promise<void>((resolve, reject) => {

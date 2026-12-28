@@ -5560,6 +5560,142 @@
         ]
       }
     },
+    "/api/v1/github/ai-safety-review": {
+      "post": {
+        "operationId": "githubAiSafetyReview",
+        "tags": [
+          "GitHub integration"
+        ],
+        "summary": "Review bounded AI safety control evidence for one authorized exact repository commit",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "csrfToken": [],
+            "sessionCookie": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Malformed or unsupported request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin, CSRF or loopback access rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision conflict or workspace limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "HTTP body exceeds 4 MiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Workspace storage unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Successful processing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubAISafetyReport"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Local review queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubJob"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GitHubAISafetyReviewRequest"
+              }
+            }
+          }
+        },
+        "description": "Defaults to the selected repository's default branch, resolves one commit and inspects recognized source and configuration evidence without executing repository code. Missing evidence is a review item, not a confirmed vulnerability. A completed asynchronous job returns the report directly."
+      }
+    },
     "/api/v1/github/review": {
       "post": {
         "operationId": "githubReview",
@@ -14423,6 +14559,254 @@
         },
         "additionalProperties": true
       },
+      "GitHubAISafetyReviewRequest": {
+        "type": "object",
+        "required": [
+          "repo"
+        ],
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          },
+          "async": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GitHubAISafetyEvidence": {
+        "type": "object",
+        "required": [
+          "path",
+          "line",
+          "context",
+          "observation",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "context": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GitHubAISafetyCheck": {
+        "type": "object",
+        "required": [
+          "id",
+          "area",
+          "title",
+          "priority",
+          "status",
+          "explanation",
+          "recommendation",
+          "coverage_complete",
+          "evidence_count",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "area": {
+            "enum": [
+              "data",
+              "task",
+              "authorization",
+              "workflow"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "status": {
+            "enum": [
+              "observed",
+              "needs_review",
+              "unknown"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "coverage_complete": {
+            "type": "boolean"
+          },
+          "evidence_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GitHubAISafetyEvidence"
+            },
+            "maxItems": 8
+          }
+        },
+        "additionalProperties": false
+      },
+      "GitHubAISafetyReport": {
+        "type": "object",
+        "required": [
+          "kind",
+          "schema_version",
+          "repo",
+          "ref",
+          "commit_sha",
+          "status",
+          "source_report_sha256",
+          "coverage",
+          "summary",
+          "checks",
+          "limitations",
+          "reason",
+          "report_sha256"
+        ],
+        "properties": {
+          "kind": {
+            "const": "github_ai_safety_review"
+          },
+          "schema_version": {
+            "const": 1
+          },
+          "repo": {
+            "type": "string"
+          },
+          "ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commit_sha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "status": {
+            "enum": [
+              "observed",
+              "unknown"
+            ]
+          },
+          "source_report_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "complete",
+              "inspected_files",
+              "unknown_files",
+              "excluded_files"
+            ],
+            "properties": {
+              "complete": {
+                "type": "boolean"
+              },
+              "inspected_files": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown_files": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded_files": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "summary": {
+            "type": "object",
+            "required": [
+              "observed",
+              "needs_review",
+              "unknown"
+            ],
+            "properties": {
+              "observed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "needs_review": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GitHubAISafetyCheck"
+            },
+            "minItems": 12,
+            "maxItems": 12
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
       "GitHubReviewRequest": {
         "type": "object",
         "required": [
@@ -14572,7 +14956,14 @@
             ]
           },
           "result": {
-            "$ref": "#/components/schemas/GitHubReviewResult"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GitHubReviewResult"
+              },
+              {
+                "$ref": "#/components/schemas/GitHubAISafetyReport"
+              }
+            ]
           },
           "error": {
             "type": "string"

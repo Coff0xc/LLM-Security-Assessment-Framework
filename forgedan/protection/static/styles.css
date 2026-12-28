@@ -851,6 +851,92 @@ dialog[open]::backdrop { animation:backdrop-arrival 160ms ease-out both }
   .github-picker-repo-actions { min-width:85px; max-width:42% }
   .github-import-entry .connection-heading>.button { width:100% }
 }
+
+/* Operator AI safety analysis and integration. Status colors describe evidence, not confirmed vulnerabilities. */
+.github-risk-layout { grid-template-columns:minmax(230px,.78fr) minmax(0,1.5fr); align-items:start; }
+.github-risk-layout .button.block + .button.block { margin-top:9px; }
+.repo-risk-panel { min-width:0; }
+.repo-risk-panel .panel-heading { flex-wrap:wrap; gap:12px; }
+.repo-risk-panel .panel-heading>div:first-child { flex:1; min-width:180px; }
+.repo-risk-result-intro>strong { font-size:16px; overflow-wrap:anywhere; }
+.repo-risk-result-intro>.help { margin:5px 0 14px; line-height:1.6; }
+.repo-risk-counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 17px; }
+.repo-risk-count { display:grid; align-content:start; gap:5px; min-width:0; border:1px solid var(--stroke); border-radius:var(--radius); padding:11px; background:var(--surface-raised); }
+.repo-risk-count strong { font-size:25px; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums; }
+.repo-risk-count[data-status=needs_review] { background:#2b2119; border-color:#76543a; }
+.repo-risk-count[data-status=needs_review] strong { color:var(--warn); }
+.repo-risk-count[data-status=unknown] { background:#222929; border-color:#536062; }
+.repo-risk-count[data-status=observed] { background:var(--evidence-surface); border-color:var(--evidence-stroke); }
+.repo-risk-count[data-status=observed] strong { color:var(--evidence); }
+.repo-risk-count span { font-size:12px; font-weight:550; overflow-wrap:anywhere; color:var(--muted); }
+.repo-risk-scope { margin:14px 0 17px; padding:13px; background:var(--surface-raised); border:1px solid var(--stroke-soft); border-radius:var(--radius); }
+.repo-risk-scope .evidence-facts { margin:8px 0; }
+.repo-risk-scope .evidence-facts dd { overflow-wrap:anywhere; min-width:0; }
+.repo-risk-scope code { white-space:normal; overflow-wrap:anywhere; }
+.repo-risk-scope .notice { margin:9px 0 0; }
+.repo-risk-check-list { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; margin:10px 0 14px; }
+.repo-risk-check { border:1px solid var(--stroke); border-inline-start:3px solid var(--stroke); padding:13px 14px; border-radius:var(--radius); background:var(--surface); min-width:0; }
+.repo-risk-check[data-status=needs_review] { border-inline-start-color:var(--warn); }
+.repo-risk-check[data-status=unknown] { border-inline-start-color:#8d9a99; }
+.repo-risk-check[data-status=observed] { border-inline-start-color:var(--evidence); }
+.repo-risk-check-head { display:flex; align-items:flex-start; gap:10px; justify-content:space-between; }
+.repo-risk-check-head h3 { font-size:16px; overflow-wrap:anywhere; margin:0; line-height:1.4; }
+.repo-risk-check-head .tag { flex-shrink:0; }
+.repo-risk-labels { display:flex; align-items:center; flex-wrap:wrap; gap:7px 12px; margin:7px 0 8px; font-size:11px; color:var(--muted); }
+.repo-risk-explanation { font-size:13px; line-height:1.65; margin:7px 0; color:var(--ink); }
+.repo-risk-suggestion { background:var(--evidence-surface); border:1px solid var(--evidence-stroke); border-radius:var(--radius); margin:11px 0; padding:9px 11px; }
+.repo-risk-suggestion strong,.repo-risk-locations strong { color:var(--evidence); font-size:12px; }
+.repo-risk-suggestion p { margin:4px 0 0; line-height:1.55; font-size:13px; }
+.repo-risk-locations { font-size:12px; margin:9px 0; }
+.repo-risk-locations ul,.repo-risk-technical ul { padding-inline-start:17px; margin:5px 0; }
+.repo-risk-locations li,.repo-risk-technical li { padding:3px 0; overflow-wrap:anywhere; word-break:break-word; }
+.repo-risk-locations .run-link,.repo-risk-technical a { display:inline; white-space:normal; }
+.repo-risk-technical { font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+.repo-risk-technical p { line-height:1.6; }
+.repo-risk-next-action { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:17px 0; padding:14px; background:var(--evidence-surface); border:1px solid var(--evidence-stroke); border-radius:var(--radius); }
+.repo-risk-next-action>div { font-size:13px; max-width:42ch; flex:1; min-width:145px; }
+.repo-risk-pending { padding:26px 14px; }
+.repo-risk-pulse { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--evidence-stroke); border-radius:50%; color:var(--evidence); background:var(--evidence-surface); animation:repo-risk-pulse 2s ease-in-out infinite; }
+@keyframes repo-risk-pulse { 0%,100% { transform:scale(1); opacity:.9; } 50% { transform:scale(1.12); opacity:.55; } }
+.guard-workflow { margin-bottom:17px; }
+.guard-workflow .operator-guidance { margin:13px 0 0; }
+.guard-flow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:14px; }
+.guard-flow article { padding:14px; background:var(--surface); border:1px solid var(--stroke); border-radius:var(--radius); align-self:stretch; min-width:0; }
+.guard-flow article .nav-icon { width:27px; height:27px; color:var(--evidence); margin-bottom:6px; }
+.guard-flow h3 { font-size:15px; margin:4px 0; }
+.guard-flow p { color:var(--muted); font-size:13px; line-height:1.55; margin:7px 0 0; }
+.guard-flow-arrow { color:var(--evidence); font-size:18px; }
+.guard-configuration { grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr); align-items:start; }
+.guard-configuration .panel { min-width:0; }
+.guard-profile-details { margin:12px 0 14px; }
+.guard-profile-facts { display:grid; gap:8px; margin:0; }
+.guard-profile-facts>div { display:grid; gap:3px; padding:9px 10px; border:1px solid var(--stroke-soft); border-radius:var(--radius); }
+.guard-profile-facts dt { color:var(--muted); font-size:11px; }
+.guard-profile-facts dd { margin:0; font-size:12px; color:var(--ink); overflow-wrap:anywhere; }
+.guard-create { padding:14px 0; border-top:1px solid var(--stroke-soft); border-bottom:1px solid var(--stroke-soft); }
+.guard-create .help { line-height:1.6; margin:0 0 11px; }
+.guard-create .text-link { margin-top:10px; display:inline-block; }
+.guard-service { margin-top:15px; }
+.guard-service .table-heading { padding:0; }
+.guard-service .help { line-height:1.6; }
+.guard-code-choice { flex:1; min-width:150px; }
+.guard-code { max-width:100%; overflow:auto; font-size:12px; line-height:1.65; margin:12px 0; padding:13px; border-radius:var(--radius); background:#111a18; border:1px solid var(--evidence-stroke); color:var(--evidence); white-space:pre; }
+.guard-configuration .check-label { margin:12px 0; line-height:1.5; }
+#github-ci-evidence>.panel { margin:12px 14px; }
+@media(max-width:1000px) {
+  .github-risk-layout,.guard-configuration { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:760px) {
+  .repo-risk-count { padding:10px 8px; }
+  .repo-risk-count strong { font-size:21px; }
+  .repo-risk-check { padding:12px; }
+  .repo-risk-check-head { flex-wrap:wrap; }
+  .repo-risk-scope { padding:11px; }
+  .guard-flow { grid-template-columns:minmax(0,1fr); gap:7px; }
+  .guard-flow-arrow { transform:rotate(90deg); justify-self:center; }
+  .github-picker-repo-actions { max-width:43%; min-width:100px; }
+  .guard-code-choice { flex-basis:100%; }
+}
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important }
   .workbench-progress>span { width:100%; transform:none }

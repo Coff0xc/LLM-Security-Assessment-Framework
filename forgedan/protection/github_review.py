@@ -449,6 +449,9 @@ def _git_command(git: str, directory: Path, *arguments) -> list:
     return [
         git,
         "--no-pager",
+        # Git for Windows indexes packs and reads objects in deep cache paths.
+        # This option is local to the subprocess, without changing user config.
+        *(["-c", "core.longpaths=true"] if os.name == "nt" else []),
         "-c",
         "safe.directory=" + directory.as_posix(),
         "-c",
@@ -821,6 +824,21 @@ class GitHubSourceCache:
                 "reason": exc.code,
             }
         return {"repo": canonical, "sha": exact, "status": "observed"}
+
+    def audit_ai_controls(self, repo: str, sha: str, *, fetch=True) -> dict:
+        """Collect an immutable, single-commit source control inventory."""
+        canonical, exact = self._authorized(repo), _commit(sha)
+        if type(fetch) is not bool:
+            raise ValueError("fetch must be boolean")
+        try:
+            with self._locked(canonical) as directory:
+                self._ensure(directory, canonical, exact, fetch)
+                report = audit_source(directory, revision=exact, ai_controls=True)
+        except _Unavailable as exc:
+            return {"report": None, "reason": exc.code}
+        except ValueError:
+            return {"report": None, "reason": "source_audit_unavailable"}
+        return {"report": report, "reason": None}
 
     def review(self, repo: str, base_sha: str, head_sha: str, *, fetch=True) -> dict:
         canonical = self._authorized(repo)

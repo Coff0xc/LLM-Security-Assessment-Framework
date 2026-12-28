@@ -171,6 +171,49 @@ _RULES = {
         {"python", "javascript", "configuration", "ci"},
     ),
 }
+# Additional operator-facing checks are opt-in so existing immutable source
+# audit receipts and their exact digests remain reproducible.
+_AI_OPERATOR_RULES = {
+    "task_evidence": (
+        "A recognized local task evidence evaluation call.",
+        {"python", "javascript"},
+    ),
+    "ai_client_reference": (
+        "A recognized AI client package import/reference.",
+        {"python", "javascript"},
+    ),
+}
+_AI_PYTHON_PACKAGES = frozenset(
+    {
+        "openai",
+        "anthropic",
+        "google.generativeai",
+        "google.genai",
+        "transformers",
+        "langchain",
+        "langchain_openai",
+    }
+)
+_AI_JS_PACKAGES = frozenset(
+    {
+        "openai",
+        "@anthropic-ai/sdk",
+        "@google/generative-ai",
+        "@google/genai",
+        "ai",
+        "@langchain/openai",
+        "@langchain/anthropic",
+        "langchain",
+    }
+)
+
+
+def _known_ai_package(name, packages):
+    return any(
+        name == package or name.startswith(package + ".") for package in packages
+    )
+
+
 _LIMITATIONS = [
     "Local syntactic inventory only. No code, tests, build, CI or external verification was executed.",
     "Observed evidence does not prove a call is reachable, enforced, correctly authorized or deployed.",
@@ -257,6 +300,9 @@ def _git(root: Path, args: tuple, bound: int, *, optional=False) -> Optional[byt
     command = [
         executable,
         "--no-pager",
+        # Git for Windows indexes packs and reads objects in deep cache paths.
+        # This option is local to the subprocess, without changing user config.
+        *(["-c", "core.longpaths=true"] if os.name == "nt" else []),
         "-c",
         "safe.directory=" + root.as_posix(),
         "-c",
@@ -645,7 +691,7 @@ def _call_fields(node: ast.Call) -> dict:
     return fields
 
 
-def _python_signals(text: str, path: str) -> list:
+def _python_signals(text: str, path: str, *, ai_controls=False) -> list:
     tree = ast.parse(text, filename="<local-source>")
     nodes = list(ast.walk(tree))
     found = []
@@ -693,6 +739,15 @@ def _python_signals(text: str, path: str) -> list:
                     imported.append(alias.name)
         if imported:
             found.append(("sdk_reference", node.lineno, "python_protection_import"))
+        if ai_controls:
+            names = []
+            if isinstance(node, ast.Import):
+                names = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                names = [node.module]
+                names.extend(node.module + "." + alias.name for alias in node.names)
+            if any(_known_ai_package(name, _AI_PYTHON_PACKAGES) for name in names):
+                found.append(("ai_client_reference", node.lineno, "ai_sdk_import"))
 
     def resolve(node):
         name = _name(node)
@@ -712,6 +767,14 @@ def _python_signals(text: str, path: str) -> list:
                 and (resolved.endswith((".ProtectionClient", ".GuardedTextExchange")))
                 else None
             )
+            if ai_controls and isinstance(node.value, ast.Call):
+                factory_client, _, method = _name(node.value.func).partition(".")
+                if (
+                    method == "guarded_text_exchange"
+                    and lookup(clients, scopes[node], factory_client)
+                    == "ProtectionClient"
+                ):
+                    kind = "GuardedTextExchange"
             targets = node.targets if isinstance(node, ast.Assign) else [node.target]
             for target in targets:
                 if isinstance(target, ast.Name):
@@ -749,7 +812,16 @@ def _python_signals(text: str, path: str) -> list:
                             "recognized_input_inspection_call",
                         )
                     )
-            if recognized == "GuardedTextExchange" and method == "run":
+            if ai_controls and (
+                (recognized == "ProtectionClient" and method == "evaluate")
+                or (local_api and resolved.endswith(".evaluate_task"))
+            ):
+                found.append(
+                    ("task_evidence", node.lineno, "task_evidence_evaluation_call")
+                )
+            if recognized == "GuardedTextExchange" and (
+                method == "run" or (ai_controls and method == "run_stream")
+            ):
                 found.extend(
                     (rule, node.lineno, "guarded_exchange_call")
                     for rule in ("input_preflight", "output_preflight")
@@ -868,7 +940,7 @@ def _context(path: str, category: str) -> str:
     return "application_source"
 
 
-def _javascript_signals(text: str, path: str) -> list:
+def _javascript_signals(text: str, path: str, *, ai_controls=False) -> list:
     # Restrict to conventional static imports and assignments. Text matches
     # are review hints; comments are suppressed without attempting JS execution.
     clean = re.sub(
@@ -885,6 +957,20 @@ def _javascript_signals(text: str, path: str) -> list:
         ("sdk_reference", _line(clean, m.start()), "static_typescript_sdk_import")
         for m in imports
     ]
+    if ai_controls:
+        references = re.finditer(
+            r'(?m)^[ \t]*import\s+[^;]{0,350}?\sfrom\s*["\']([^"\']+)["\']',
+            clean,
+        )
+        for match in references:
+            if match.group(1) in _AI_JS_PACKAGES:
+                found.append(
+                    (
+                        "ai_client_reference",
+                        _line(clean, match.start()),
+                        "ai_sdk_import_text",
+                    )
+                )
     if imports:
         clients = set(
             re.findall(
@@ -895,13 +981,19 @@ def _javascript_signals(text: str, path: str) -> list:
             calls = re.finditer(
                 r"\b"
                 + re.escape(client)
-                + r"\.(inspect|inspectArtifact|checkProfile|updateProfile|deleteProfile|setPolicy|gate|remember)\s*\(",
+                + r"\.(inspect|inspectArtifact|checkProfile|updateProfile|deleteProfile|setPolicy|gate|remember"
+                + ("|evaluate" if ai_controls else "")
+                + r")\s*\(",
                 clean,
             )
             for match in calls:
                 method = match.group(1)
                 tail = _javascript_arguments(clean, match.end())
                 line = _line(clean, match.start())
+                if ai_controls and method == "evaluate":
+                    found.append(
+                        ("task_evidence", line, "task_evidence_evaluation_call_text")
+                    )
                 if method in ("inspect", "checkProfile"):
                     if re.search(r'\bsource\s*:\s*["\']model["\']', tail):
                         found.append(
@@ -942,6 +1034,26 @@ def _javascript_signals(text: str, path: str) -> list:
                     found.append(
                         ("memory_consent", line, "explicit_consent_fields_text")
                     )
+        if ai_controls:
+            for client in sorted(clients):
+                guards = re.findall(
+                    r"\b(?:const|let|var)\s+(\w+)\s*=\s*"
+                    + re.escape(client)
+                    + r"\.guardedTextExchange\s*\(",
+                    clean,
+                )
+                for guard in guards:
+                    for match in re.finditer(
+                        r"\b" + re.escape(guard) + r"\.(?:run|runStream)\s*\(", clean
+                    ):
+                        found.extend(
+                            (
+                                rule,
+                                _line(clean, match.start()),
+                                "guarded_exchange_call_text",
+                            )
+                            for rule in ("input_preflight", "output_preflight")
+                        )
         if _test_path(path):
             for match in re.finditer(r"(?m)\b(?:test|it)\s*\(", clean):
                 found.append(
@@ -1121,17 +1233,17 @@ def _config_signals(text: str, path: str, category: str) -> list:
     return found
 
 
-def _signals(data: bytes, name: str, category: str) -> tuple:
+def _signals(data: bytes, name: str, category: str, *, ai_controls=False) -> tuple:
     try:
         text = data.decode("utf-8-sig")
         if "\0" in text:
             raise ValueError("unsupported text")
         if category in ("python", "manifest_python"):
-            found = _python_signals(text, name)
+            found = _python_signals(text, name, ai_controls=ai_controls)
             if category == "manifest_python":
                 found.extend(_config_signals(text, name, category))
         elif category == "javascript":
-            found = _javascript_signals(text, name)
+            found = _javascript_signals(text, name, ai_controls=ai_controls)
         else:
             found = _config_signals(text, name, category)
     except (
@@ -1146,7 +1258,7 @@ def _signals(data: bytes, name: str, category: str) -> tuple:
     return sorted(set(found)), None
 
 
-def audit_source(root, revision: Optional[str] = None) -> dict:
+def audit_source(root, revision: Optional[str] = None, *, ai_controls=False) -> dict:
     """Audit an authorized local repository; revision=None includes worktree changes."""
     repo = _repository(root)
     mode = "working_tree" if revision is None else "commit"
@@ -1238,7 +1350,9 @@ def audit_source(root, revision: Optional[str] = None) -> dict:
                     differs = _blob_id(data, item["oid"]) != item["oid"]
                     entry["index_bytes_match"] = not differs
                     exact_changes = exact_changes or differs
-                signals, failure = _signals(data, name, category)
+                signals, failure = _signals(
+                    data, name, category, ai_controls=ai_controls
+                )
                 if failure:
                     entry.update(status="unknown", reason=failure)
                     incomplete.add(category)
@@ -1291,7 +1405,8 @@ def audit_source(root, revision: Optional[str] = None) -> dict:
         ),
     }
     rules = []
-    for rule, (summary, categories) in _RULES.items():
+    selected_rules = {**_RULES, **_AI_OPERATOR_RULES} if ai_controls else _RULES
+    for rule, (summary, categories) in selected_rules.items():
         values = sorted(
             evidence[rule], key=lambda e: (e["path"], e["line"], e["observation"])
         )
@@ -1308,6 +1423,8 @@ def audit_source(root, revision: Optional[str] = None) -> dict:
             "artifact_preflight",
             "profile_revision",
             "memory_consent",
+            "task_evidence",
+            "ai_client_reference",
         ):
             application_status = (
                 "observed"

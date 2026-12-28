@@ -14,6 +14,17 @@ FORGEDAN 是一款可在本地部署的 AI 安全工作台，面向开发者、�
 
 首页按操作目标组织功能。可以一键体验隐私检测或任务审查样例，也可以粘贴文本、检查交付文件、管理经过授权的本地记忆，或从已登录的 GitHub 账户导入仓库。专门的研究和配置功能集中在高级工具中。
 
+## 两条实际使用路径
+
+- **仓库安全分析** — 从已授权 GitHub 账户选择项目并发起分析。工作台读取指定版本的静态 AI 防护控制证据，按已观察、需要确认和证据不足展示检查结果、能够定位的文件与行号，以及建议的修复动作。
+- **应用自动防护** — 在工作台使用当前安全策略创建或选择应用配置，将固定版本的配置接入 Python 或 TypeScript SDK。宿主应用通过防护适配器执行已有的模型调用，输入未获放行时停止请求，输出未获放行时暂停交付。当策略版本或证据不符合要求时，流程暂停交付。
+
+[仓库 AI 安全分析指南](docs/protection-repository-risk.md) · [自动防护接入指南](docs/automatic-protection.md) · [实际工作台截图](docs/screenshots/ai-safety-review/README.md)。
+
+| 仓库 AI 安全分析 | 接入自动防护 |
+| --- | --- |
+| [![仓库分析报告](docs/screenshots/ai-safety-review/ai-safety-report-zh.png)](docs/screenshots/ai-safety-review/ai-safety-report-zh.png) | [![自动防护配置](docs/screenshots/ai-safety-review/ai-safety-integration-zh.png)](docs/screenshots/ai-safety-review/ai-safety-integration-zh.png) |
+
 ## 解决什么问题
 
 | 问题 | FORGEDAN 的解决方式 |

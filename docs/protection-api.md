@@ -6,6 +6,8 @@ The quality feedback API supports explicit sample retention, reviewer decisions,
 
 The versioned [OpenAPI 3.1 document](protection-openapi.json) describes every request, response and endpoint, including schemas for task policy, evidence, memory and release gates. The running service also exposes the contract at `GET /api/v1/openapi.json`.
 
+For an operator-oriented repository assessment, use the [repository AI safety review](protection-repository-risk.md). To apply fixed content policy to actual application-owned model calls, follow the [automatic protection integration guide](automatic-protection.md).
+
 ## Start a development workspace
 
 From the repository root, with supported Python installed:

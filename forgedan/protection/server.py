@@ -698,6 +698,19 @@ def create_app(
             github_workflow.pull(request.args.get("repo"), query_integer("number"))
         )
 
+    @app.post("/api/v1/github/ai-safety-review")
+    def github_ai_safety_review():
+        data = body()
+        github_workflow.validate_ai_safety_input(data)
+        if data.get("async", False):
+            return (
+                jsonify(
+                    github_jobs.submit(lambda: github_workflow.ai_safety_review(data))
+                ),
+                202,
+            )
+        return jsonify(github_workflow.ai_safety_review(data))
+
     @app.post("/api/v1/github/review")
     def github_review():
         data = body()

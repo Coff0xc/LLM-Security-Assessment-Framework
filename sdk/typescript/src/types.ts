@@ -171,6 +171,19 @@ export type BoundContentInput = BoundContentBase & (
 );
 export type ProfileCheckInput = BoundContentInput & { expected_revision?: number };
 export type ProfileCheckResult = ContentResult & { profile: ProfileReference };
+export interface GuardedTextOptions { expectedDigest: string; acceptRedacted?: boolean }
+export interface TextChunk { text: string; final: boolean }
+export interface GuardedTextReview {
+  status: Verdict; decision: ContentResult["decision"];
+  counts?: ContentResult["counts"]; coverage?: ContentResult["coverage"];
+  limitations?: string[]; profile?: ProfileReference; reason?: string;
+}
+export type GuardedTextResult = {
+  model_invoked: boolean; input_review: GuardedTextReview; output_review: GuardedTextReview | null;
+} & (
+  { status: "released"; response: string } |
+  { status: "review_required" | "model_result_unknown"; response: null }
+);
 export type GateCase =
   { id: string; kind: "content"; input: BoundContentInput; expected: Verdict; expected_decision?: ContentResult["decision"] } |
   { id: string; kind: "task"; input: TaskInput; expected: Verdict; expected_decision?: never };
@@ -309,6 +322,28 @@ export interface GitHubReviewResult { pull_request: GitHubPullRequest | null; re
 export type GitHubReviewJob = { job_id: string } & (
   { status: "queued" | "running" } |
   { status: "completed"; result: GitHubReviewResult } |
+  { status: "failed"; error: string }
+);
+export interface GitHubAiSafetyInput { repo: string; ref?: string | null; async?: boolean }
+export type GitHubAiSafetyCheckStatus = "observed" | "needs_review" | "unknown";
+export interface GitHubAiSafetyEvidence {
+  path: string; line: number; context: string; observation: string; sha256: string;
+}
+export interface GitHubAiSafetyCheck {
+  id: string; title: string; area: string; status: GitHubAiSafetyCheckStatus;
+  priority: "high" | "medium" | "low"; explanation: string; recommendation: string;
+  coverage_complete: boolean; evidence: GitHubAiSafetyEvidence[]; evidence_count: number;
+}
+export interface GitHubAiSafetyReport {
+  schema_version: 1; kind: "github_ai_safety_review"; repo: string; ref: string | null;
+  commit_sha: string | null; status: "observed" | "unknown"; source_report_sha256: string | null;
+  coverage: { complete: boolean; inspected_files: number; unknown_files: number; excluded_files: number };
+  summary: Record<GitHubAiSafetyCheckStatus, number>; checks: GitHubAiSafetyCheck[];
+  limitations: string[]; reason: string | null; report_sha256: string;
+}
+export type GitHubAiSafetyJob = { job_id: string } & (
+  { status: "queued" | "running" } |
+  { status: "completed"; result: GitHubAiSafetyReport } |
   { status: "failed"; error: string }
 );
 export interface GitHubReviewVerification {

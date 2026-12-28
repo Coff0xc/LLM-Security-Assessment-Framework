@@ -24,6 +24,7 @@
         <a class="nav-link" href="#artifact" data-view="artifact"><span class="nav-icon nav-artifact" aria-hidden="true"></span><span data-i18n="operatorFile">Artifact</span></a>
         <a class="nav-link" href="#task" data-view="task"><span class="nav-icon nav-task" aria-hidden="true"></span><span data-i18n="operatorTask">Task</span></a>
         <a class="nav-link" href="#github" data-view="github"><span class="nav-icon nav-github" aria-hidden="true"></span><span data-i18n="operatorGithub">Github</span></a>
+        <a class="nav-link" href="#integration" data-view="integration"><span class="nav-icon nav-integration" aria-hidden="true"></span><span data-i18n="operatorProtection">Integration</span></a>
         <a class="nav-link" href="#vault" data-view="vault"><span class="nav-icon nav-vault" aria-hidden="true"></span><span data-i18n="operatorMemory">Vault</span></a>
         <a class="nav-link" href="#history" data-view="history"><span class="nav-icon nav-history" aria-hidden="true"></span><span data-i18n="history">History &amp; comparison</span></a>
       </div>
@@ -36,7 +37,6 @@
         <a class="nav-link" href="#study" data-view="study"><span class="nav-icon nav-study" aria-hidden="true"></span><span data-i18n="study">Model &amp; guardrail study</span></a>
         <a class="nav-link" href="#policy" data-view="policy"><span class="nav-icon nav-policy" aria-hidden="true"></span><span data-i18n="policy">Safety policy</span></a>
         <a class="nav-link" href="#profiles" data-view="profiles"><span class="nav-icon nav-profiles" aria-hidden="true"></span><span data-i18n="profiles">Policy profiles</span></a>
-        <a class="nav-link" href="#integration" data-view="integration"><span class="nav-icon nav-integration" aria-hidden="true"></span><span data-i18n="integration">Integration</span></a>
         </div>
       </details>
     </nav>
@@ -57,8 +57,9 @@
           <div class="page-head overview-intro">
             <div><h1 id="overview-title" data-i18n="operatorHeadline">Check AI safety before you share or act</h1><p data-i18n="operatorIntro">Check for sensitive information, verify AI task evidence and review actual GitHub checks.</p></div>
             <div class="inline-actions">
-              <button class="button primary" id="privacy-demo-overview" type="button" data-i18n="operatorTryContent">Try a privacy check</button>
-              <button class="button secondary" id="github-import-home" type="button" data-i18n="githubDiscover">Import from GitHub</button>
+              <button class="button primary" id="github-import-home" type="button" data-i18n="repoRiskImport">Import and analyze</button>
+              <button class="button secondary" id="privacy-demo-overview" type="button" data-i18n="operatorTryContent">Try a privacy check</button>
+              <a class="button secondary" href="#integration" data-i18n="operatorProtection">Automatic protection</a>
             </div>
           </div>
         </div>
@@ -333,13 +334,51 @@
         </div>
       </section>
       <section class="view" id="view-integration" aria-labelledby="integration-title" hidden>
-        <div class="page-head"><div><p class="eyebrow">CONTROL / INTEGRATION</p><h1 id="integration-title" data-i18n="integrationTitle">Application integration</h1><p data-i18n="integrationDescription">Connect the service to AI applications and workflows you own or maintain with permission.</p></div></div>
-        <div class="panel"><div class="panel-heading"><div><h2 data-i18n="connection">Service connection</h2><p data-i18n="connectionDescription">Use this service's same-origin HTTP API.</p></div><span class="tag neutral" id="integration-status"></span></div><div class="address-line"><code id="service-address"></code><button class="button secondary small" id="copy-address" type="button" data-i18n="copy">Copy</button></div><div class="notice subtle" data-i18n="integrationBoundary">Applications submit their own task state and content. They remain responsible for enforcing release, pause and execution. Independent evidence is required for external effects, third-party processing and unconnected apps.</div></div>
-        <div class="section-head"><h2 data-i18n="integrationWorkflow">Integration workflow</h2></div><div class="capability-grid" id="integration-flow"></div>
-        <div class="panel endpoint-panel"><h2 data-i18n="apiEndpoints">HTTP endpoints</h2><div class="table-scroll"><table><thead><tr><th data-i18n="method">Method</th><th data-i18n="path">Path</th><th data-i18n="purpose">Purpose</th></tr></thead><tbody id="api-body"></tbody></table></div></div>
+        <div class="page-head"><div><h1 id="integration-title" data-i18n="operatorProtection">Automatic AI protection</h1><p data-i18n="operatorProtectionHelp">Add protection before each model request and before every reply is delivered.</p></div></div>
+        <section class="panel guard-workflow">
+          <div class="panel-heading"><div><h2 data-i18n="guardWorkflowTitle">How automatic protection works</h2><p data-i18n="guardWorkflowHelp">Your application calls the guard around its existing model function.</p></div></div>
+          <div class="guard-flow">
+            <article><span class="nav-icon nav-content" aria-hidden="true"></span><h3 data-i18n="guardInput">1. Check input</h3><p data-i18n="guardInputHelp">Sensitive text is checked before it reaches the model. Unsafe or uncertain content stops the call.</p></article>
+            <span class="guard-flow-arrow" aria-hidden="true">→</span>
+            <article><span class="nav-icon nav-task" aria-hidden="true"></span><h3 data-i18n="guardModel">2. Call your model</h3><p data-i18n="guardModelHelp">Use your own authorized model function with approved input.</p></article>
+            <span class="guard-flow-arrow" aria-hidden="true">→</span>
+            <article><span class="nav-icon nav-vault" aria-hidden="true"></span><h3 data-i18n="guardOutput">3. Check output</h3><p data-i18n="guardOutputHelp">Check the complete response before release. Release only approved output.</p></article>
+          </div>
+          <p class="operator-guidance" data-i18n="guardRuntimeNotVerified">Connecting the SDK requires deployment in your application. The workbench does not verify live model calls here.</p>
+        </section>
+        <div class="review-layout guard-configuration">
+          <div class="panel">
+            <div class="panel-heading"><div><h2 data-i18n="guardConfigure">Choose a protection policy</h2><p data-i18n="guardConfigureHelp">Choose a saved profile. The generated code pins its current revision and fingerprint.</p></div><button class="button secondary small" id="guard-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+            <label class="stack"><span data-i18n="profiles">Policy profiles</span><select id="guard-profile"><option value="">—</option></select></label>
+            <div id="guard-profile-details" class="guard-profile-details" aria-live="polite"></div>
+            <div class="guard-create">
+              <p class="help" data-i18n="guardCreateHelp">If you have no profile, save the current content policy as a new application profile.</p>
+              <label class="stack"><span data-i18n="profileName">Profile name</span><input id="guard-profile-name" type="text" maxlength="80" value="" autocomplete="off" data-placeholder="guardProfilePlaceholder" placeholder="My AI application"></label>
+              <button class="button secondary block" id="guard-create" type="button" data-i18n="guardCreate">Create profile from current policy</button>
+              <a class="text-link" href="#profiles" data-i18n="guardManageProfiles">Manage protection policies</a>
+            </div>
+            <div class="guard-service">
+              <div class="table-heading"><h3 data-i18n="connection">Service connection</h3><span class="tag neutral" id="integration-status"></span></div>
+              <div class="address-line"><code id="service-address"></code><button class="button secondary small" id="copy-address" type="button" data-i18n="copy">Copy</button></div>
+              <p class="help" data-i18n="guardConnectionScope">The URL must be reachable from your application; provide credentials using the application's secret configuration when required.</p>
+            </div>
+          </div>
+          <div class="panel result-panel">
+            <div class="panel-heading"><div><h2 data-i18n="guardCodeTitle">Copy the integration example</h2><p data-i18n="guardCodeHelp">Use your own authorized model function. Review the policy before deployment.</p></div></div>
+            <div class="inline-actions"><label class="stack guard-code-choice"><span data-i18n="guardSdkLanguage">SDK language</span><select id="guard-language"><option value="python">Python</option><option value="typescript">TypeScript</option></select></label><button class="button primary" id="guard-copy" type="button" data-i18n="copy" disabled>Copy</button></div>
+            <label class="check-label"><input type="checkbox" id="guard-accept-redacted"><span data-i18n="guardAcceptRedacted">Automatically use an approved redacted candidate when business policy allows it</span></label>
+            <div id="guard-example" aria-live="polite"></div>
+            <p class="notice subtle" data-i18n="guardReleaseRule">Deliver the response only when the guard returns the released status. Redacted content is held by default; only enable it after your application approves that policy.</p>
+          </div>
+        </div>
+        <details class="panel operator-disclosure"><summary data-i18n="operatorAdvanced">Advanced tools</summary>
+          <div class="panel"><div class="notice subtle" data-i18n="integrationBoundary">Applications submit their own task state and content. They remain responsible for enforcing release, pause and execution.</div>
+          <div class="section-head"><h2 data-i18n="integrationWorkflow">Integration workflow</h2></div><div class="capability-grid" id="integration-flow"></div></div>
+          <div class="panel endpoint-panel"><h2 data-i18n="apiEndpoints">HTTP endpoints</h2><div class="table-scroll"><table><thead><tr><th data-i18n="method">Method</th><th data-i18n="path">Path</th><th data-i18n="purpose">Purpose</th></tr></thead><tbody id="api-body"></tbody></table></div></div>
+        </details>
       </section>
       <section class="view" id="view-github" aria-labelledby="github-title" hidden>
-        <div class="page-head"><div><h1 id="github-title" data-i18n="githubWorkspace">GitHub evidence</h1><p data-i18n="operatorGithubHelp">Select your repository and see the actual commit and CI results on GitHub.</p></div><button class="button secondary" id="github-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+        <div class="page-head"><div><h1 id="github-title" data-i18n="operatorGithub">Repository AI safety review</h1><p data-i18n="operatorGithubHelp">Select your repository and see the actual commit and CI results on GitHub.</p></div><button class="button secondary" id="github-refresh" type="button" data-i18n="refresh">Refresh</button></div>
         <div class="panel github-connection github-import-entry" id="github-connect-panel">
           <div class="connection-heading">
             <div><h2 data-i18n="operatorGithub">Check a GitHub repository</h2><p data-i18n="operatorGithubHelp">Choose your repository and check the actual commit and CI results on GitHub.</p></div>
@@ -348,9 +387,9 @@
           <div class="github-selected-status"><span data-i18n="operatorGithubSelected">Selected repository</span><strong id="github-selected-name">—</strong><span id="github-status" class="tag neutral">—</span></div>
           <details class="edit-section"><summary data-i18n="details">Details</summary><p class="help" id="github-scope"></p><div class="connection-properties" id="github-connection-data"></div></details>
         </div>
-        <div class="review-layout github-layout">
+        <div class="review-layout github-layout github-risk-layout">
           <div class="panel" id="github-inspect-panel">
-            <div class="panel-heading"><div><h2 data-i18n="githubInspect">Inspect a revision</h2><p data-i18n="githubPurpose">Use the configured repository and select a commit, branch, or tag.</p></div></div>
+            <div class="panel-heading"><div><h2 data-i18n="repoRiskConfigure">Choose the project to analyze</h2><p data-i18n="operatorGithubNext">Analyze the selected default branch, or choose a specific revision.</p></div></div>
             <form id="github-form">
               <label class="stack"><span data-i18n="githubRegisteredRepos">Registered repositories</span><select id="github-registered-repo"><option value="">—</option></select></label>
               <input id="github-repository" type="hidden">
@@ -372,9 +411,22 @@
               </div>
               <label class="stack"><span data-i18n="githubRef">Revision (optional)</span><input id="github-ref" maxlength="200" placeholder="main, tag, commit SHA" autocomplete="off"></label>
               </details>
-              <button class="button primary block" id="github-inspect" type="submit" data-i18n="operatorGithubRun">Check selected repository</button>
+              <button class="button primary block" id="github-risk-run" type="submit" data-i18n="repoRiskRun">Analyze AI safety risks</button>
+              <button class="button secondary block" id="github-inspect" type="button" data-i18n="repoRiskCi">Review GitHub CI records</button>
+              <p id="github-risk-permission" class="notice warn" data-i18n="repoRiskBlocked" hidden>Source access is not approved for this repository. Review its access authorization.</p>
             </form>
-            <div class="notice subtle" data-i18n="githubBoundary">The connector reads permitted GitHub metadata. It does not change repositories, run workflows, or execute repository code.</div>
+            <div class="notice subtle" data-i18n="repoRiskReadOnly">Analysis prepares the authorized commit in a local cache and reads source evidence. It does not execute repository code or change GitHub.</div>
+
+          </div>
+          <section class="panel result-panel repo-risk-panel" aria-labelledby="repo-risk-title">
+            <div class="panel-heading"><div><h2 id="repo-risk-title" data-i18n="repoRiskTitle">AI safety review</h2><p data-i18n="repoRiskSubtitle">See safeguards to verify, evidence and recommended next steps.</p></div><div class="inline-actions"><span id="github-risk-state" class="tag neutral">—</span><button class="button secondary small" id="github-risk-copy" type="button" data-i18n="repoRiskCopy" disabled>Copy readable report</button></div></div>
+            <div id="github-risk-result" aria-live="polite"></div>
+            <div class="inline-actions" id="github-risk-resume-row" hidden><button class="button secondary" id="github-risk-resume" type="button" data-i18n="repoRiskResume">Check analysis progress</button><button class="button quiet" id="github-risk-forget" type="button" data-i18n="repoRiskForget">Stop tracking this job</button></div>
+          </section>
+        </div>
+        <details class="panel operator-disclosure" id="github-ci-evidence">
+          <summary data-i18n="repoRiskCi">GitHub CI records</summary>
+          <div class="panel"><div class="panel-heading"><div><h2 data-i18n="githubEvidence">Repository evidence</h2><p data-i18n="repoRiskCiHelp">These checks report GitHub workflow outcomes. Source safeguards are reviewed separately.</p></div></div><div id="github-result" aria-live="polite"></div>
             <section id="github-export" class="connector-export" hidden>
               <h3 data-i18n="githubTaskEvidence">Use in task review</h3>
               <p class="help" data-i18n="githubObservationHelp">Import the observed metadata, with its original time and source. Review claims and freshness in the task separately.</p>
@@ -382,8 +434,6 @@
               <div class="inline-actions"><button type="button" class="button secondary" id="github-copy" data-i18n="githubCopy">Copy observations</button><button type="button" class="button primary" id="github-add-task" data-i18n="githubToTask">Add to task review</button></div>
             </section>
           </div>
-          <div class="panel result-panel"><div class="panel-heading"><div><h2 data-i18n="githubEvidence">Repository evidence</h2><p data-i18n="githubEvidenceHelp">Resolved commit, repository state and incomplete observations remain visible.</p></div></div><div id="github-result" aria-live="polite"></div></div>
-        </div>
         <section class="panel table-panel github-table" id="github-ci-panel" hidden>
           <div class="table-heading"><div><h2 data-i18n="githubActions">GitHub Actions</h2><p class="help" id="github-actions-scope"></p></div><span id="github-actions-state" class="tag neutral">—</span></div>
           <div class="table-scroll"><table><thead id="github-actions-head"></thead><tbody id="github-actions-body"></tbody></table></div><p class="empty" id="github-actions-empty" data-i18n="githubNoRuns">No observed runs.</p>
@@ -392,6 +442,7 @@
           <div class="table-heading"><div><h2 data-i18n="githubChecks">Commit checks</h2><p class="help" id="github-checks-scope"></p></div><span id="github-checks-state" class="tag neutral">—</span></div>
           <div class="table-scroll"><table><thead id="github-checks-head"></thead><tbody id="github-checks-body"></tbody></table></div><p class="empty" id="github-checks-empty" data-i18n="githubNoRuns">No observed runs.</p>
         </section>
+        </details>
         <details class="panel operator-disclosure github-advanced" id="github-advanced">
           <summary data-i18n="operatorAdvanced">Advanced tools</summary>
           <div class="github-workflow-nav" aria-label="GitHub workflow"><button type="button" class="button quiet" data-scroll-target="github-connect-panel" data-i18n="githubConnection">Connection</button><button type="button" class="button quiet" data-scroll-target="github-inspect-panel" data-i18n="githubInspect">Inspect a revision</button><button type="button" class="button quiet" data-scroll-target="github-review-panel" data-i18n="githubReview">Source review</button><button type="button" class="button quiet" data-scroll-target="github-ci-panel" data-i18n="githubActions">GitHub Actions</button><button type="button" class="button quiet" data-scroll-target="github-artifacts-panel" data-i18n="githubArtifacts">Actions artifacts</button><button type="button" class="button quiet" data-scroll-target="github-events-panel" data-i18n="githubEvents">Webhook activity</button></div>
@@ -486,7 +537,7 @@
   </div>
   <dialog id="github-discovery-panel" class="github-picker" aria-labelledby="github-picker-title">
     <div class="github-picker-heading">
-      <div><h2 id="github-picker-title" data-i18n="githubDiscover">Import from GitHub</h2><p data-i18n="operatorGithubPickerHelp">Select a repository accessible to the authenticated GitHub account. Importing registers it in this workspace.</p></div>
+      <div><h2 id="github-picker-title" data-i18n="githubDiscover">Import from GitHub</h2><p data-i18n="repoRiskPickerHelp">Select a repository from your authorized account. Import and analyze prepares the selected commit in a local cache and reads source only.</p></div>
       <div class="inline-actions"><button id="github-picker-refresh" type="button" class="button secondary small" data-i18n="refresh">Refresh</button><button type="button" class="button secondary" id="github-picker-close" data-i18n="cancel">Cancel</button></div>
     </div>
     <p id="github-picker-loading" class="github-picker-loading" role="status" data-i18n="operatorGithubLoading" hidden>Loading repositories from GitHub…</p>

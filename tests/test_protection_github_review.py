@@ -227,6 +227,7 @@ def test_https_fetch_arguments_and_config_are_bounded(tmp_path, monkeypatch):
     assert len(calls) == 1
     command, kwargs = calls[0]
     assert command[-2:] == ["https://github.com/" + REPO + ".git", exact]
+    assert ("core.longpaths=true" in command) == (os.name == "nt")
     assert "fetch" in command and "checkout" not in command and "push" not in command
     assert (
         "--depth=1" in command
