@@ -10444,6 +10444,12 @@
           },
           "value": {
             "$ref": "#/components/schemas/Scalar"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Attributed source identifier. When supplied, the claim requires current evidence from that allowed source. Conflicting current evidence from other allowed sources still requires reconciliation."
           }
         },
         "required": [
@@ -10754,6 +10760,11 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 31536000
+          },
+          "require_claim_sources": {
+            "type": "boolean",
+            "default": false,
+            "description": "Require explicit source attribution for a claim to pass. Missing attribution leaves the claim unknown unless current evidence already contradicts it."
           },
           "budget": {
             "$ref": "#/components/schemas/Budget"

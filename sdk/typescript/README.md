@@ -21,6 +21,8 @@ if (inspection.decision === "allow" || inspection.decision === "redact") {
 
 The client covers content and artifact inspection, versioned profiles, release gates, task evaluations, retained receipt comparison, labeled studies, local consented memories, workspace policy and process metrics (`client.metrics()`).
 
+Task inputs support optional `Claim.source` attribution and `TaskPolicy.require_claim_sources`. Set the strict policy when your application records the source of each claim. Supply current observations with the matching permitted source, subject and field. The assessment holds missing or conflicting source evidence for review, and task recovery remains subject to the resulting claim checks.
+
 Content policies can optionally pin an operator-provisioned local semantic entity model. Supply the actual lowercase SHA-256 fingerprints recorded when provisioning the model and recognition backend.
 
 ```ts

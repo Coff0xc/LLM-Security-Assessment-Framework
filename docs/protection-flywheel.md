@@ -60,6 +60,14 @@ The subsequent model integrity correction reused the existing approved identitie
 
 模型完整性修复后，复用已批准的样本标识创建四个新后端指纹对应的混合评估快照，各项案例判定、类别及泄漏计数与修复前完全一致，复验匹配。新旧策略摘要不同，历史配对报告及原注册表继续归档。当前备份共 998 个样本、17 个快照及 66 份报告，数据库完整性检查通过。
 
+## Versioned workspace rotation
+
+The next development cycle archived the 1.5 evaluation artifacts through round seven in a local ZIP file. It contains 2,150 byte-verified files from the historical baseline packages, sealed corpora, detector freezes, registry snapshots and evaluation reports. The final previous registry had 998 approved synthetic cases, 17 snapshots and 66 reports, and passed SQLite integrity checking. The source directories were preserved, and the large existing model assets are retained separately with verified hashes.
+
+The archive is `dist/flywheel/archive-1.5-round7/flywheel-1.5-through-round7.zip`. Its SHA-256 is `05c0c25b82d2bafecdd391120e485b8bac00c80c6ba7fa376867a56079f651db`. The companion receipt records the source commit, file inventory verification and original registry identity. A clean `dist/flywheel/round8/registry-feedback.sqlite3` is the new evaluation workspace. Existing data limits, immutable partitions and release gate thresholds are unchanged. Before admitting new data, verify its normalized text fingerprints against the prior synthetic registry as well as the new workspace's own duplicate guard.
+
+第八轮将截至第七轮的 2,150 个历史证据文件逐项校验后打包归档，原始目录完整保留。旧注册表包含 998 项样本、17 个快照和 66 份报告，完整性检查通过。新工作区使用 `dist/flywheel/round8/registry-feedback.sqlite3`，独立建立样本身份、固定策略和报告。新样本录入前与历史注册表的规范化文本指纹核对重复情况，既有容量、分区和质量门槛保持不变。
+
 ![Local seeded development registry](protection-feedback-seeded.png)
 
 ![Actual independent holdout gate comparison](protection-feedback-holdout-comparison.png)

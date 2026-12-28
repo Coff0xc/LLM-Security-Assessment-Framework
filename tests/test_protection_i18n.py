@@ -91,6 +91,22 @@ def test_all_declared_interface_keys_exist():
     assert keys <= set(_resources()["ui"]["en"])
 
 
+def test_claim_attribution_interface_and_diagnostics_are_localized():
+    resources = _resources()
+    for language in LANGUAGES:
+        for key in ("claimSource", "claimSourcesDoc"):
+            assert resources["ui"][language][key].strip()
+        for key in (
+            "The task policy requires a source attribution for this claim.",
+            "The attributed source is not allowed by the task policy.",
+            "No current eligible observation from the attributed source.",
+            "Current evidence from the attributed source supports the claim.",
+        ):
+            assert resources["messages"][language][key].strip()
+            if language != "en":
+                assert resources["messages"][language][key] != key
+
+
 def test_language_resource_loaded_before_interface():
     source = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
     assert source.index('src="/static/locales.js"') < source.index(

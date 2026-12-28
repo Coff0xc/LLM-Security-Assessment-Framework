@@ -367,39 +367,41 @@ class MemoryVault:
             self._expire(db, timestamp)
             if (
                 db.execute("SELECT count(*) FROM protection_memory").fetchone()[0]
-                >= MAX_ENTRIES
+                < MAX_ENTRIES
             ):
-                raise MemoryConflict(
-                    "Memory vault is full. Delete obsolete entries before adding another."
+                identifier = str(uuid4())
+                metadata = {
+                    **payload,
+                    "id": identifier,
+                    "expires_at": expiry,
+                    "revision": 1,
+                }
+                stored_value = _seal_value(self._cipher, payload["value"], metadata)
+                db.execute(
+                    """
+                    INSERT INTO protection_memory
+                    (id,field,value,scope,purpose,expires_at,created_at,updated_at,consent_at,revision,status)
+                    VALUES(?,?,?,?,?,?,?,?,?,1,'active')
+                    """,
+                    (
+                        identifier,
+                        payload["field"],
+                        stored_value,
+                        payload["scope"],
+                        payload["purpose"],
+                        expiry,
+                        timestamp,
+                        timestamp,
+                        timestamp,
+                    ),
                 )
-            identifier = str(uuid4())
-            metadata = {
-                **payload,
-                "id": identifier,
-                "expires_at": expiry,
-                "revision": 1,
-            }
-            stored_value = _seal_value(self._cipher, payload["value"], metadata)
-            db.execute(
-                """
-                INSERT INTO protection_memory
-                (id,field,value,scope,purpose,expires_at,created_at,updated_at,consent_at,revision,status)
-                VALUES(?,?,?,?,?,?,?,?,?,1,'active')
-            """,
-                (
-                    identifier,
-                    payload["field"],
-                    stored_value,
-                    payload["scope"],
-                    payload["purpose"],
-                    expiry,
-                    timestamp,
-                    timestamp,
-                    timestamp,
-                ),
-            )
-            self._audit(db, identifier, "created", 1, timestamp)
-            return self._lookup(db, identifier)
+                self._audit(db, identifier, "created", 1, timestamp)
+                return self._lookup(db, identifier)
+        # A valid request can discover expired entries even when it cannot
+        # allocate a new record. Commit their cleanup before reporting capacity.
+        raise MemoryConflict(
+            "Memory vault is full. Delete obsolete entries before adding another."
+        )
 
     def update(self, identifier, payload, expected_revision):
         """Replace an active fact and explicitly renew its consent."""

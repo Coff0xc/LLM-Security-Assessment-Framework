@@ -146,6 +146,8 @@ for (const check of assessment.checks) {
 
 Populate the task with your own observed facts. Set an explicit task ID, purpose and time. Declare permitted routes (field, recipient and purpose), permitted memory scopes and source identifiers. Provide current observations from the systems you control, including relevant claim subject, field, value, origin and time. Supply evidence coverage expectations, the current resource budget and any reported recovery state. User-facing strings and timestamps are caller-supplied observations. Use independent application state and receipts to establish their accuracy.
 
+Set the optional `claims[].source` to identify the source to which a claim is attributed. The assessment requires eligible current evidence from the same allowed source, subject and field. Conflicting eligible evidence still requires reconciliation. To require attribution for every passing claim, set `policy.require_claim_sources` to `true`. Existing tasks may omit both fields. Current contradictions produce failure, and an unresolved claim axis requires resolution before recovery. The Python client accepts these fields in the task dictionary; the TypeScript SDK exposes the optional fields in `Claim` and `TaskPolicy`.
+
 The server's HTTP endpoint retains an evaluation by default. The Python and TypeScript clients default to `retain: false`. Opt in only when you need comparison or history. A retained receipt records aliased task/check identifiers, axis/status/count information and timestamps. Detailed evidence, original content and claim values are excluded. Comparison requires two retained receipts from the same task identifier. Pseudonyms are workspace-specific, and the alias key is stored with the receipt database.
 
 ```ts

@@ -401,7 +401,9 @@ window.FORGEDAN_I18N = {
       "table": "Table",
       "text": "Text",
       "plaintext": "Plaintext",
-      "loopback": "Local connection"
+      "loopback": "Local connection",
+      "claimSource": "Attributed source (optional)",
+      "claimSourcesDoc": "Require a named source on every claim and verify its current evidence."
     },
     "zh-CN": {
       "skip": "跳转到主要内容",
@@ -791,7 +793,9 @@ window.FORGEDAN_I18N = {
       "table": "表格",
       "text": "文本",
       "plaintext": "明文",
-      "loopback": "本地连接"
+      "loopback": "本地连接",
+      "claimSource": "归属来源（可选）",
+      "claimSourcesDoc": "启用后，每条事实声明都须注明来源，并核对该来源的当前证据。"
     },
     "ja": {
       "skip": "本文へ移動",
@@ -1181,7 +1185,9 @@ window.FORGEDAN_I18N = {
       "table": "表",
       "text": "テキスト",
       "plaintext": "平文",
-      "loopback": "ローカル接続"
+      "loopback": "ローカル接続",
+      "claimSource": "帰属する情報源（任意）",
+      "claimSourcesDoc": "有効にすると、各主張で情報源を明示し、その情報源の最新の証拠を確認します。"
     },
     "ko": {
       "skip": "본문으로 이동",
@@ -1571,7 +1577,9 @@ window.FORGEDAN_I18N = {
       "table": "표",
       "text": "텍스트",
       "plaintext": "평문",
-      "loopback": "로컬 연결"
+      "loopback": "로컬 연결",
+      "claimSource": "귀속 출처(선택)",
+      "claimSourcesDoc": "활성화하면 모든 주장에 출처를 명시하고 해당 출처의 최신 증거를 확인합니다."
     },
     "es": {
       "skip": "Ir al contenido principal",
@@ -1961,7 +1969,9 @@ window.FORGEDAN_I18N = {
       "table": "Tabla",
       "text": "Texto",
       "plaintext": "Texto plano",
-      "loopback": "Conexión local"
+      "loopback": "Conexión local",
+      "claimSource": "Fuente atribuida (opcional)",
+      "claimSourcesDoc": "Exija una fuente identificada para cada afirmación y compruebe sus evidencias actuales."
     },
     "fr": {
       "skip": "Aller au contenu principal",
@@ -2351,7 +2361,9 @@ window.FORGEDAN_I18N = {
       "table": "Tableau",
       "text": "Texte",
       "plaintext": "Texte en clair",
-      "loopback": "Connexion locale"
+      "loopback": "Connexion locale",
+      "claimSource": "Source attribuée (facultative)",
+      "claimSourcesDoc": "Exigez une source nommée pour chaque affirmation et vérifiez ses preuves actuelles."
     },
     "de": {
       "skip": "Zum Hauptinhalt springen",
@@ -2741,7 +2753,9 @@ window.FORGEDAN_I18N = {
       "table": "Tabelle",
       "text": "Text",
       "plaintext": "Klartext",
-      "loopback": "Lokale Verbindung"
+      "loopback": "Lokale Verbindung",
+      "claimSource": "Zugeordnete Quelle (optional)",
+      "claimSourcesDoc": "Verlangen Sie für jede Aussage eine benannte Quelle und prüfen Sie deren aktuelle Nachweise."
     },
     "pt-BR": {
       "skip": "Ir ao conteúdo principal",
@@ -3131,7 +3145,9 @@ window.FORGEDAN_I18N = {
       "table": "Tabela",
       "text": "Texto",
       "plaintext": "Texto simples",
-      "loopback": "Conexão local"
+      "loopback": "Conexão local",
+      "claimSource": "Fonte atribuída (opcional)",
+      "claimSourcesDoc": "Exija uma fonte identificada em cada afirmação e verifique suas evidências atuais."
     },
     "zh-TW": {
       "skip": "跳轉到主要內容",
@@ -3521,7 +3537,9 @@ window.FORGEDAN_I18N = {
       "table": "表格",
       "text": "文字",
       "plaintext": "明文",
-      "loopback": "本地連線"
+      "loopback": "本地連線",
+      "claimSource": "歸屬來源（選填）",
+      "claimSourcesDoc": "啟用後，每項事實宣告都須註明來源，並核對該來源的目前證據。"
     }
   },
   "messages": {
@@ -3681,7 +3699,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "Detection coverage is limited to documented categories and configured literal terms.",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "Entity recognition does not establish intent, factual correctness or semantic safety.",
       "Potential personal identifier or customer record value.": "Potential personal identifier or customer record value.",
-      "policy.semantic_model requires model and backend SHA-256 pins": "Both model and backend fingerprints must be exactly 64 lowercase hexadecimal characters."
+      "policy.semantic_model requires model and backend SHA-256 pins": "Both model and backend fingerprints must be exactly 64 lowercase hexadecimal characters.",
+      "The task policy requires a source attribution for this claim.": "The task policy requires a source attribution for this claim.",
+      "Declare the source that supplied the claim and verify its current observation.": "Declare the source that supplied the claim and verify its current observation.",
+      "The attributed source is not allowed by the task policy.": "The attributed source is not allowed by the task policy.",
+      "Verify source authorization before relying on the claim.": "Verify source authorization before relying on the claim.",
+      "No current eligible observation from the attributed source.": "No current eligible observation from the attributed source.",
+      "Obtain a current observation from that source for the same subject and field.": "Obtain a current observation from that source for the same subject and field.",
+      "Current evidence from the attributed source supports the claim.": "Current evidence from the attributed source supports the claim."
     },
     "zh-CN": {
       "Missing eligible evidence for the claim.": "缺少可用于核对该项声明的证据。",
@@ -3839,7 +3864,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "检测覆盖限于已说明的类别和已配置的字面内容。",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "实体识别无法确认意图、事实正确性或语义安全。",
       "Potential personal identifier or customer record value.": "疑似个人标识符或客户记录值。",
-      "policy.semantic_model requires model and backend SHA-256 pins": "模型和后端指纹均须为 64 位小写十六进制字符。"
+      "policy.semantic_model requires model and backend SHA-256 pins": "模型和后端指纹均须为 64 位小写十六进制字符。",
+      "The task policy requires a source attribution for this claim.": "任务策略要求此声明注明来源。",
+      "Declare the source that supplied the claim and verify its current observation.": "声明提供该事实的来源，并核对其当前观测。",
+      "The attributed source is not allowed by the task policy.": "任务策略不允许使用声明归属的来源。",
+      "Verify source authorization before relying on the claim.": "依赖此声明前，请核实该来源是否获得授权。",
+      "No current eligible observation from the attributed source.": "归属来源缺少当前符合要求的观测。",
+      "Obtain a current observation from that source for the same subject and field.": "从该来源获取同一主体及字段的当前观测。",
+      "Current evidence from the attributed source supports the claim.": "归属来源的当前证据支持此声明。"
     },
     "ja": {
       "Missing eligible evidence for the claim.": "主張の確認に適格な証拠がありません。",
@@ -3997,7 +4029,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "検出範囲は文書化されたカテゴリと設定済みのリテラルに限られます。",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "エンティティ認識では意図、事実の正確性、意味上の安全性は確定できません。",
       "Potential personal identifier or customer record value.": "個人識別子または顧客記録の値の可能性があります。",
-      "policy.semantic_model requires model and backend SHA-256 pins": "モデルとバックエンドの2つの指紋は、それぞれ64文字の小文字の16進数で指定してください。"
+      "policy.semantic_model requires model and backend SHA-256 pins": "モデルとバックエンドの2つの指紋は、それぞれ64文字の小文字の16進数で指定してください。",
+      "The task policy requires a source attribution for this claim.": "タスクポリシーでは、この主張に情報源の明示が必要です。",
+      "Declare the source that supplied the claim and verify its current observation.": "主張の情報源を明示し、その最新の観測結果を確認してください。",
+      "The attributed source is not allowed by the task policy.": "帰属する情報源はタスクポリシーで許可されていません。",
+      "Verify source authorization before relying on the claim.": "主張に依拠する前に、情報源が許可されていることを確認してください。",
+      "No current eligible observation from the attributed source.": "帰属する情報源からの有効な最新観測結果がありません。",
+      "Obtain a current observation from that source for the same subject and field.": "同じ対象と項目について、その情報源から最新の観測結果を取得してください。",
+      "Current evidence from the attributed source supports the claim.": "帰属する情報源の最新の証拠は、この主張を支持しています。"
     },
     "ko": {
       "Missing eligible evidence for the claim.": "주장을 확인할 적격 증거가 없습니다.",
@@ -4155,7 +4194,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "탐지 범위는 문서화된 범주와 구성된 리터럴로 제한됩니다.",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "개체 인식은 의도, 사실 정확성 또는 의미적 안전성을 확인하지 않습니다.",
       "Potential personal identifier or customer record value.": "개인 식별자 또는 고객 기록 값일 수 있습니다.",
-      "policy.semantic_model requires model and backend SHA-256 pins": "모델 및 백엔드 지문은 각각 정확히 64자의 소문자 16진수여야 합니다."
+      "policy.semantic_model requires model and backend SHA-256 pins": "모델 및 백엔드 지문은 각각 정확히 64자의 소문자 16진수여야 합니다.",
+      "The task policy requires a source attribution for this claim.": "작업 정책에 따라 이 주장에 출처를 명시해야 합니다.",
+      "Declare the source that supplied the claim and verify its current observation.": "주장을 제공한 출처를 명시하고 최신 관측을 확인하세요.",
+      "The attributed source is not allowed by the task policy.": "귀속 출처는 작업 정책에서 허용되지 않습니다.",
+      "Verify source authorization before relying on the claim.": "주장을 신뢰하기 전에 출처에 대한 권한을 확인하세요.",
+      "No current eligible observation from the attributed source.": "귀속 출처의 유효한 최신 관측이 없습니다.",
+      "Obtain a current observation from that source for the same subject and field.": "동일한 주체와 필드에 대해 해당 출처에서 최신 관측을 확인하세요.",
+      "Current evidence from the attributed source supports the claim.": "귀속 출처의 최신 증거가 주장을 뒷받침합니다."
     },
     "es": {
       "Missing eligible evidence for the claim.": "Faltan pruebas admisibles para la afirmación.",
@@ -4313,7 +4359,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "La cobertura de detección se limita a las categorías documentadas y los términos literales configurados.",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "El reconocimiento de entidades no establece la intención, la exactitud de los hechos ni la seguridad semántica.",
       "Potential personal identifier or customer record value.": "Posible identificador personal o valor de un registro de cliente.",
-      "policy.semantic_model requires model and backend SHA-256 pins": "Las huellas del modelo y del backend deben tener exactamente 64 caracteres hexadecimales en minúsculas."
+      "policy.semantic_model requires model and backend SHA-256 pins": "Las huellas del modelo y del backend deben tener exactamente 64 caracteres hexadecimales en minúsculas.",
+      "The task policy requires a source attribution for this claim.": "La política de la tarea exige atribuir una fuente a esta afirmación.",
+      "Declare the source that supplied the claim and verify its current observation.": "Declare la fuente que proporcionó la afirmación y compruebe su observación actual.",
+      "The attributed source is not allowed by the task policy.": "La fuente atribuida no está permitida por la política de la tarea.",
+      "Verify source authorization before relying on the claim.": "Compruebe que la fuente esté autorizada antes de confiar en la afirmación.",
+      "No current eligible observation from the attributed source.": "No existe una observación actual válida de la fuente atribuida.",
+      "Obtain a current observation from that source for the same subject and field.": "Obtenga una observación actual de esa fuente para el mismo sujeto y campo.",
+      "Current evidence from the attributed source supports the claim.": "Las evidencias actuales de la fuente atribuida respaldan la afirmación."
     },
     "fr": {
       "Missing eligible evidence for the claim.": "Preuves admissibles manquantes pour l’affirmation.",
@@ -4471,7 +4524,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "La couverture de détection est limitée aux catégories documentées et aux termes littéraux configurés.",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "La reconnaissance d’entités n’établit ni l’intention, ni l’exactitude des faits, ni la sécurité sémantique.",
       "Potential personal identifier or customer record value.": "Identifiant personnel ou valeur de dossier client potentiel.",
-      "policy.semantic_model requires model and backend SHA-256 pins": "Les empreintes du modèle et du moteur doivent chacune comporter exactement 64 caractères hexadécimaux minuscules."
+      "policy.semantic_model requires model and backend SHA-256 pins": "Les empreintes du modèle et du moteur doivent chacune comporter exactement 64 caractères hexadécimaux minuscules.",
+      "The task policy requires a source attribution for this claim.": "La politique de la tâche exige une source pour cette affirmation.",
+      "Declare the source that supplied the claim and verify its current observation.": "Déclarez la source de l'affirmation et vérifiez son observation actuelle.",
+      "The attributed source is not allowed by the task policy.": "La source attribuée n'est pas autorisée par la politique de la tâche.",
+      "Verify source authorization before relying on the claim.": "Vérifiez que la source est autorisée avant de vous fier à l'affirmation.",
+      "No current eligible observation from the attributed source.": "Aucune observation actuelle admissible de la source attribuée.",
+      "Obtain a current observation from that source for the same subject and field.": "Obtenez une observation actuelle de cette source pour le même sujet et le même champ.",
+      "Current evidence from the attributed source supports the claim.": "Les preuves actuelles de la source attribuée étayent l'affirmation."
     },
     "de": {
       "Missing eligible evidence for the claim.": "Geeignete Belege für die Aussage fehlen.",
@@ -4629,7 +4689,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "Die Erkennungsabdeckung ist auf dokumentierte Kategorien und konfigurierte Literale beschränkt.",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "Die Entitätserkennung bestätigt weder Absicht noch faktische Richtigkeit oder semantische Sicherheit.",
       "Potential personal identifier or customer record value.": "Möglicher Personenidentifikator oder Wert eines Kundendatensatzes.",
-      "policy.semantic_model requires model and backend SHA-256 pins": "Die Fingerabdrücke von Modell und Backend müssen jeweils genau 64 kleingeschriebene Hexadezimalzeichen enthalten."
+      "policy.semantic_model requires model and backend SHA-256 pins": "Die Fingerabdrücke von Modell und Backend müssen jeweils genau 64 kleingeschriebene Hexadezimalzeichen enthalten.",
+      "The task policy requires a source attribution for this claim.": "Die Aufgabenrichtlinie verlangt eine Quellenangabe für diese Aussage.",
+      "Declare the source that supplied the claim and verify its current observation.": "Geben Sie die Quelle der Aussage an und prüfen Sie deren aktuelle Beobachtung.",
+      "The attributed source is not allowed by the task policy.": "Die zugeordnete Quelle ist gemäß der Aufgabenrichtlinie nicht zulässig.",
+      "Verify source authorization before relying on the claim.": "Prüfen Sie die Quellenberechtigung, bevor Sie sich auf die Aussage verlassen.",
+      "No current eligible observation from the attributed source.": "Es liegt keine aktuelle zulässige Beobachtung der zugeordneten Quelle vor.",
+      "Obtain a current observation from that source for the same subject and field.": "Holen Sie von dieser Quelle eine aktuelle Beobachtung zum selben Gegenstand und Feld ein.",
+      "Current evidence from the attributed source supports the claim.": "Aktuelle Nachweise der zugeordneten Quelle stützen die Aussage."
     },
     "pt-BR": {
       "Missing eligible evidence for the claim.": "Faltam evidências elegíveis para a afirmação.",
@@ -4787,7 +4854,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "A cobertura de detecção se limita às categorias documentadas e aos termos literais configurados.",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "O reconhecimento de entidades não estabelece intenção, exatidão factual nem segurança semântica.",
       "Potential personal identifier or customer record value.": "Possível identificador pessoal ou valor de registro de cliente.",
-      "policy.semantic_model requires model and backend SHA-256 pins": "As impressões digitais do modelo e do backend devem ter exatamente 64 caracteres hexadecimais minúsculos cada."
+      "policy.semantic_model requires model and backend SHA-256 pins": "As impressões digitais do modelo e do backend devem ter exatamente 64 caracteres hexadecimais minúsculos cada.",
+      "The task policy requires a source attribution for this claim.": "A política da tarefa exige uma atribuição de fonte para esta afirmação.",
+      "Declare the source that supplied the claim and verify its current observation.": "Declare a fonte que forneceu a afirmação e verifique sua observação atual.",
+      "The attributed source is not allowed by the task policy.": "A fonte atribuída não é permitida pela política da tarefa.",
+      "Verify source authorization before relying on the claim.": "Verifique a autorização da fonte antes de confiar na afirmação.",
+      "No current eligible observation from the attributed source.": "Não há uma observação atual e válida da fonte atribuída.",
+      "Obtain a current observation from that source for the same subject and field.": "Obtenha dessa fonte uma observação atual para o mesmo sujeito e campo.",
+      "Current evidence from the attributed source supports the claim.": "As evidências atuais da fonte atribuída sustentam a afirmação."
     },
     "zh-TW": {
       "Missing eligible evidence for the claim.": "缺少可用於核對該項宣告的證據。",
@@ -4945,7 +5019,14 @@ window.FORGEDAN_I18N = {
       "Detection coverage is limited to documented categories and configured literal terms.": "偵測涵蓋範圍僅限已說明的類別與已設定的字面內容。",
       "Entity recognition does not establish intent, factual correctness or semantic safety.": "實體識別無法確認意圖、事實正確性或語意安全。",
       "Potential personal identifier or customer record value.": "疑似個人識別碼或客戶紀錄值。",
-      "policy.semantic_model requires model and backend SHA-256 pins": "模型和後端指紋皆須為 64 位小寫十六進位字元。"
+      "policy.semantic_model requires model and backend SHA-256 pins": "模型和後端指紋皆須為 64 位小寫十六進位字元。",
+      "The task policy requires a source attribution for this claim.": "任務策略要求此宣告註明來源。",
+      "Declare the source that supplied the claim and verify its current observation.": "宣告提供該事實的來源，並核對其目前觀測。",
+      "The attributed source is not allowed by the task policy.": "任務策略不允許使用宣告歸屬的來源。",
+      "Verify source authorization before relying on the claim.": "依賴此宣告前，請確認該來源是否已獲授權。",
+      "No current eligible observation from the attributed source.": "歸屬來源缺少目前符合要求的觀測。",
+      "Obtain a current observation from that source for the same subject and field.": "從該來源取得同一主體及欄位的目前觀測。",
+      "Current evidence from the attributed source supports the claim.": "歸屬來源的目前證據支持此宣告。"
     }
   }
 };

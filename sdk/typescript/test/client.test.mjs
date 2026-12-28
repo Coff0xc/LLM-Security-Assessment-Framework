@@ -454,6 +454,16 @@ test("optional explicit local service smoke test", { skip: !process.env.FORGEDAN
   assert.equal(incomplete.checks.find(check => check.id === "memory-restricted:coverage").details.missing_count, 1);
   recoveryTask.memory.push({ ...withdrawn, state: "absent" });
   assert.equal((await client.evaluate(recoveryTask)).verdict, "pass");
+  recoveryTask.policy.require_claim_sources = true;
+  recoveryTask.claims[0].source = "backup-service";
+  recoveryTask.claims[1].source = "draft-store";
+  recoveryTask.evidence[0].source = "draft-store";
+  const attributionMissing = await client.evaluate(recoveryTask);
+  assert.equal(attributionMissing.verdict, "unknown");
+  assert.equal(attributionMissing.recovery.decision, "resolve_checks");
+  assert.deepEqual(attributionMissing.checks.find(check => check.id === "claim:recovered").details.evidence_ids, []);
+  recoveryTask.evidence[0].source = "backup-service";
+  assert.equal((await client.evaluate(recoveryTask)).verdict, "pass");
   assert.equal((await client.openapi()).openapi, "3.1.0");
   assert.equal((await client.metrics()).scope, "process");
   const profile = await client.createProfile({ name: "Synthetic SDK test", policy: { mode: "redact" } });

@@ -162,3 +162,16 @@ All previous and new reports remain retained. Round seven evidence is in `dist/f
 The round-seven remote Windows installed-wheel test exposed that a same-size modification can have an unchanged file signature. Explicit model verification now hashes the complete bundle again. The runtime backend pin changed, while the checkpoint and content detector bytes remained identical. Four hybrid corpora (192, 128, 72 and 60 cases) were re-frozen on a copy of the registry using the new pin. Every case outcome, category result and literal disclosure count matched its original evaluation, and the reports replayed. A separate replay of the latest 60-case corpus also matched every span count, including 417 uncovered characters. This checks outcome equivalence across different policies; the original same-policy paired assessments remain archived and the release gate remains failed.
 
 远端 Windows 安装版测试发现同尺寸文件快速修改后可能具有相同文件签名。本轮补丁让显式模型验证重新核对全部资产字节。新后端指纹对应四个混合快照重新评测、复验匹配，所有案例判定、类别、泄漏计数和最新 60 项独立集的跨度数据均与修复前一致。历史报告仍使用原策略及模型后端归档。该修复不改变识别结果或发布结论。
+
+## Round eight model comparison
+
+The new workspace uses a separately authored development set and an independently sealed holdout. The development set contains 96 fictional cases (48 sensitive and 48 clean) in 16 locales and 81 exact annotations. The previous released-content detector and pinned Horizon hybrid backend were evaluated before the experimental model comparison. Across the archived and new registries, duplicate screening found zero normalized matches for this corpus. The original case and span reports were replayed.
+
+| Existing detector | Strict recall | Precision | Literal leaks | Released uncovered characters |
+|---|---:|---:|---:|---:|
+| Rules | 41.67% | 100% | 52 | 937 |
+| Pinned Horizon hybrid | 66.67% | 100% | 29 | 689 |
+
+Both fail the existing release criteria. Hybrid credential recall remains 1/16 and government identity recall 7/16 on these development fixtures. The next experimental comparison evaluates new model candidates using the same labels and disclosure metrics, without adding corpus-specific production rules. Separate policy or model configurations cannot substitute for the same-policy paired release gate.
+
+第八轮先用 96 项独立创作的开发样本建立旧检测器基线。规则模式召回 41.67%、精确率 100%、字面值泄漏 52 项；固定 Horizon 混合模式召回 66.67%、精确率 100%、字面值泄漏 29 项，放行文本仍有 689 个标注字符未覆盖。混合凭据类别召回 1/16，政府身份信息 7/16。两种配置均未通过门禁。本轮使用同一标注比较其他语义模型，独立留出集在候选冻结前保持封存。

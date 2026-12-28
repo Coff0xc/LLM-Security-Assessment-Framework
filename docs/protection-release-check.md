@@ -1,5 +1,25 @@
 # FORGEDAN protection workbench · 本地交付验证
 
+## 第八轮产品保护 · 2026-12-28
+
+本轮加强任务事实声明的来源归属和本地记忆生命周期。旧版在另一个许可来源提供支持时可错误通过意图归属特定来源的声明；修复后要求对应来源的同主体、同字段最新证据，严格策略可要求每个通过的事实明确注明来源。当前证据缺失、来源不允许和未解决的冲突均无法通过，已经确认的反证保留失败判定。现有恢复建议在事实轴仍未解决时要求补齐检查。
+
+本地记忆库达到容量上限时，以前有效的新建请求若被拒绝，已到期值的清理也会回滚。实测旧版记录仍为 active、版本 1、无到期审计，修复后原请求继续返回容量冲突，已到期记录清除实时值、标记 expired、版本 2，并保留一条到期审计。HTTP 路径和返回状态兼容。
+
+| 验证项目 | 实际结果 |
+|---|---|
+| Python | 597 项通过，含真实本地 Horizon 模型，沿用原 CI 对 `tests/test_fitness.py` 的排除 |
+| TypeScript | 15 项全部通过，包括真实回环 HTTP 和授权 GitHub 只读联动 |
+| 跨度诊断 | 7 项通过 |
+| 工作台 | 九语言实际 Chrome 表单导入导出、来源缺失与补齐后的 unknown / pass，0 JavaScript 异常 |
+| 静态检查 | Black 152 个 Python 文件、原 Flake8 规则及界面 JavaScript 语法检查通过 |
+| 认知安全证据 | 8 组实际事实及任务恢复判定，新 OpenAPI 可选字段与既有 63 个路径兼容 |
+| 记忆保护证据 | 旧版及候选真实 SQLite 对比，直接调用和 HTTP 容量拒绝均验证 |
+
+English summary. Round eight adds optional source-bound claim evaluation and strict source attribution, while maintaining existing task inputs. The memory vault now commits expired-value cleanup even if a valid creation request is rejected at capacity. The combined product changes passed the full existing Python test scope, all TypeScript tests and actual nine-locale UI integration. The model quality release gate remains unchanged.
+
+本机证据位于 `dist/flywheel/round8/` 的 `claim-source-baseline.json`、`claim-source-verification.json`、`claim-source-ui-smoke.json`、`claim-source-ui.png` 和 `memory-capacity-verification.json`。
+
 ## 第七轮模型完整性修复 · 2026-12-28
 
 第二批开发提交 `d7e22ef` 的远端常规 CI、Linux/macOS 安装包、SDK 和 Docker 检查通过。Windows 安装版暴露一个模型验证缓存问题，同尺寸文件改写时其文件签名可能保持相同。显式验证现重新计算模型资产完整 SHA-256，并有同文件签名及变化文件状态的确定性回归测试。旧候选的实际失败记录仍见 [Protection 工作流](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/actions/runs/52223685753/job/161495258396)。

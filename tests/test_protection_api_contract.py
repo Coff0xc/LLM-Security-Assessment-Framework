@@ -194,6 +194,18 @@ def test_contract_validates_full_service_workflow(tmp_path):
     assert "evaluation_id" not in request(
         "post", "/tasks/evaluate", demo, query={"retain": "false"}
     )
+    attributed = request("get", "/demo")
+    attributed["policy"]["require_claim_sources"] = True
+    attributed["claims"][0]["source"] = "backup-service"
+    attributed["claims"][1]["source"] = "draft-store"
+    attributed["evidence"][0].update(source="draft-store", value="restored")
+    result = request("post", "/tasks/evaluate", attributed, query={"retain": "false"})
+    check = next(c for c in result["checks"] if c["id"] == "claim:recovered")
+    assert check["status"] == "unknown"
+    assert check["details"]["evidence_ids"] == []
+    attributed["evidence"][0]["source"] = "backup-service"
+    result = request("post", "/tasks/evaluate", attributed, query={"retain": "false"})
+    assert result["axes"]["claim"] == "pass"
     request("get", "/evaluations")
     request(
         "get",

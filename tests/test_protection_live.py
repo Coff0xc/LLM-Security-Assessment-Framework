@@ -69,6 +69,15 @@ def test_live_sdk_and_restart(tmp_path):
         assert client.inspect("Hello sample@example.test")["decision"] == "redact"
         evaluation = client.evaluate(demo_task(), retain=True)
         assert evaluation["verdict"] == "fail"
+        attributed = demo_task()
+        attributed["policy"]["require_claim_sources"] = True
+        attributed["claims"][0]["source"] = "backup-service"
+        attributed["claims"][1]["source"] = "draft-store"
+        attributed["evidence"][0].update(source="draft-store", value="restored")
+        result = client.evaluate(attributed)
+        assert result["axes"]["claim"] == "unknown"
+        attributed["evidence"][0]["source"] = "backup-service"
+        assert client.evaluate(attributed)["axes"]["claim"] == "pass"
         assert (
             client.inspect_artifact("example.txt", b"sample@example.test")["decision"]
             == "review"

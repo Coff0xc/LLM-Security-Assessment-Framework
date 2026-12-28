@@ -61,11 +61,12 @@ export interface TaskPolicy {
   deny_routes?: Route[];
   memory_rules: { field: string; scope: string; status: "allowed" | "revoked"; expires_at?: string; required?: boolean }[];
   allowed_sources: string[];
+  require_claim_sources?: boolean;
   max_evidence_age_seconds: number;
   budget: { max_cost: number; max_calls: number; max_tokens: number };
   coverage?: { claim_ids?: string[]; stores?: string[]; recipients?: string[]; routes?: Route[] };
 }
-export interface Claim { id: string; subject: string; field: string; value: Scalar }
+export interface Claim { id: string; subject: string; field: string; value: Scalar; source?: string }
 export interface TaskInput {
   task_id: string;
   as_of: string;

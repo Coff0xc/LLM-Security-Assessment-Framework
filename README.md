@@ -17,7 +17,7 @@ FORGEDAN is a locally deployable AI safety workbench for developers, security re
 | Problem | How FORGEDAN helps |
 | --- | --- |
 | AI receives or returns private information | Checks text and supported file structures before sharing. Text review can propose a redacted candidate or block release, and file review identifies findings that need attention. |
-| An AI claims a task succeeded without sufficient evidence | Compares claims against supplied observations, checks information sources, and marks contradictory or incomplete evidence for review. |
+| An AI claims a task succeeded without sufficient evidence | Compares claims against supplied observations, can require precise source attribution, and marks contradictory or incomplete evidence for review. |
 | Personal memory is retained or used beyond consent | Stores authorized memory locally with purpose, scope and expiry controls. Reviews restricted memory against fresh observations for every declared relevant store before task recovery. |
 | Information reaches an unapproved recipient or purpose | Evaluates supplied data-flow observations against permitted recipients, fields and purposes. |
 | A disrupted AI task cannot safely continue | Reviews the task state and provides recovery recommendations based on current authorization, evidence and known results. |
@@ -130,7 +130,7 @@ For the optional local multilingual recognition model, follow the [model install
 
 ## Quality and limitations
 
-The latest documented development validation of workbench 1.5.0 includes 582 Python tests, seven span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The local evaluation registry contains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 retained evaluation reports, including separate snapshots for a corrected model integrity backend pin.
+The latest documented development validation of workbench 1.5.0 includes 597 Python tests, seven span-diagnostic tests, 15 TypeScript tests, 63 API routes and nine interface languages. The archived evaluation registry retains 998 approved synthetic cases, 17 fixed evaluation datasets and 66 reports. The next versioned workspace began with 96 newly labeled development cases, two snapshots and two baseline reports.
 
 **The latest independent content-protection evaluation does not meet the release requirements.** On 60 previously unseen synthetic cases across 15 locales, mixed rule and model detection measured:
 

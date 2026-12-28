@@ -141,13 +141,15 @@ flowchart TB
 
 | Area | What is checked |
 |---|---|
-| Claims | Subject and field match, trusted source, freshness and conflicts |
+| Claims | Subject and field match, allowed source attribution, freshness and conflicts |
 | Memory | Observed state and use against scope, consent and retention rules |
 | Data flow | Actual or proposed transfers against allowed and denied routes |
 | Recovery | Interrupted operation, observed effect, current inputs and authorization |
 | Budget | Usage against the declared limits |
 | Policy | Conflicting obligations and inconsistent requirements |
 | Coverage | Expected claims, stores, recipients and routes represented in observations |
+
+An attributed claim must have eligible current evidence from its named allowed source for the same subject and field. Other sources cannot supply that attribution, and conflicting current observations require reconciliation. Set `policy.require_claim_sources` to require a named source on each passing claim. The application supplies and verifies source identities and the authenticity of observations.
 
 Recovery guidance follows the current evidence. A confirmed existing result calls for review of that result. An uncertain effect calls for waiting for evidence to avoid duplicate actions. Revoked authorization calls for stopping. Local alternatives require review of equivalence and remaining constraints.
 
@@ -190,7 +192,7 @@ flowchart TD
   Expire --> Check
 ```
 
-Task evidence can also describe customer-managed memory stores and their observed state. That observer receives the application's evidence. It has no authority over a third-party provider's internal storage. Revocation inside the local vault is enforced by its own read interface.
+Task evidence can also describe customer-managed memory stores and their observed state. That observer receives the application's evidence. It has no authority over a third-party provider's internal storage. Revocation inside the local vault is enforced by its own read interface. A valid creation request performs expiry cleanup even when the vault's capacity rejects the new record, clearing the expired live values and retaining the associated audit entries.
 
 For revoked, expired or session-inapplicable memory rules, the task assessment requires fresh, conclusive observations of each restricted field and scope in every declared relevant memory store. Missing or inconclusive observations leave the memory axis unknown and require resolution before a recovery can proceed. Unauthorized presence remains a failure. The assessment is limited to declared stores and supplied observations.
 

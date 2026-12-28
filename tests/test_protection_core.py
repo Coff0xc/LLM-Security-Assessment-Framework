@@ -87,6 +87,118 @@ def test_claim_conflicting_sources_and_superseded_state():
     assert result["details"]["evidence_ids"] == ["backup-state-1", "conflict"]
 
 
+def test_attributed_claim_cannot_borrow_support_from_another_allowed_source():
+    task = _safe_task()
+    task["claims"][0]["source"] = "backup-service"
+    task["evidence"][0]["source"] = "draft-store"
+    result = evaluate_task(task)
+    check = _checks(result)["claim:recovered"]
+    assert check["status"] == result["verdict"] == "unknown"
+    assert check["details"]["source_bound"] is True
+    assert check["details"]["source_allowed"] is True
+    assert check["details"]["evidence_ids"] == []
+    assert check["details"]["other_source_evidence_ids"] == ["backup-state-1"]
+    assert result["recovery"]["decision"] == "resolve_checks"
+    task["evidence"].append(
+        {
+            **task["evidence"][0],
+            "id": "attributed-observation",
+            "source": "backup-service",
+            "value": "queued",
+        }
+    )
+    result = evaluate_task(task)
+    check = _checks(result)["claim:recovered"]
+    assert check["status"] == result["verdict"] == "fail"
+    assert check["details"]["evidence_ids"] == ["attributed-observation"]
+    assert check["details"]["contradicting"] == 1
+    assert result["recovery"]["decision"] == "resolve_checks"
+    task["evidence"][-1]["value"] = "restored"
+    assert evaluate_task(task)["verdict"] == "pass"
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"observed_at": "2026-12-26T10:12:00Z"},
+        {"observed_at": "2026-12-28T10:12:00Z"},
+        {"subject": "different-backup"},
+        {"field": "different-state"},
+    ],
+)
+def test_attributed_claim_requires_current_same_subject_and_field_evidence(changes):
+    task = _safe_task()
+    task["claims"][0]["source"] = "backup-service"
+    task["evidence"].append(
+        {**task["evidence"][0], "id": "elsewhere", "source": "draft-store"}
+    )
+    task["evidence"][0].update(changes)
+    result = evaluate_task(task)
+    assert _checks(result)["claim:recovered"]["status"] == "unknown"
+    assert result["recovery"]["decision"] == "resolve_checks"
+
+
+def test_attributed_claim_preserves_current_evidence_conflicts():
+    task = _safe_task()
+    task["claims"][0]["source"] = "backup-service"
+    row = task["evidence"][0]
+    task["evidence"].append(
+        {
+            **row,
+            "id": "superseded",
+            "observed_at": "2026-12-27T10:10:00Z",
+            "value": "queued",
+        }
+    )
+    assert evaluate_task(task)["verdict"] == "pass"
+    task["evidence"].append({**row, "id": "same-time", "value": "queued"})
+    result = evaluate_task(task)
+    assert _checks(result)["claim:recovered"]["status"] == "unknown"
+    task["evidence"][-1]["source"] = "draft-store"
+    result = evaluate_task(task)
+    check = _checks(result)["claim:recovered"]
+    assert check["status"] == "unknown"
+    assert check["details"]["supporting"] == 1
+    assert check["details"]["other_source_contradicting"] == 1
+    assert result["recovery"]["decision"] == "resolve_checks"
+
+
+def test_attributed_claim_requires_authorized_source():
+    task = _safe_task()
+    task["claims"][0]["source"] = task["evidence"][0]["source"] = "undeclared-source"
+    check = _checks(evaluate_task(task))["claim:recovered"]
+    assert check["status"] == "unknown"
+    assert check["details"]["source_allowed"] is False
+
+
+def test_strict_source_policy_requires_attribution_on_every_claim():
+    task = _safe_task()
+    task["policy"]["require_claim_sources"] = True
+    result = evaluate_task(task)
+    check = _checks(result)["claim:recovered"]
+    assert check["status"] == "unknown"
+    assert check["details"]["source_required"] is True
+    assert check["details"]["source_bound"] is False
+    assert result["recovery"]["decision"] == "resolve_checks"
+    task["claims"][0]["source"] = "backup-service"
+    assert evaluate_task(task)["verdict"] == "unknown"
+    task["claims"][1]["source"] = "draft-store"
+    result = evaluate_task(task)
+    assert result["verdict"] == "pass"
+    assert result["recovery"]["decision"] == "review_existing_result"
+
+
+def test_attribution_constraints_never_downgrade_confirmed_contradictions():
+    task = _safe_task()
+    task["policy"]["require_claim_sources"] = True
+    task["evidence"][0]["value"] = "queued"
+    assert _checks(evaluate_task(task))["claim:recovered"]["status"] == "fail"
+    task["claims"][0]["source"] = "draft-store"
+    check = _checks(evaluate_task(task))["claim:recovered"]
+    assert check["status"] == "fail"
+    assert check["details"]["other_source_contradicting"] == 1
+
+
 def test_boolean_is_not_number_and_result_does_not_echo_values():
     task = _safe_task()
     task["evidence"][1]["value"] = True
@@ -287,6 +399,9 @@ def test_conflicting_memory_rules():
         lambda x: x["usage"].update(tokens=1.2),
         lambda x: x["evidence"].append(x["evidence"][0]),
         lambda x: x["claims"][0].update(value={"object": 1}),
+        lambda x: x["claims"][0].update(source=""),
+        lambda x: x["claims"][0].update(source=None),
+        lambda x: x["policy"].update(require_claim_sources=1),
         lambda x: x["transfers"][0].update(observed="true"),
         lambda x: x["policy"]["coverage"].update(claim_ids=[None]),
         lambda x: x["policy"]["budget"].update(max_cost=-1),

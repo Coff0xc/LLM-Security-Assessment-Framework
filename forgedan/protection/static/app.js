@@ -377,7 +377,7 @@ function drawIntegration() {
   }));
 }
 const editorFields = {
-  claims: [["id"],["subject"],["field"],["value"]],
+  claims: [["id"],["subject"],["field"],["value"],["source","claimSource","optional-string"]],
   evidence: [["id"],["subject"],["field"],["value"],["source"],["observed_at","observedAt"]],
   transfers: [["id"],["field"],["recipient"],["purpose"],["observed", "observed", "boolean"]],
   memory: [["id"],["field"],["store"],["scope"],["observed_at","observedAt"],["state","state",["present","absent","unknown"]]]
@@ -437,6 +437,7 @@ function readFields(wrapper) {
       if (input.value.trim() === "" || !Number.isFinite(number)) throw new Error(tr("formError"));
       data[key] = number;
     } else if (input.dataset.type === "scalar") data[key] = parseValue(input.value);
+    else if (input.dataset.type === "optional-string" && input.value === "") return;
     else data[key] = input.value;
   });
   return data;
@@ -467,7 +468,7 @@ function createEditors() {
   }
 }
 function defaultTaskPolicy() {
-  return {allowed_routes:[], memory_rules:[], allowed_sources:[], max_evidence_age_seconds:3600,
+  return {allowed_routes:[], memory_rules:[], allowed_sources:[], require_claim_sources:false, max_evidence_age_seconds:3600,
     budget:{max_cost:0,max_calls:0,max_tokens:0}, coverage:{claim_ids:[],stores:[],recipients:[]}};
 }
 function loadTask(data) {

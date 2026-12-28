@@ -178,3 +178,46 @@ def test_limit_bounds_and_audit_retention(tmp_path, clock, monkeypatch):
         vault.list_metadata(limit=1001)
     with pytest.raises(ValueError):
         vault.audit(offset=-1)
+
+
+def test_capacity_rejection_commits_expired_value_cleanup(tmp_path, clock, monkeypatch):
+    monkeypatch.setattr(memory, "MAX_ENTRIES", 1)
+    path = tmp_path / "vault.sqlite"
+    vault = MemoryVault(path)
+    meta = vault.create(_fact(clock))
+    clock[0] += timedelta(hours=1)
+
+    with pytest.raises(MemoryConflict, match="vault is full"):
+        vault.create(_fact(clock))
+
+    with sqlite3.connect(str(path)) as db:
+        assert db.execute(
+            "SELECT value,status,revision FROM protection_memory WHERE id=?",
+            (meta["id"],),
+        ).fetchone() == (None, "expired", 2)
+        assert db.execute(
+            "SELECT count(*) FROM protection_memory_audit WHERE action='expired' AND memory_id=?",
+            (meta["id"],),
+        ).fetchone() == (1,)
+    assert vault.retrieve(_lookup(meta))["state"] == "absent"
+
+
+def test_http_capacity_rejection_still_removes_expired_value(
+    tmp_path, clock, monkeypatch
+):
+    from forgedan.protection.server import create_app
+
+    monkeypatch.setattr(memory, "MAX_ENTRIES", 1)
+    client = create_app(tmp_path / "receipts.sqlite3").test_client()
+    csrf = client.get("/api/v1/session").json["csrf_token"]
+    headers = {"X-Forgedan-CSRF": csrf}
+    created = client.post("/api/v1/memories", json=_fact(clock), headers=headers)
+    assert created.status_code == 200
+    clock[0] += timedelta(hours=1)
+    refused = client.post("/api/v1/memories", json=_fact(clock), headers=headers)
+    assert refused.status_code == 409
+    with sqlite3.connect(str(tmp_path / "receipts-memory.sqlite3")) as db:
+        assert db.execute("SELECT value,status FROM protection_memory").fetchone() == (
+            None,
+            "expired",
+        )

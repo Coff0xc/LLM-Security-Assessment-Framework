@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Optional claim source attribution and a strict task policy for source-bound factuality checks, including compatible Python/TypeScript task inputs, OpenAPI and nine-locale workbench controls.
+
 - Bounded multilingual attribution and candidate recognition shared by text, artifact, profile and release checks.
 - Optional offline multilingual entity recognition with a locally provisioned, immutable ONNX checkpoint, explicit model and runtime pins and fail-closed coverage reporting.
 - Pinned semantic policy controls in the nine-locale workbench, API contracts and SDKs.
@@ -23,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Task recovery now requires field-and-scope-specific readback from every declared relevant memory store for revoked, expired or session-inapplicable memory. The existing UI, API and SDK expose coverage counts and unknown status where evidence is incomplete.
 - Expanded contextual identity-number, authentication-code and private-field recognition and improved sensitive span boundaries in the shared content collector.
 - Explicit model verification rehashes pinned assets even when a filesystem reports unchanged metadata; serving retains its verified-byte loading and cached state checks. The corrected backend requires a newly calculated runtime pin.
+- A valid memory creation request that reaches vault capacity now commits any expiry cleanup before returning the existing capacity conflict.
 
 ## Protection workbench 1.4
 

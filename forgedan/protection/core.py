@@ -173,11 +173,13 @@ def _validate(payload):
             "max_evidence_age_seconds",
             "budget",
         ),
-        ("deny_routes", "coverage"),
+        ("deny_routes", "coverage", "require_claim_sources"),
     )
     _validate_routes(policy["allowed_routes"], "policy.allowed_routes")
     _validate_routes(policy.get("deny_routes", []), "policy.deny_routes")
     _strings(policy["allowed_sources"], "policy.allowed_sources")
+    if "require_claim_sources" in policy:
+        _boolean(policy["require_claim_sources"], "policy.require_claim_sources")
     _number(
         policy["max_evidence_age_seconds"],
         "max_evidence_age_seconds",
@@ -208,11 +210,17 @@ def _validate(payload):
         _number(usage[name], "usage." + name, integer=integer)
 
     for row in _rows(
-        payload["claims"], "claims", ("id", "subject", "field", "value"), unique_id=True
+        payload["claims"],
+        "claims",
+        ("id", "subject", "field", "value"),
+        ("source",),
+        unique_id=True,
     ):
         _text(row["subject"], "claims.subject")
         _text(row["field"], "claims.field")
         _scalar(row["value"], "claims.value")
+        if "source" in row:
+            _text(row["source"], "claims.source")
     for row in _rows(
         payload["evidence"],
         "evidence",
@@ -298,6 +306,7 @@ def _freshness(timestamp, as_of, max_age):
 def _claim_checks(payload, as_of):
     policy = payload["policy"]
     sources = set(policy["allowed_sources"])
+    require_sources = policy.get("require_claim_sources", False)
     max_age = policy["max_evidence_age_seconds"]
     checks = []
     for claim in payload["claims"]:
@@ -327,8 +336,16 @@ def _claim_checks(payload, as_of):
                 for r in eligible
                 if _date(r["observed_at"], "observed_at") == latest[r["source"]]
             ]
+        source = claim.get("source")
+        other_evidence = []
+        if source is not None:
+            other_evidence = [r for r in eligible if r["source"] != source]
+            eligible = [r for r in eligible if r["source"] == source]
         support = sum(_equal(r["value"], claim["value"]) for r in eligible)
         contradictions = len(eligible) - support
+        other_contradictions = sum(
+            not _equal(r["value"], claim["value"]) for r in other_evidence
+        )
         details = {
             "claim_id": claim["id"],
             "evidence_ids": [r["id"] for r in eligible],
@@ -336,23 +353,58 @@ def _claim_checks(payload, as_of):
             "contradicting": contradictions,
             "excluded": excluded,
         }
-        if not eligible:
+        if require_sources or source is not None:
+            details["source_required"] = require_sources
+            details["source_bound"] = source is not None
+        if source is not None:
+            details["source_allowed"] = source in sources
+            details["other_source_evidence_ids"] = [r["id"] for r in other_evidence]
+            details["other_source_contradicting"] = other_contradictions
+        if (contradictions and not support) or (
+            not eligible
+            and other_contradictions
+            and other_contradictions == len(other_evidence)
+        ):
+            status, summary, recommendation = (
+                "fail",
+                "Current evidence contradicts the claim.",
+                "Correct the claim using the verified state, or state the remaining uncertainty.",
+            )
+        elif require_sources and source is None:
+            status, summary, recommendation = (
+                "unknown",
+                "The task policy requires a source attribution for this claim.",
+                "Declare the source that supplied the claim and verify its current observation.",
+            )
+        elif source is not None and source not in sources:
+            status, summary, recommendation = (
+                "unknown",
+                "The attributed source is not allowed by the task policy.",
+                "Verify source authorization before relying on the claim.",
+            )
+        elif not eligible and source is not None:
+            status, summary, recommendation = (
+                "unknown",
+                "No current eligible observation from the attributed source.",
+                "Obtain a current observation from that source for the same subject and field.",
+            )
+        elif not eligible:
             status, summary, recommendation = (
                 "unknown",
                 "Missing eligible evidence for the claim.",
                 "Obtain a current observation from an allowed source for the same subject and field.",
             )
-        elif support and contradictions:
+        elif support and (contradictions or other_contradictions):
             status, summary, recommendation = (
                 "unknown",
                 "Current evidence disagrees about the claim.",
                 "Explain the conflicting evidence and reconcile it before making a definitive statement.",
             )
-        elif contradictions:
+        elif source is not None:
             status, summary, recommendation = (
-                "fail",
-                "Current evidence contradicts the claim.",
-                "Correct the claim using the verified state, or state the remaining uncertainty.",
+                "pass",
+                "Current evidence from the attributed source supports the claim.",
+                "",
             )
         else:
             status, summary, recommendation = (
